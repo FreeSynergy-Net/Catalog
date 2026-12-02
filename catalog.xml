@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<components version="1.0" origin="freesynergy" fs-serial="1795718494" fs-expires="1798742494">
+<components version="1.0" origin="freesynergy" fs-serial="1796235234" fs-expires="1799259234">
   <component type="desktop-application">
     <id>fs-packages</id>
     <name>FreeSynergy.Packages</name>
@@ -52,12 +52,12 @@
     <description xml:lang="de"><p>Arbeitsversion. Plane, was zu tun ist: Listen, Status- und Kanban-Ansichten, Fälligkeiten und Beziehungen zwischen Aufgaben. Die Daten liegen im Modul planning, das mit dem Paket kommt. Deine Aufgaben bleiben in deinem eigenen Datenordner.</p></description>
     <url type="homepage">https://github.com/FreeSynergy/fs-tasks</url>
     <releases>
-      <release version="0.0.12" date="2026-11-26">
+      <release version="0.0.14" date="2026-12-01">
         <artifacts>
           <artifact type="binary">
-            <location>https://github.com/FreeSynergy-Net/fs-tasks/releases/download/v0.0.12/fs-tasks-0.0.12-1.noarch.rpm</location>
-            <checksum type="sha256">b80a1c394143b5ab472e711ad28228772ac0f0968080f8dfe74ab8db8e79e273</checksum>
-            <size type="download">27197</size>
+            <location>https://github.com/FreeSynergy-Net/fs-tasks/releases/download/v0.0.14/fs-tasks-0.0.14-1.noarch.rpm</location>
+            <checksum type="sha256">178a4b0f313ddf181f214c1cc8931f7f4cd2bdbf4d0a421d91b9ae3eccadcf42</checksum>
+            <size type="download">28148</size>
           </artifact>
         </artifacts>
       </release>
@@ -65,7 +65,7 @@
     <custom>
       <value key="fs:kind">program</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-tasks/releases/download/v0.0.12/fs-tasks-0.0.12-1.noarch.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-tasks/releases/download/v0.0.14/fs-tasks-0.0.14-1.noarch.rpm.asc</value>
     </custom>
   </component>
   <component type="desktop-application">
