@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<components version="1.0" origin="freesynergy" fs-serial="1796235234" fs-expires="1799259234">
+<components version="1.0" origin="freesynergy" fs-serial="1796361575" fs-expires="1799385575">
   <component type="desktop-application">
     <id>fs-packages</id>
     <name>FreeSynergy.Packages</name>
