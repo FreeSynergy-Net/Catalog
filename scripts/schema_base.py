@@ -116,7 +116,7 @@ def lang_attr(lang):
     return f" xml:lang={quoteattr(lang)}" if lang else ""
 
 
-# --- capabilities (ADR 0068): the ONE list is schema/capabilities.txt of fs-interfaces ---------------------------------
+# --- capabilities (ADR 0068): the ONE list is schema/capabilities.txt of fs-kernel-interfaces ---------------------------------
 def parse_capabilities(text):
     """`key | display | status | description` lines -> {key: status}. Comments (`#`) and empty lines are skipped."""
     caps = {}

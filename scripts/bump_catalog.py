@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Raises `tag` in packages.toml to the newest PUBLISHED, COMPLETE release of each program (pull, no cross-repo token).
 
-Complete = SHA256SUMS.txt (+ .asc, cryptographically verified against the pinned project key; only repos under FreeSynergy/), every file it lists and the `.asc` of each, and the package's own asset.
+Complete = SHA256SUMS.txt (+ .asc, cryptographically verified against the pinned project key; only repos under FreeSynergy-Net/), every file it lists and the `.asc` of each, and the package's own asset.
 Drafts (invisible to the API without write rights anyway), incomplete releases and API trouble are skipped with a
 ::warning:: - this script never fails a run for them. Never lowers a tag; unchanged state writes nothing.
 Exit 0 always; prints `changed` when packages.toml was edited. Read only, via `gh api` (token only lifts the rate limit).
@@ -17,11 +17,11 @@ import tomllib
 
 PATH = sys.argv[1] if len(sys.argv) > 1 else "packages.toml"
 HERE = os.path.dirname(os.path.abspath(__file__))
-# The one trust anchor: the project's primary key, the same as in the README, fs-release/release-signing-key.asc and the
+# The one trust anchor: the project's primary key, the same as in the README, fs-tool-release/release-signing-key.asc and the
 # store's built-in key (fs-packages-pgp/keys/release-signing-key.asc). The key file next to the catalog must have this fingerprint.
 FPR = "16A4A3EE563AEF51FCF0C55DED7B57C4A1904342"
 KEY_FILE = os.path.join(HERE, "..", "release-signing-key.asc")
-ORG = "FreeSynergy/"
+ORG = "FreeSynergy-Net/"
 
 
 def _load_base():  # by path (`python3 -I` has no scripts/ on the module path)

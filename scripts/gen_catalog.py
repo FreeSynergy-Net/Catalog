@@ -182,7 +182,7 @@ def main():
         CTX["caps_file"] = sys.argv[sys.argv.index("--capabilities") + 1]
         args = [a for a in args if a != CTX["caps_file"]]
     retired = None
-    if "--retired" in sys.argv:  # --retired FILE: retired-names.txt of fs-release, to check replaced and given-out names against
+    if "--retired" in sys.argv:  # --retired FILE: retired-names.txt of fs-tool-release, to check replaced and given-out names against
         path = sys.argv[sys.argv.index("--retired") + 1]
         with open(path, encoding="utf-8") as f:
             retired = schema.parse_retired(f.read())

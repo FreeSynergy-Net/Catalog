@@ -1,11 +1,11 @@
 # Icons
 
-Programme, kind and server icons of the FreeSynergy project. Source: the SVG set of the fs-icons repository (own drawings of the
+Programme, kind and server icons of the FreeSynergy project. Source: the SVG set of the fs-icons-base repository (own drawings of the
 FreeSynergy project, MIT), rendered with `inkscape <svg> -w 256 -h 256 -o icons/<name>.png`. Every file is a PNG, 256x256 RGBA,
 far below the 1 MiB limit. A catalog entry names a file with `icon` and its SHA-256 as `icon_sha256`; the hash below is the one to use.
 Most files are not referenced by an entry yet (entries follow after the release of their programme).
 
-- `server.png`: server icon (slate tile, white rack); like all icons here it comes from the fs-icons set (MIT) and is copied from there.
+- `server.png`: server icon (slate tile, white rack); like all icons here it comes from the fs-icons-base set (MIT) and is copied from there.
 - `fs-font.png`, `fs-theme.png`: neutral icons for the kinds font and theme (no programme).
 - all other `fs-<name>.png`: programme icon of `<name>`.
 

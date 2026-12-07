@@ -3,7 +3,7 @@
 # Runs when the package list changes, every Monday and Thursday (the catalog is valid for 35 days, so about ten runs may
 # fail before it lapses), and by hand. Then the job `verify` checks the published catalog (scripts/verify-catalog.sh). A failed run (either job) opens (or
 # updates) the issue "catalog signing failed"; the next green run closes it again. No secret is ever printed.
-# Needs the secrets GPG_PRIVATE_KEY and GPG_PASSPHRASE (scripts/set-signing-secrets.sh in fs-release).
+# Needs the secrets GPG_PRIVATE_KEY and GPG_PASSPHRASE (scripts/set-signing-secrets.sh in fs-tool-release).
 name: sign
 on:
   push:
@@ -63,7 +63,7 @@ jobs:
   # Same run, no extra token: a push with GITHUB_TOKEN starts no other workflow, so the check of the PUBLISHED catalog
   # (fresh clone, signature against the project key, every tag present) runs here, after the push, as a second job.
   # Red = the "catalog signing failed" issue; the green run closes it.
-  # TODO(fs-release, separate order): once FreeSynergy/fs-release/.github/workflows/_notify-red.yml exists, call it from
+  # TODO(fs-tool-release, separate order): once FreeSynergy-Net/fs-tool-release/.github/workflows/_notify-red.yml exists, call it from
   # both jobs with `uses: ...@<tag or SHA>` (issue "rot: sign Catalog", label rot, duplicate guard, closes on green).
   verify:
     needs: sign

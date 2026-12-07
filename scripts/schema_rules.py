@@ -29,9 +29,9 @@ def capability_list(c, value, field, caps):
         if name not in caps:
             near = get_close_matches(name, caps, n=1)
             hint = f"; did you mean `{near[0]}`?" if near else ""
-            (c.err if c.schema >= 2 else c.warn)(field, f"`{name}` is not in the capability list of fs-interfaces (schema/capabilities.txt){hint}")
+            (c.err if c.schema >= 2 else c.warn)(field, f"`{name}` is not in the capability list of fs-kernel-interfaces (schema/capabilities.txt){hint}")
         elif caps[name] != "stable":
-            c.warn(field, f"`{name}` is {caps[name]}: named in fs-interfaces, the interface is not built yet")
+            c.warn(field, f"`{name}` is {caps[name]}: named in fs-kernel-interfaces, the interface is not built yet")
     return names
 
 
@@ -150,7 +150,7 @@ def check_replaces(c, p):
 
 
 def parse_retired(text):
-    """The names on the left of `old -> new  # reason` lines of retired-names.txt (fs-release, scripts/): given up, never given out again."""
+    """The names on the left of `old -> new  # reason` lines of retired-names.txt (fs-tool-release, scripts/): given up, never given out again."""
     names = set()
     for line in text.splitlines():
         line = line.split("#", 1)[0].strip()
@@ -163,7 +163,7 @@ def check_catalog(packages, retired=None):
     """Findings across the entries. A name in `replaces` is an id the catalog gave up: it must not also be an entry of its own, and
     only one entry may take it over. With the retired list (`retired` = set from parse_retired): an entry's id must not be a retired
     name (a retired name is never given out again), and a replaced name that is not on the list is a warning (not an error: the list
-    belongs to fs-release and may lag)."""
+    belongs to fs-tool-release and may lag)."""
     issues = []
     ids = [p["id"] for p in packages if isinstance(p, dict) and is_str(p.get("id"))]
     for i in sorted({x for x in ids if ids.count(x) > 1}):
@@ -181,7 +181,7 @@ def check_catalog(packages, retired=None):
                 issues.append(Issue(True, p["id"], "replaces", f"`{old}` is already replaced by `{taken[old]}`"))
             taken.setdefault(old, p["id"])
             if retired is not None and old not in retired:
-                issues.append(Issue(False, p["id"], "replaces", f"`{old}` is not in retired-names.txt (fs-release); record the rename there"))
+                issues.append(Issue(False, p["id"], "replaces", f"`{old}` is not in retired-names.txt (fs-tool-release); record the rename there"))
     if retired is not None:
         for i in ids:
             if i in retired:

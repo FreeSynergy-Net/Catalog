@@ -2,18 +2,18 @@
 # the tests (tests/test_schema.py builds examples/catalog.example.xml from it, offline, and compares).
 # The pictures are made by examples/make_images.py and dedicated to the public domain (CC0-1.0).
 schema = 2                     # 2 = the rules of format 2 are errors (icon, provides, ...); without it they are warnings
-capabilities_ref = "v0.0.21"   # tag of fs-interfaces whose schema/capabilities.txt is THE capability list
+capabilities_ref = "v0.0.21"   # tag of fs-kernel-interfaces whose schema/capabilities.txt is THE capability list
 
 [[package]]
 id = "example-notes"
 name = "Example.Notes"
 summary = "A program that shows every field"
 description = { en = "Shows every field of the catalog format.\n\nA second paragraph.", de = "Zeigt jedes Feld des Katalogformats.\n\nEin zweiter Absatz." }
-repo = "FreeSynergy/example-notes"
+repo = "FreeSynergy-Net/example-notes"
 tag = "v0.0.2"
 asset = "example-notes-{version}-linux-x86_64.tar.gz"
 kind = "program"
-icon = "https://raw.githubusercontent.com/FreeSynergy/Catalog/main/examples/images/example-program-icon.png"
+icon = "https://raw.githubusercontent.com/FreeSynergy-Net/Catalog/main/examples/images/example-program-icon.png"
 provides = ["texts 1.0", "people.persons 1.2"]
 requires = ["store"]
 recommends = ["comments"]
@@ -39,7 +39,7 @@ requires = ["people.persons 1.0"]
 key = "export"
 
 [[package.screenshot]]
-url = "https://raw.githubusercontent.com/FreeSynergy/Catalog/main/examples/images/example-program-screenshot.png"
+url = "https://raw.githubusercontent.com/FreeSynergy-Net/Catalog/main/examples/images/example-program-screenshot.png"
 license = "CC0-1.0"
 source = "Generated for Catalog (examples/make_images.py)"
 caption = { en = "The main window", de = "Das Hauptfenster" }
@@ -58,11 +58,11 @@ id = "example-server"
 name = "Example.Server"
 summary = "A server (kind `server`): the store shows it locked until such packages exist"
 description = "A server package."
-repo = "FreeSynergy/example-server"
+repo = "FreeSynergy-Net/example-server"
 tag = "v0.0.1"
 asset = "example-server-{version}-linux-x86_64.tar.gz"
 kind = "server"
-icon = "https://raw.githubusercontent.com/FreeSynergy/Catalog/main/examples/images/example-server-icon.png"
+icon = "https://raw.githubusercontent.com/FreeSynergy-Net/Catalog/main/examples/images/example-server-icon.png"
 provides = ["identity.oidc 1.0", "identity.accounts"]
 min_store = "0.0.13"           # first store version with the fixed reader; put into the real catalog only after it is released
 
@@ -71,9 +71,9 @@ id = "example-icons"
 name = "Example.Icons"
 summary = "An icon set (kind `icon-theme`)"
 description = "An icon set."
-repo = "FreeSynergy/example-icons"
+repo = "FreeSynergy-Net/example-icons"
 tag = "v0.0.1"
 asset = "example-icons-{version}-linux-x86_64.tar.gz"
 kind = "icon-theme"
 min_store = "0.0.13"
-icon = "https://raw.githubusercontent.com/FreeSynergy/Catalog/main/examples/images/example-icons-icon.png"
+icon = "https://raw.githubusercontent.com/FreeSynergy-Net/Catalog/main/examples/images/example-icons-icon.png"

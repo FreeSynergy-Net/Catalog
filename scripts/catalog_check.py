@@ -1,4 +1,4 @@
-"""Checks for the generator: settings of one run (CTX), the capability list of fs-interfaces, and `check` of all packages."""
+"""Checks for the generator: settings of one run (CTX), the capability list of fs-kernel-interfaces, and `check` of all packages."""
 import os
 import re
 import subprocess
@@ -6,7 +6,7 @@ import sys
 
 import catalog_schema as schema
 
-DEFAULT_CAPS_REF = "v0.0.21"  # the tag of fs-interfaces whose capabilities.txt tests/fixtures/capabilities.txt is a snapshot of
+DEFAULT_CAPS_REF = "v0.0.21"  # the tag of fs-kernel-interfaces whose capabilities.txt tests/fixtures/capabilities.txt is a snapshot of
 # Settings of this run (set by main; defaults let `entry` be called alone, as the tests do).
 CTX = {"schema": 1, "caps": None, "caps_file": None, "caps_ref": DEFAULT_CAPS_REF}
 
@@ -16,7 +16,7 @@ class CapabilityListError(Exception):
 
 
 def capabilities():
-    """The capability list of fs-interfaces (ADR 0068): ONE list, read from there, never copied here. A local file
+    """The capability list of fs-kernel-interfaces (ADR 0068): ONE list, read from there, never copied here. A local file
     (`--capabilities FILE` or $FS_CAPABILITIES_FILE) is for offline runs and tests; otherwise the pinned tag is read with `gh api`."""
     if CTX["caps"] is None:
         path = CTX["caps_file"] or os.environ.get("FS_CAPABILITIES_FILE")
@@ -25,10 +25,10 @@ def capabilities():
                 text = f.read()
         else:
             done = subprocess.run(
-                ["gh", "api", "-H", "Accept: application/vnd.github.raw", f"repos/FreeSynergy/fs-interfaces/contents/schema/capabilities.txt?ref={CTX['caps_ref']}"],
+                ["gh", "api", "-H", "Accept: application/vnd.github.raw", f"repos/FreeSynergy-Net/fs-kernel-interfaces/contents/schema/capabilities.txt?ref={CTX['caps_ref']}"],
                 capture_output=True, text=True)
             if done.returncode != 0:
-                raise CapabilityListError(f"cannot read the capability list of fs-interfaces {CTX['caps_ref']}: {done.stderr.strip() or 'gh api failed'}")
+                raise CapabilityListError(f"cannot read the capability list of fs-kernel-interfaces {CTX['caps_ref']}: {done.stderr.strip() or 'gh api failed'}")
             text = done.stdout
         CTX["caps"] = schema.parse_capabilities(text)
         if not CTX["caps"]:

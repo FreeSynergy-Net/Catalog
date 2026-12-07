@@ -71,7 +71,7 @@ class Hardening(unittest.TestCase):
         old = '  <component type="x">\n    <id>fs-x</id>\n    <releases>\n      <release version="0.0.2">\n      </release>\n    </releases>\n  </component>'
         with tempfile.TemporaryDirectory() as d:
             (pathlib.Path(d) / "catalog.xml").write_text(f"<components>\n{old}\n</components>\n")
-            (pathlib.Path(d) / "p.toml").write_text('[[package]]\nid="fs-x"\nname="X"\nsummary="s"\nrepo="FreeSynergy/fs-x"\ntag="v0.0.2"\nasset="a"\nicon="https://x/i.png"\n')
+            (pathlib.Path(d) / "p.toml").write_text('[[package]]\nid="fs-x"\nname="X"\nsummary="s"\nrepo="FreeSynergy-Net/fs-x"\ntag="v0.0.2"\nasset="a"\nicon="https://x/i.png"\n')
             def down(_u, _l=None):
                 raise gen.Transient("net down")
             with mock.patch.object(gen, "HERE", d), mock.patch.object(gen, "gh", lambda _p: release_for({"id": "fs-x", "tag": "v0.0.2", "asset": "a"})), \

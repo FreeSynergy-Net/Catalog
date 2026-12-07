@@ -21,10 +21,10 @@ def load(name):
 gen = load("gen_catalog")
 S = gen.schema
 CAPS = S.parse_capabilities(CAPS_FILE.read_text())
-RAW = "https://raw.githubusercontent.com/FreeSynergy/Catalog/main/"
+RAW = "https://raw.githubusercontent.com/FreeSynergy-Net/Catalog/main/"
 
 GOOD = {
-    "id": "fs-x", "name": "X", "summary": "s", "description": "d", "repo": "FreeSynergy/fs-x", "tag": "v0.0.2",
+    "id": "fs-x", "name": "X", "summary": "s", "description": "d", "repo": "FreeSynergy-Net/fs-x", "tag": "v0.0.2",
     "asset": "fs-x-{version}-linux-x86_64.tar.gz", "kind": "program", "icon": "https://x/i.png", "provides": ["tasks 1.0"],
 }
 

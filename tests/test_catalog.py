@@ -26,11 +26,11 @@ TOML = '''[[package]]
 id = "fs-x"
 name = "X"
 summary = "s"
-repo = "FreeSynergy/fs-x"
+repo = "FreeSynergy-Net/fs-x"
 tag = "v0.0.2"
 asset = "fs-x-{version}-linux-x86_64.tar.gz"
 '''
-PKG = {"id": "fs-x", "repo": "FreeSynergy/fs-x", "tag": "v0.0.2", "asset": "fs-x-{version}-linux-x86_64.tar.gz"}
+PKG = {"id": "fs-x", "repo": "FreeSynergy-Net/fs-x", "tag": "v0.0.2", "asset": "fs-x-{version}-linux-x86_64.tar.gz"}
 
 
 def release(tag, draft=False, extra=()):
@@ -90,7 +90,7 @@ class BumpTest(unittest.TestCase):
         self.assertEqual(text, TOML)
 
     def test_foreign_repo_ignored(self):
-        evil = TOML.replace("FreeSynergy/fs-x", "someone/fs-x")
+        evil = TOML.replace("FreeSynergy-Net/fs-x", "someone/fs-x")
         text, _ = self.run_bump([release("v0.0.9")], toml=evil)
         self.assertEqual(text, evil)
 
