@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<components version="1.0" origin="freesynergy" fs-serial="1796361575" fs-expires="1799385575">
+<components version="1.0" origin="freesynergy" fs-serial="1796657812" fs-expires="1799681812">
   <component type="desktop-application">
     <id>fs-packages</id>
     <name>FreeSynergy.Packages</name>
@@ -487,47 +487,47 @@
       <release version="0.0.5" date="2026-11-20">
         <artifacts>
           <artifact type="binary" platform="x86_64-linux-gnu">
-            <location>https://github.com/FreeSynergy-Net/fs-forms/releases/download/v0.0.5/fs-forms-0.0.5-linux-x86_64.tar.gz</location>
+            <location>https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-0.0.5-linux-x86_64.tar.gz</location>
             <checksum type="sha256">ddde7162119253f4ba63982d994520081640ab8c2dbba762299db4606c97714e</checksum>
             <size type="download">12705331</size>
           </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-forms/releases/download/v0.0.5/fs-forms-0.0.5-1.aarch64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-forms/releases/download/v0.0.5/fs-forms-0.0.5-1.aarch64.rpm</location>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-0.0.5-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-0.0.5-1.aarch64.rpm</location>
             <checksum type="sha256">f3d234dd8e20ef75680dd8a8ee6efdc8e618853b1ee23e9e8676fc4ed3b0abcb</checksum>
             <size type="download">695391</size>
           </artifact>
-          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-forms/releases/download/v0.0.5/fs-forms-0.0.5-1.x86_64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-forms/releases/download/v0.0.5/fs-forms-0.0.5-1.x86_64.rpm</location>
+          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-0.0.5-1.x86_64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-0.0.5-1.x86_64.rpm</location>
             <checksum type="sha256">14fc03e2510cba8c76e21b10658699c83fc9eb00bdc29d6dd9f1f3753bb99bd0</checksum>
             <size type="download">1017279</size>
           </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-forms/releases/download/v0.0.5/fs-forms-simple-0.0.5-1.aarch64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-forms/releases/download/v0.0.5/fs-forms-simple-0.0.5-1.aarch64.rpm</location>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-simple-0.0.5-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-simple-0.0.5-1.aarch64.rpm</location>
             <checksum type="sha256">6862002fce351233baa65d0358b2b49fb5dc855e3980ed29848ca4f6ec7f6d85</checksum>
             <size type="download">7627402</size>
           </artifact>
-          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-forms/releases/download/v0.0.5/fs-forms-simple-0.0.5-1.x86_64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-forms/releases/download/v0.0.5/fs-forms-simple-0.0.5-1.x86_64.rpm</location>
+          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-simple-0.0.5-1.x86_64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-simple-0.0.5-1.x86_64.rpm</location>
             <checksum type="sha256">78903777ffae7e30d1da98e47663591b13d360c9b238157f1776b8f4ee293df3</checksum>
             <size type="download">8228486</size>
           </artifact>
-          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-forms/releases/download/v0.0.5/fs-forms-simple_0.0.5-1_amd64.deb.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-forms/releases/download/v0.0.5/fs-forms-simple_0.0.5-1_amd64.deb</location>
+          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-simple_0.0.5-1_amd64.deb.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-simple_0.0.5-1_amd64.deb</location>
             <checksum type="sha256">58da7431ad2b679fbec403d278cd3e8b7b1961ab411d0d7036d394d55db03427</checksum>
             <size type="download">7654924</size>
           </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-forms/releases/download/v0.0.5/fs-forms-simple_0.0.5-1_arm64.deb.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-forms/releases/download/v0.0.5/fs-forms-simple_0.0.5-1_arm64.deb</location>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-simple_0.0.5-1_arm64.deb.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-simple_0.0.5-1_arm64.deb</location>
             <checksum type="sha256">b2e2383d2b1e3f4b480b7da4bf26b49d65774b3059cef114e5a07fc0f5056958</checksum>
             <size type="download">6647020</size>
           </artifact>
-          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-forms/releases/download/v0.0.5/fs-forms_0.0.5-1_amd64.deb.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-forms/releases/download/v0.0.5/fs-forms_0.0.5-1_amd64.deb</location>
+          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms_0.0.5-1_amd64.deb.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms_0.0.5-1_amd64.deb</location>
             <checksum type="sha256">57c5250578be4766ba3db5ec1b3c0271be5c48cbd9022d3c55207eb4b5f7f498</checksum>
             <size type="download">915456</size>
           </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-forms/releases/download/v0.0.5/fs-forms_0.0.5-1_arm64.deb.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-forms/releases/download/v0.0.5/fs-forms_0.0.5-1_arm64.deb</location>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms_0.0.5-1_arm64.deb.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms_0.0.5-1_arm64.deb</location>
             <checksum type="sha256">856a61685238ada64fb4915676bb54e0bc316bc08300888323894abe13b27cc3</checksum>
             <size type="download">593912</size>
           </artifact>
@@ -537,7 +537,7 @@
     <custom>
       <value key="fs:kind">program</value>
       <value key="fs:format">tar.gz</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-forms/releases/download/v0.0.5/fs-forms-0.0.5-linux-x86_64.tar.gz.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-0.0.5-linux-x86_64.tar.gz.asc</value>
     </custom>
   </component>
   <component type="desktop-application">
@@ -741,17 +741,17 @@
       <release version="26.11_6" date="2026-11-23">
         <artifacts>
           <artifact type="binary" platform="x86_64-linux-gnu">
-            <location>https://github.com/FreeSynergy-Net/fs-zentinel/releases/download/v26.11_6/zentinel-26.11_6-linux-amd64.tar.gz</location>
+            <location>https://github.com/FreeSynergy-Net/fs-service-zentinel/releases/download/v26.11_6/zentinel-26.11_6-linux-amd64.tar.gz</location>
             <checksum type="sha256">4c1b1011cb856fe884fbf5c5f9e3a3b1997addb4f37791914494cfffae85668f</checksum>
             <size type="download">20550668</size>
           </artifact>
-          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-zentinel/releases/download/v26.11_6/zentinel_26.11.6-1_amd64.deb.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-zentinel/releases/download/v26.11_6/zentinel_26.11.6-1_amd64.deb</location>
+          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-service-zentinel/releases/download/v26.11_6/zentinel_26.11.6-1_amd64.deb.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-service-zentinel/releases/download/v26.11_6/zentinel_26.11.6-1_amd64.deb</location>
             <checksum type="sha256">b182e2ef956611b176a494294d34ee0f98387f47401c2a77fb29866cfac393ca</checksum>
             <size type="download">9045740</size>
           </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-zentinel/releases/download/v26.11_6/zentinel_26.11.6-1_arm64.deb.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-zentinel/releases/download/v26.11_6/zentinel_26.11.6-1_arm64.deb</location>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-service-zentinel/releases/download/v26.11_6/zentinel_26.11.6-1_arm64.deb.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-service-zentinel/releases/download/v26.11_6/zentinel_26.11.6-1_arm64.deb</location>
             <checksum type="sha256">a25fd7679de89b5fa8fc9e54a785b11ca8047d69ee6a30d413143fc60453d1e3</checksum>
             <size type="download">7611240</size>
           </artifact>
@@ -769,7 +769,7 @@
     <custom>
       <value key="fs:kind">server</value>
       <value key="fs:format">tar.gz</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-zentinel/releases/download/v26.11_6/zentinel-26.11_6-linux-amd64.tar.gz.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-service-zentinel/releases/download/v26.11_6/zentinel-26.11_6-linux-amd64.tar.gz.asc</value>
       <value key="fs:provides">gateway.reverse-proxy</value>
       <value key="fs:upstream">https://github.com/zentinelproxy/zentinel</value>
       <value key="fs:source-code">https://github.com/FreeSynergy/fs-zentinel/releases/download/v26.11_3/zentinel-26.11_3-source.tar.gz</value>
