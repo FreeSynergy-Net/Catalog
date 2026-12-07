@@ -36,7 +36,7 @@ TOML = '''[[package]]
 id = "fs-x"
 name = "X"
 summary = "s"
-repo = "FreeSynergy/fs-x"
+repo = "FreeSynergy-Net/fs-x"
 tag = "v0.0.2"
 asset = "fs-x-{version}-linux-x86_64.tar.gz"
 '''

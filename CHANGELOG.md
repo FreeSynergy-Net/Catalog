@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (unreviewed/rename-a2)
+
+- Addresses follow the naming wave: every `repo` is `FreeSynergy-Net/...`; `fs-forms` now lives in `fs-kernel-forms`, `fs-zentinel` in `fs-service-zentinel` (ids, names and asset names unchanged). `bump_catalog.py` accepts repos under `FreeSynergy-Net/` only; the capability list is read from `fs-kernel-interfaces`.
+
 ## Unreleased (unreviewed/inst-8-docs)
 
 - Docs for the optional key `format` (`tar.gz` default | `rpm`) in `docs/format.md` and `docs/format.de.md`; `rpm` = one noarch rpm as main file, no `platform` (selection: fits any machine; installing needs an rpm system).

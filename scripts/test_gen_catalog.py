@@ -6,7 +6,7 @@ names = ["fs-store-0.0.9-linux-x86_64.tar.gz","fs-store-0.0.9-1.x86_64.rpm","fs-
 assets = [{"name": n, "browser_download_url": "https://x/"+n} for n in names] + [{"name": n+".asc", "browser_download_url": "https://x/"+n+".asc"} for n in names[:-3]+[names[5]]]
 g.gh = lambda path: {"tag_name": "v0.0.9", "draft": False, "assets": assets}
 g.sums = lambda r: {n: "ab" for n in names}
-x = g.entry({"repo": "FreeSynergy/fs-store", "tag": "v0.0.9", "asset": "fs-store-{version}-linux-x86_64.tar.gz", "id": "fs-store", "name": "S", "summary": "s"})
+x = g.entry({"repo": "FreeSynergy-Net/fs-store", "tag": "v0.0.9", "asset": "fs-store-{version}-linux-x86_64.tar.gz", "id": "fs-store", "name": "S", "summary": "s"})
 import re
 assert sorted(re.findall(r'platform="([^"]+)" fs-format="([^"]+)"', x)) == sorted([("aarch64-linux-gnu","rpm"),("x86_64-linux-gnu","rpm"),("x86_64-windows-msvc","exe"),("x86_64-linux-gnu","deb"),("aarch64-linux-gnu","deb")])
 print("ok")

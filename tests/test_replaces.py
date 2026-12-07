@@ -4,7 +4,7 @@ import xml.etree.ElementTree as ET
 
 from support import GOOD, S, build, messages, problems, with_
 
-OTHER = {**GOOD, "id": "fs-y", "name": "Y", "repo": "FreeSynergy/fs-y", "asset": "fs-y-{version}-linux-x86_64.tar.gz"}
+OTHER = {**GOOD, "id": "fs-y", "name": "Y", "repo": "FreeSynergy-Net/fs-y", "asset": "fs-y-{version}-linux-x86_64.tar.gz"}
 
 
 def catalog_errors(packages, retired=None):
