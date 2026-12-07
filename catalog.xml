@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<components version="1.0" origin="freesynergy" fs-serial="1796657812" fs-expires="1799681812">
+<components version="1.0" origin="freesynergy" fs-serial="1796686969" fs-expires="1799710969">
   <component type="desktop-application">
     <id>fs-packages</id>
     <name>FreeSynergy.Packages</name>
@@ -8,32 +8,32 @@
     <description xml:lang="de"><p>FreeSynergy Packages: Programme, Frontends, Komponenten und Themes von FreeSynergy installieren, aktualisieren und entfernen. Alles stammt aus signierten Katalogen und wird vor der Installation gegen den Projektschlüssel geprüft; ein fehlgeschlagenes Update wird zurückgerollt.</p></description>
     <url type="homepage">https://github.com/FreeSynergy/fs-packages</url>
     <releases>
-      <release version="0.0.22" date="2026-11-17">
+      <release version="0.0.24" date="2026-12-07">
         <artifacts>
           <artifact type="binary" platform="x86_64-linux-gnu">
-            <location>https://github.com/FreeSynergy-Net/fs-packages/releases/download/v0.0.22/fs-packages-0.0.22-linux-x86_64.tar.gz</location>
-            <checksum type="sha256">fadef4b08f16a056e2eac74ceae26baa04ed7f197a5dc6b8f52cbeca844d2fe7</checksum>
-            <size type="download">17260494</size>
+            <location>https://github.com/FreeSynergy-Net/fs-packages/releases/download/v0.0.24/fs-packages-0.0.24-linux-x86_64.tar.gz</location>
+            <checksum type="sha256">08e80847d70243108443338567f8b05719a1d6c087547c4dd06774993b04a425</checksum>
+            <size type="download">8781497</size>
           </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-packages/releases/download/v0.0.22/fs-packages-0.0.22-1.aarch64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-packages/releases/download/v0.0.22/fs-packages-0.0.22-1.aarch64.rpm</location>
-            <checksum type="sha256">a002e4cd54288701a5125874576e832b392e7fad5b5e835e6f27aa87aea9d3c9</checksum>
-            <size type="download">11329162</size>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-packages/releases/download/v0.0.24/fs-packages-0.0.24-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-packages/releases/download/v0.0.24/fs-packages-0.0.24-1.aarch64.rpm</location>
+            <checksum type="sha256">d368b76ebcca9f02c683f2f5dce8199f661b66e37fce07f52709d237dce3af59</checksum>
+            <size type="download">5627826</size>
           </artifact>
-          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-packages/releases/download/v0.0.22/fs-packages-0.0.22-1.x86_64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-packages/releases/download/v0.0.22/fs-packages-0.0.22-1.x86_64.rpm</location>
-            <checksum type="sha256">f86887e074783836466bd6b3fcc64000f44e4cc3a9d899a7907a904855ee9e95</checksum>
-            <size type="download">12383585</size>
+          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-packages/releases/download/v0.0.24/fs-packages-0.0.24-1.x86_64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-packages/releases/download/v0.0.24/fs-packages-0.0.24-1.x86_64.rpm</location>
+            <checksum type="sha256">8cec383cdf7bc3b6b178c58c7ae77a625bd01ef645d1705d8badea1c14fc7fc8</checksum>
+            <size type="download">6235698</size>
           </artifact>
-          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-packages/releases/download/v0.0.22/fs-packages_0.0.22-1_amd64.deb.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-packages/releases/download/v0.0.22/fs-packages_0.0.22-1_amd64.deb</location>
-            <checksum type="sha256">eac73c3e4ae85047f7a87d682e3c84737913259aa2ee76b6a795d6a61d94cc82</checksum>
-            <size type="download">11496088</size>
+          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-packages/releases/download/v0.0.24/fs-packages_0.0.24-1_amd64.deb.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-packages/releases/download/v0.0.24/fs-packages_0.0.24-1_amd64.deb</location>
+            <checksum type="sha256">24345c80a9db329e52e0e101b525413a736717a82d548fbe631bd40b67ed3884</checksum>
+            <size type="download">5713248</size>
           </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-packages/releases/download/v0.0.22/fs-packages_0.0.22-1_arm64.deb.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-packages/releases/download/v0.0.22/fs-packages_0.0.22-1_arm64.deb</location>
-            <checksum type="sha256">05a8d5f9c248db240d020516b8f9852825ab6e9444251d65f5c7c327f37bc3fb</checksum>
-            <size type="download">9802616</size>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-packages/releases/download/v0.0.24/fs-packages_0.0.24-1_arm64.deb.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-packages/releases/download/v0.0.24/fs-packages_0.0.24-1_arm64.deb</location>
+            <checksum type="sha256">4be2e911acd84966fd115b9b1ba894c8eb95311daec38d2fabdeb626c31faf27</checksum>
+            <size type="download">4861340</size>
           </artifact>
         </artifacts>
       </release>
@@ -41,7 +41,7 @@
     <custom>
       <value key="fs:kind">program</value>
       <value key="fs:format">tar.gz</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-packages/releases/download/v0.0.22/fs-packages-0.0.22-linux-x86_64.tar.gz.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-packages/releases/download/v0.0.24/fs-packages-0.0.24-linux-x86_64.tar.gz.asc</value>
     </custom>
   </component>
   <component type="desktop-application">
@@ -52,12 +52,12 @@
     <description xml:lang="de"><p>Arbeitsversion. Plane, was zu tun ist: Listen, Status- und Kanban-Ansichten, Fälligkeiten und Beziehungen zwischen Aufgaben. Die Daten liegen im Modul planning, das mit dem Paket kommt. Deine Aufgaben bleiben in deinem eigenen Datenordner.</p></description>
     <url type="homepage">https://github.com/FreeSynergy/fs-tasks</url>
     <releases>
-      <release version="0.0.14" date="2026-12-01">
+      <release version="0.0.16" date="2026-12-07">
         <artifacts>
           <artifact type="binary">
-            <location>https://github.com/FreeSynergy-Net/fs-tasks/releases/download/v0.0.14/fs-tasks-0.0.14-1.noarch.rpm</location>
-            <checksum type="sha256">178a4b0f313ddf181f214c1cc8931f7f4cd2bdbf4d0a421d91b9ae3eccadcf42</checksum>
-            <size type="download">28148</size>
+            <location>https://github.com/FreeSynergy-Net/fs-tasks/releases/download/v0.0.16/fs-tasks-0.0.16-1.noarch.rpm</location>
+            <checksum type="sha256">e0f61ab3dc127cb3305ebbc0b4fa8ddbbaaf7d5e695d2948bb1e5f96667b240b</checksum>
+            <size type="download">29524</size>
           </artifact>
         </artifacts>
       </release>
@@ -65,7 +65,7 @@
     <custom>
       <value key="fs:kind">program</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-tasks/releases/download/v0.0.14/fs-tasks-0.0.14-1.noarch.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-tasks/releases/download/v0.0.16/fs-tasks-0.0.16-1.noarch.rpm.asc</value>
     </custom>
   </component>
   <component type="desktop-application">
