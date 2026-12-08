@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<components version="1.0" origin="freesynergy" fs-serial="1796686969" fs-expires="1799710969">
+<components version="1.0" origin="freesynergy" fs-serial="1796694012" fs-expires="1799718012">
   <component type="desktop-application">
     <id>fs-packages</id>
     <name>FreeSynergy.Packages</name>
     <summary>Install, update and remove FreeSynergy programs, frontends, components and themes</summary>
     <description xml:lang="en"><p>FreeSynergy Packages: install, update and remove FreeSynergy programs, frontends, components and themes. Everything comes from signed catalogs and is checked against the project key before it is installed; a failed update is rolled back.</p></description>
     <description xml:lang="de"><p>FreeSynergy Packages: Programme, Frontends, Komponenten und Themes von FreeSynergy installieren, aktualisieren und entfernen. Alles stammt aus signierten Katalogen und wird vor der Installation gegen den Projektschlüssel geprüft; ein fehlgeschlagenes Update wird zurückgerollt.</p></description>
-    <url type="homepage">https://github.com/FreeSynergy/fs-packages</url>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-packages</url>
     <releases>
       <release version="0.0.24" date="2026-12-07">
         <artifacts>
@@ -50,7 +50,7 @@
     <summary>Tasks and Kanban</summary>
     <description xml:lang="en"><p>Working version. Plan what has to be done: lists, status and Kanban views, due dates and relations between tasks. The data lives in the planning module, which comes with the package. Your tasks stay in your own data folder.</p></description>
     <description xml:lang="de"><p>Arbeitsversion. Plane, was zu tun ist: Listen, Status- und Kanban-Ansichten, Fälligkeiten und Beziehungen zwischen Aufgaben. Die Daten liegen im Modul planning, das mit dem Paket kommt. Deine Aufgaben bleiben in deinem eigenen Datenordner.</p></description>
-    <url type="homepage">https://github.com/FreeSynergy/fs-tasks</url>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-tasks</url>
     <releases>
       <release version="0.0.16" date="2026-12-07">
         <artifacts>
@@ -73,7 +73,7 @@
     <name>FreeSynergy.People</name>
     <summary>People and contacts</summary>
     <description><p>Your people and contacts: cards with names, mail, phone and notes, groups of people, and vCard import and export. Everything stays in your own data folder.</p></description>
-    <url type="homepage">https://github.com/FreeSynergy/fs-people</url>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-people</url>
     <releases>
       <release version="0.0.14" date="2026-11-16">
         <artifacts>
@@ -116,7 +116,7 @@
     <name>FreeSynergy.Calendars</name>
     <summary>Calendars and events</summary>
     <description><p>Plan your days: a window with month, week, day and an overview of events, shown in this preview with example data. The core (events with times and zones, repeating events, import and export as iCalendar) is not wired to the window yet. What is not built yet is shown and says so. Contract: draft.</p></description>
-    <url type="homepage">https://github.com/FreeSynergy/fs-calendars</url>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-calendars</url>
     <releases>
       <release version="0.0.5" date="2026-11-17">
         <artifacts>
@@ -179,7 +179,7 @@
     <name>FreeSynergy.Files</name>
     <summary>Files and folders</summary>
     <description><p>Your files in one place, kept under their real names: folders, files, upload and download, rename, move, copy, trash and restore, and storage places. Pictures are listed as a gallery facet. What is not built yet is shown and says so.</p></description>
-    <url type="homepage">https://github.com/FreeSynergy/fs-files</url>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-files</url>
     <releases>
       <release version="0.0.11" date="2026-11-16">
         <artifacts>
@@ -227,7 +227,7 @@
     <name>FreeSynergy.Texts</name>
     <summary>Texts that belong together</summary>
     <description><p>Texts that belong together: pages in a tree with links and backlinks, search, and import and export of Markdown. The window opens editable; pages can be made, renamed, deleted and saved there. Your texts stay in your own data folder.</p></description>
-    <url type="homepage">https://github.com/FreeSynergy/fs-texts</url>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-texts</url>
     <releases>
       <release version="0.0.13" date="2026-11-16">
         <artifacts>
@@ -270,7 +270,7 @@
     <name>FreeSynergy.Groups</name>
     <summary>Groups and nesting</summary>
     <description><p>Your groups: create, rename, set the kind of and delete groups in a window; nesting, members and invitations are in the program core. Works alone, no directory server needed.</p></description>
-    <url type="homepage">https://github.com/FreeSynergy/fs-groups</url>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-groups</url>
     <releases>
       <release version="0.0.2" date="2026-11-16">
         <artifacts>
@@ -313,7 +313,7 @@
     <name>FreeSynergy.Maps</name>
     <summary>Places and maps</summary>
     <description><p>Your places as lists and sheets. A first version: there is no map view yet, only the lists and the sheet of each place.</p></description>
-    <url type="homepage">https://github.com/FreeSynergy/fs-maps</url>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-maps</url>
     <releases>
       <release version="0.0.4" date="2026-11-16">
         <artifacts>
@@ -356,7 +356,7 @@
     <name>FreeSynergy.Draw</name>
     <summary>An endless board for ideas, drawings and diagrams</summary>
     <description><p>An endless board for ideas: shapes, text, arrows and drawings that several people can change at once without a referee. This first version is a window with its server that says plainly what works today and what comes; the engine behind it (boards, pages, merging, undo, SVG export) is not wired to the window yet, so nothing can be drawn there. What is not built yet is shown and says so. Contract: draft.</p></description>
-    <url type="homepage">https://github.com/FreeSynergy/fs-draw</url>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-draw</url>
     <releases>
       <release version="0.0.2" date="2026-11-17">
         <artifacts>
@@ -419,7 +419,7 @@
     <name>FreeSynergy.Messages</name>
     <summary>Mail, chat and AI agents in one place, encrypted only</summary>
     <description><p>Say something to someone: mail, chat and AI agents in one program, and a message is only sent if it can be sent encrypted. This first version is a window with its server that says plainly what works today and what comes; the core (message model, encrypted-only sending, mail and Matrix connectors, AI guard) is not wired to the window yet. What is not built yet is shown and says so. Contract: draft.</p></description>
-    <url type="homepage">https://github.com/FreeSynergy/fs-messages</url>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-messages</url>
     <releases>
       <release version="0.0.3" date="2026-11-17">
         <artifacts>
@@ -482,7 +482,7 @@
     <name>FreeSynergy.Forms</name>
     <summary>Surveys where an anonymous answer really is anonymous</summary>
     <description><p>Ask questions, collect answers and read the result: named or anonymous, where anonymous answers are kept in a separate box with no log and no time, and results appear only for a minimum group size. This first version is a window with its server that says plainly what works today and what comes; the core (surveys, ballots, results, counting methods, CSV export) is not connected to the window yet, so no survey can be made there. What is not built yet is shown and says so. Contract: draft.</p></description>
-    <url type="homepage">https://github.com/FreeSynergy/fs-forms</url>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-kernel-forms</url>
     <releases>
       <release version="0.0.5" date="2026-11-20">
         <artifacts>
@@ -545,7 +545,7 @@
     <name>FreeSynergy.Activities</name>
     <summary>What happened in your programs: one local timeline, newest first</summary>
     <description><p>See what happened in your programs: a timeline of activities as short summaries, never the content, kept local and yours. This first version is a window with its server that says plainly what works today and what comes; the core (timeline, filters, summaries, forgetting) is not wired to the window yet. What is not built yet is shown and says so. Contract: draft.</p></description>
-    <url type="homepage">https://github.com/FreeSynergy/fs-activities</url>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-activities</url>
     <releases>
       <release version="0.0.2" date="2026-11-17">
         <artifacts>
@@ -608,7 +608,7 @@
     <name>FreeSynergy.Resources</name>
     <summary>Things, rooms, material and time: what we have and need</summary>
     <description><p>Know what a group has and needs: things, rooms and material, and who may use them when. This first version is a window with its server that says plainly what works today and what comes; the core (reservations that cannot overbook, free time, needs and offers, your own capacity) is not connected to the window yet, so nothing can be managed in it. What is not built yet is shown and says so. Contract: draft.</p></description>
-    <url type="homepage">https://github.com/FreeSynergy/fs-resources</url>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-resources</url>
     <releases>
       <release version="0.0.2" date="2026-11-17">
         <artifacts>
@@ -671,7 +671,7 @@
     <name>FreeSynergy.Broadcast</name>
     <summary>Go live: one stream to several places</summary>
     <description><p>Send one live stream to several places at once. This first version is a window with its server that says plainly what works today and what comes; the core (streams, targets, forwarding) is not wired to the window yet, so no real stream is shown and nothing in it can be used yet. What is not built yet is shown and says so. Contract: draft.</p></description>
-    <url type="homepage">https://github.com/FreeSynergy/fs-broadcast</url>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-broadcast</url>
     <releases>
       <release version="0.0.2" date="2026-11-17">
         <artifacts>
@@ -735,8 +735,8 @@
     <summary>Reverse proxy with TLS, routing and rate limits</summary>
     <description xml:lang="en"><p>The Zentinel reverse proxy (Apache-2.0), mirrored and signed by FreeSynergy: TLS termination, routing by host and path, load balancing, health checks, rate limiting and reload while running. It installs as a system service that is not switched on by itself.</p></description>
     <description xml:lang="de"><p>Der Reverse-Proxy Zentinel (Apache-2.0), gespiegelt und signiert von FreeSynergy: TLS-Abschluss, Routing nach Host und Pfad, Lastverteilung, Gesundheitsprüfung, Ratenbegrenzung und Neuladen im Betrieb. Er wird als Systemdienst installiert, der nicht von selbst eingeschaltet wird.</p></description>
-    <url type="homepage">https://github.com/FreeSynergy/fs-zentinel</url>
-    <icon type="remote" fs-sha256="091ec5ec61ff26d35b1e2fa1ad720126583e3464bc660e98b846f4eab1344aac">https://raw.githubusercontent.com/FreeSynergy/Catalog/main/icons/server.png</icon>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-service-zentinel</url>
+    <icon type="remote" fs-sha256="091ec5ec61ff26d35b1e2fa1ad720126583e3464bc660e98b846f4eab1344aac">https://raw.githubusercontent.com/FreeSynergy-Net/Catalog/main/icons/server.png</icon>
     <releases>
       <release version="26.11_6" date="2026-11-23">
         <artifacts>
@@ -772,7 +772,7 @@
       <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-service-zentinel/releases/download/v26.11_6/zentinel-26.11_6-linux-amd64.tar.gz.asc</value>
       <value key="fs:provides">gateway.reverse-proxy</value>
       <value key="fs:upstream">https://github.com/zentinelproxy/zentinel</value>
-      <value key="fs:source-code">https://github.com/FreeSynergy/fs-zentinel/releases/download/v26.11_3/zentinel-26.11_3-source.tar.gz</value>
+      <value key="fs:source-code">https://github.com/FreeSynergy-Net/fs-service-zentinel/releases/download/v26.11_3/zentinel-26.11_3-source.tar.gz</value>
       <value key="fs:maker">Zentinel project</value>
       <value key="fs:min-store">0.0.13</value>
     </custom>
