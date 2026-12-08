@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased (unreviewed/german-texts)
+
+- Every `program` entry has its `description` in English and German. The English texts were checked against the release tag and narrowed where they promised more than the version can do (maps: it does have a map screen, without map data). Summaries of forms, resources and broadcast say only what works. `summary` carries no languages in the format, so it stays English. Written with AI help (Claude Sonnet 5.5).
+- Auf Deutsch: Jeder Eintrag der Art `program` hat seine `description` auf Englisch und Deutsch. Die englischen Texte sind am Release-Tag geprüft und dort zurückgenommen, wo sie mehr versprachen, als die Version kann (maps: eine Kartenseite gibt es, ohne Kartendaten). Die Kurzzeilen von forms, resources und broadcast sagen nur, was geht. `summary` kennt im Format keine Sprachen und bleibt englisch. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5).
+
 ## Unreleased (unreviewed/rename-a2)
 
 - Addresses follow the naming wave: every `repo` is `FreeSynergy-Net/...`; `fs-forms` now lives in `fs-kernel-forms`, `fs-zentinel` in `fs-service-zentinel` (ids, names and asset names unchanged). `bump_catalog.py` accepts repos under `FreeSynergy-Net/` only; the capability list is read from `fs-kernel-interfaces`.
