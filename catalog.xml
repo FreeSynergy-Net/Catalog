@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<components version="1.0" origin="freesynergy" fs-serial="1796694012" fs-expires="1799718012">
+<components version="1.0" origin="freesynergy" fs-serial="1796719098" fs-expires="1799743098">
   <component type="desktop-application">
     <id>fs-packages</id>
     <name>FreeSynergy.Packages</name>
@@ -52,12 +52,12 @@
     <description xml:lang="de"><p>Arbeitsversion. Plane, was zu tun ist: Listen, Status- und Kanban-Ansichten, Fälligkeiten und Beziehungen zwischen Aufgaben. Die Daten liegen im Modul planning, das mit dem Paket kommt. Deine Aufgaben bleiben in deinem eigenen Datenordner.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-tasks</url>
     <releases>
-      <release version="0.0.16" date="2026-12-07">
+      <release version="0.0.17" date="2026-12-08">
         <artifacts>
           <artifact type="binary">
-            <location>https://github.com/FreeSynergy-Net/fs-tasks/releases/download/v0.0.16/fs-tasks-0.0.16-1.noarch.rpm</location>
-            <checksum type="sha256">e0f61ab3dc127cb3305ebbc0b4fa8ddbbaaf7d5e695d2948bb1e5f96667b240b</checksum>
-            <size type="download">29524</size>
+            <location>https://github.com/FreeSynergy-Net/fs-tasks/releases/download/v0.0.17/fs-tasks-0.0.17-1.noarch.rpm</location>
+            <checksum type="sha256">15d43607541b77ec39ca08bd50646964237cd1c4b1a6eee2d2b6deed4e3794d9</checksum>
+            <size type="download">29615</size>
           </artifact>
         </artifacts>
       </release>
@@ -65,7 +65,7 @@
     <custom>
       <value key="fs:kind">program</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-tasks/releases/download/v0.0.16/fs-tasks-0.0.16-1.noarch.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-tasks/releases/download/v0.0.17/fs-tasks-0.0.17-1.noarch.rpm.asc</value>
     </custom>
   </component>
   <component type="desktop-application">
