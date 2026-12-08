@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased (unreviewed/io8-offers)
+
+- Every native package of a release is offered under its own name: the seven `<program>-simple` frontends are entries of their own, and each program names its frontend in `<requires><id>`. No target of a release holds two files any more. New keys `format = "native"` and `needs`. Known effect: the store 0.0.24 does not list the frontend entries and, where it installs rpm or deb, gets only the program file of these seven, which the system's package manager refuses without the frontend. (AI-assisted by Claude Sonnet 5.5)
+- Auf Deutsch: Jedes native Paket eines Release wird unter seinem eigenen Namen angeboten: die sieben Frontends `<programm>-simple` sind eigene Einträge, und jedes Programm nennt sein Frontend in `<requires><id>`. Kein Ziel eines Release hat mehr zwei Dateien. Bekannte Folge: der Store 0.0.24 listet die Frontend-Einträge nicht und bekommt dort, wo er rpm oder deb installiert, bei diesen sieben nur die Programmdatei, die die Paketverwaltung ohne das Frontend ablehnt. (Mit KI-Hilfe: Claude Sonnet 5.5)
+
 ## Unreleased (unreviewed/german-texts)
 
 - Every `program` entry has its `description` in English and German. On top of `catalog-names`: the maps short line is corrected, and fs-tasks no longer repeats the stage word (its catalog text still comes from its own `scaffold.toml`). The English texts were checked against the release tag and narrowed where they promised more than the version can do (maps: it does have a map screen, without map data). Summaries of forms, resources and broadcast say only what works. `summary` carries no languages in the format, so it stays English. Written with AI help (Claude Sonnet 5.5).

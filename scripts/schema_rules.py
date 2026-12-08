@@ -89,8 +89,10 @@ def validate(p, caps=None, schema=1):
     if not (is_str(kind) and kind in KINDS):
         c.err("kind", f"must be one of: {', '.join(KINDS)}")
     fmt = p.get("format", "tar.gz")
-    if fmt not in ("tar.gz", "rpm"):
-        c.err("format", "must be `tar.gz` (default) or `rpm`")
+    if fmt not in ("tar.gz", "rpm", "native"):
+        c.err("format", "must be `tar.gz` (default), `rpm` or `native`")
+    elif fmt == "native" and not (is_str(p.get("asset")) and p["asset"].endswith((".rpm", ".deb"))):
+        c.err("format", "`native` (no main file) needs `asset` naming one of the native packages (`.rpm` or `.deb`)")
     elif fmt == "rpm" and not (is_str(p.get("asset")) and p["asset"].endswith(".noarch.rpm")):
         c.err("format", "`rpm` as main file needs `asset` ending in `.noarch.rpm` (per-machine rpm files come by themselves next to a tar.gz)")
     for key in ("name", "summary"):
@@ -111,6 +113,7 @@ def validate(p, caps=None, schema=1):
     check_history(c, p)
     check_kind(c, p, kind, named)
     check_replaces(c, p)
+    check_needs(c, p)
     return c.issues
 
 
@@ -155,6 +158,19 @@ def check_replaces(c, p):
         seen.add(old)
 
 
+def check_needs(c, p):
+    """`needs = [{ id = "fs-x-simple", version = "{version}" }]`: other entries this one cannot be installed without (AppStream
+    `<requires><id>`, at least that version; `{version}` is the version of this entry). Not `requires`, the capability list."""
+    value = p.get("needs")
+    if value is None:
+        return
+    ok = isinstance(value, list) and value and all(
+        isinstance(n, dict) and set(n) == {"id", "version"} and is_str(n["id"]) and ID_RE.match(n["id"]) and n["id"] != p.get("id")
+        and is_str(n["version"]) and (n["version"] == "{version}" or SEMVER.match(n["version"])) for n in value)
+    if not ok:
+        c.err("needs", 'must be a non-empty list like [{ id = "fs-x-simple", version = "{version}" }] naming other entries')
+
+
 def parse_retired(text):
     """The names on the left of `old -> new  # reason` lines of retired-names.txt (fs-tool-release, scripts/): given up, never given out again."""
     names = set()
@@ -174,6 +190,10 @@ def check_catalog(packages, retired=None):
     ids = [p["id"] for p in packages if isinstance(p, dict) and is_str(p.get("id"))]
     for i in sorted({x for x in ids if ids.count(x) > 1}):
         issues.append(Issue(True, i, "id", "is the id of more than one entry"))
+    for p in packages:  # what an entry needs must be offered by this catalog, else nobody can install it
+        for n in (p.get("needs") if isinstance(p, dict) and isinstance(p.get("needs"), list) else []):
+            if isinstance(n, dict) and is_str(n.get("id")) and n["id"] not in ids:
+                issues.append(Issue(True, p.get("id", "?"), "needs", f"`{n['id']}` is not an entry of this catalog"))
     taken = {}
     for p in packages:
         if not isinstance(p, dict) or not is_str(p.get("id")) or not isinstance(p.get("replaces"), list):

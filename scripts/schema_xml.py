@@ -39,7 +39,9 @@ def screenshots_xml(shots, hashes):
 
 def custom_values(p, kind, format_, signature_url):
     """The `<custom>` values, in a fixed order. The first three are the ones of format 1."""
-    vals = [("fs:kind", kind), ("fs:format", format_), ("fs:signature", signature_url)]
+    vals = [("fs:kind", kind)]
+    if format_ != "native":  # without a main file every artifact names its own format and signature
+        vals += [("fs:format", format_), ("fs:signature", signature_url)]
     for field in ("provides", "requires", "recommends"):
         if p.get(field):
             vals.append((f"fs:{field}", format_capabilities(p[field])))
@@ -64,6 +66,15 @@ def custom_values(p, kind, format_, signature_url):
     if p.get("min_store"):
         vals.append(("fs:min-store", p["min_store"]))
     return "".join(f"\n      <value key={quoteattr(k)}>{escape(str(v))}</value>" for k, v in vals)
+
+
+def requires_xml(p, version):
+    """AppStream `<requires><id>`: the components this one needs, from `needs`."""
+    needs = p.get("needs") or []
+    if not needs:
+        return ""
+    items = "".join(f"\n      <id version={quoteattr(n['version'].replace('{version}', version))} compare=\"ge\">{escape(n['id'])}</id>" for n in needs)
+    return f"\n    <requires>{items}\n    </requires>"
 
 
 def replaces_xml(p):

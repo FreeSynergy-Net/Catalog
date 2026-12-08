@@ -121,7 +121,8 @@ def with_own_texts(p):
     `stage` (the program's word for how far it is) is put in front of summary and description."""
     out = dict(p)
     own = None
-    if not p.get("upstream"):
+    # a frontend lives in its program's repository: the texts there are the program's, not its own
+    if not p.get("upstream") and p.get("kind") != "frontend":
         own = next((found for found in (source(p) for source in OWN_TEXTS) if found), None)
     for field, value in (own or {}).items():
         if not value or (field == "summary" and p.get("own_summary") is False):
@@ -140,13 +141,26 @@ def with_own_texts(p):
     return out
 
 
-# (file name ending, fs-format, platform): what the store's catalog reader (fs-packages-catalog) matches by arch and system.
+def _rpm_name(file):  # <name>-<version>-<release>.<arch>.rpm
+    return file.rsplit("-", 2)[0]
+
+
+def _deb_name(file):  # <name>_<version>_<arch>.deb
+    return file.split("_", 1)[0]
+
+
+def _setup_name(file):  # <name>-<version>-windows-x86_64-setup.exe
+    return file.removesuffix("-windows-x86_64-setup.exe").rsplit("-", 1)[0]
+
+
+# (file name ending, fs-format, platform, package name in the file name): what the store's catalog reader (fs-packages-catalog)
+# matches by arch and system. A file belongs to the entry whose id is its package name, so one target never holds two files.
 NATIVE = [
-    (".x86_64.rpm", "rpm", "x86_64-linux-gnu"),
-    (".aarch64.rpm", "rpm", "aarch64-linux-gnu"),
-    ("_amd64.deb", "deb", "x86_64-linux-gnu"),
-    ("_arm64.deb", "deb", "aarch64-linux-gnu"),
-    ("-windows-x86_64-setup.exe", "exe", "x86_64-windows-msvc"),
+    (".x86_64.rpm", "rpm", "x86_64-linux-gnu", _rpm_name),
+    (".aarch64.rpm", "rpm", "aarch64-linux-gnu", _rpm_name),
+    ("_amd64.deb", "deb", "x86_64-linux-gnu", _deb_name),
+    ("_arm64.deb", "deb", "aarch64-linux-gnu", _deb_name),
+    ("-windows-x86_64-setup.exe", "exe", "x86_64-windows-msvc", _setup_name),
 ]
 
 
@@ -170,7 +184,9 @@ def entry(p):
         raise Skip(f"{wanted}: not in SHA256SUMS.txt")
     q = quoteattr
     kind = p.get("kind", "program")
-    main_format = p.get("format", "tar.gz")  # main file: tar.gz (default) or one noarch rpm (the store reads `fs:format`, no `platform` = selection: fits any machine; installing needs an rpm system)
+    # main file: tar.gz (default), one noarch rpm (the store reads `fs:format`, no `platform` = selection: fits any machine; installing
+    # needs an rpm system), or `native` = no main file, only the native packages named like the id (`asset` is one of them)
+    main_format = p.get("format", "tar.gz")
     platform_attr = "" if main_format == "rpm" else ' platform="x86_64-linux-gnu"'
     # optional PNG icon: `icon = "https://..."` in packages.toml; its SHA-256 goes into the signed catalog
     icon_line = ""
@@ -191,8 +207,8 @@ def entry(p):
     names = {x["name"] for x in release["assets"]}
     for a in sorted(release["assets"], key=lambda a: a["name"]):
         n = a["name"]
-        for suffix, fmt, platform in NATIVE:
-            if n.endswith(suffix) and (n + ".asc") in names and n in sha_by_name:
+        for suffix, fmt, platform, package_of in NATIVE:
+            if n.endswith(suffix) and (n + ".asc") in names and n in sha_by_name and package_of(n) == p["id"]:
                 sig_url = next(x["browser_download_url"] for x in release["assets"] if x["name"] == n + ".asc")
                 native_lines += f"""
           <artifact type="binary" platform="{platform}" fs-format="{fmt}" fs-signature={q(sig_url)}>
@@ -201,12 +217,18 @@ def entry(p):
           </artifact>"""
     if kind == "server" and not native_lines:  # ADR 0077 section 3: a server enters the catalog only with a signed rpm or deb
         raise Skip(f"{p['repo']} {p['tag']}: a server needs a signed rpm or deb in the release (none with .asc and a line in SHA256SUMS.txt)")
+    if main_format == "native" and not native_lines:
+        raise Skip(f"{p['repo']} {p['tag']}: no signed native package named {p['id']}")
+    main_lines = "" if main_format == "native" else f"""
+          <artifact type="binary"{platform_attr}>
+            <location>{escape(asset['browser_download_url'])}</location>
+            <checksum type="sha256">{sha}</checksum>{size_line(asset.get('size'), 'download')}{size_line((p.get("installed_size") or {}).get(version), 'installed')}
+          </artifact>"""
     # releases: the current one (date from GitHub, change text from `history`), then the older ones named in `history`
     history = {h["version"]: h for h in p.get("history", [])}
     mine = history.get(version, {})
     date = mine.get("date") or str(release.get("published_at") or "")[:10]
     date_attr = f" date={q(date)}" if schema.DATE.match(date) else ""
-    installed = (p.get("installed_size") or {}).get(version)
     older = ""
     for v in sorted((v for v in history if v != version), key=schema.tag_key, reverse=True):
         h = history[v]
@@ -216,14 +238,10 @@ def entry(p):
     p = with_own_texts(p)
     component = f"""  <component type="{schema.KINDS[kind]}">
     <id>{escape(p['id'])}</id>{schema.translated_xml('name', p['name'])}{schema.translated_xml('summary', p['summary'])}{schema.description_xml(p)}
-    <url type="homepage">https://github.com/{escape(p['repo'])}</url>{icon_line}{provides_line}{schema.replaces_xml(p)}{schema.screenshots_xml(shots, hashes)}
+    <url type="homepage">https://github.com/{escape(p['repo'])}</url>{icon_line}{provides_line}{schema.replaces_xml(p)}{schema.requires_xml(p, version)}{schema.screenshots_xml(shots, hashes)}
     <releases>
       <release version={q(version)}{date_attr}>{schema.release_description_xml(mine.get('changes'))}
-        <artifacts>
-          <artifact type="binary"{platform_attr}>
-            <location>{escape(asset['browser_download_url'])}</location>
-            <checksum type="sha256">{sha}</checksum>{size_line(asset.get('size'), 'download')}{size_line(installed, 'installed')}
-          </artifact>{native_lines}
+        <artifacts>{main_lines}{native_lines}
         </artifacts>
       </release>{older}
     </releases>
@@ -256,7 +274,8 @@ def previous(component_id):
     except OSError:
         return None
     for block in re.findall(r"  <component .*?</component>", text, re.S):
-        if f"<id>{escape(component_id)}</id>" in block:
+        found = re.search(r"<id>([^<]*)</id>", block)  # the first one is the component's own (`<requires>` comes later)
+        if found and found[1] == escape(component_id):
             return block
     return None
 

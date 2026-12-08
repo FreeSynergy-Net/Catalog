@@ -48,6 +48,19 @@ repo = "FreeSynergy-Net/fs-calendars"
 tag = "v0.0.5"
 asset = "fs-calendars-{version}-linux-x86_64.tar.gz"
 kind = "program"
+needs = [{ id = "fs-calendars-simple", version = "{version}" }]
+
+[[package]]
+id = "fs-calendars-simple"
+stage = { en = "Preview", de = "Vorschau" }
+name = "Calendars (simple frontend)"
+summary = "The window \"simple\" of Calendars; the Calendars system package needs it"
+description = { en = "The frontend \"simple\" of Calendars, as its own system package. The system package of Calendars cannot be installed without it. It is no further along than Calendars itself: see there what works in this version.", de = "Das Frontend \"simple\" von Calendars als eigenes Systempaket. Ohne es lässt sich das Systempaket von Calendars nicht installieren. Es ist nicht weiter als Calendars selbst: was in dieser Version geht, steht dort." }
+repo = "FreeSynergy-Net/fs-calendars"
+tag = "v0.0.5"
+asset = "fs-calendars-simple-{version}-1.x86_64.rpm"
+format = "native"
+kind = "frontend"
 
 [[package]]
 id = "fs-files"
@@ -102,6 +115,19 @@ repo = "FreeSynergy-Net/fs-draw"
 tag = "v0.0.2"
 asset = "fs-draw-{version}-linux-x86_64.tar.gz"
 kind = "program"
+needs = [{ id = "fs-draw-simple", version = "{version}" }]
+
+[[package]]
+id = "fs-draw-simple"
+stage = { en = "Preview", de = "Vorschau" }
+name = "Draw (simple frontend)"
+summary = "The window \"simple\" of Draw; the Draw system package needs it"
+description = { en = "The frontend \"simple\" of Draw, as its own system package. The system package of Draw cannot be installed without it. It is no further along than Draw itself: see there what works in this version.", de = "Das Frontend \"simple\" von Draw als eigenes Systempaket. Ohne es lässt sich das Systempaket von Draw nicht installieren. Es ist nicht weiter als Draw selbst: was in dieser Version geht, steht dort." }
+repo = "FreeSynergy-Net/fs-draw"
+tag = "v0.0.2"
+asset = "fs-draw-simple-{version}-1.x86_64.rpm"
+format = "native"
+kind = "frontend"
 
 [[package]]
 id = "fs-messages"
@@ -114,6 +140,19 @@ repo = "FreeSynergy-Net/fs-messages"
 tag = "v0.0.3"
 asset = "fs-messages-{version}-linux-x86_64.tar.gz"
 kind = "program"
+needs = [{ id = "fs-messages-simple", version = "{version}" }]
+
+[[package]]
+id = "fs-messages-simple"
+stage = { en = "Preview", de = "Vorschau" }
+name = "Messages (simple frontend)"
+summary = "The window \"simple\" of Messages; the Messages system package needs it"
+description = { en = "The frontend \"simple\" of Messages, as its own system package. The system package of Messages cannot be installed without it. It is no further along than Messages itself: see there what works in this version.", de = "Das Frontend \"simple\" von Messages als eigenes Systempaket. Ohne es lässt sich das Systempaket von Messages nicht installieren. Es ist nicht weiter als Messages selbst: was in dieser Version geht, steht dort." }
+repo = "FreeSynergy-Net/fs-messages"
+tag = "v0.0.3"
+asset = "fs-messages-simple-{version}-1.x86_64.rpm"
+format = "native"
+kind = "frontend"
 
 [[package]]
 id = "fs-forms"
@@ -126,7 +165,20 @@ repo = "FreeSynergy-Net/fs-kernel-forms"
 tag = "v0.0.5"
 asset = "fs-forms-{version}-linux-x86_64.tar.gz"
 kind = "program"
+needs = [{ id = "fs-forms-simple", version = "{version}" }]
 requires = []
+
+[[package]]
+id = "fs-forms-simple"
+stage = { en = "Preview", de = "Vorschau" }
+name = "Forms (simple frontend)"
+summary = "The window \"simple\" of Forms; the Forms system package needs it"
+description = { en = "The frontend \"simple\" of Forms, as its own system package. The system package of Forms cannot be installed without it. It is no further along than Forms itself: see there what works in this version.", de = "Das Frontend \"simple\" von Forms als eigenes Systempaket. Ohne es lässt sich das Systempaket von Forms nicht installieren. Es ist nicht weiter als Forms selbst: was in dieser Version geht, steht dort." }
+repo = "FreeSynergy-Net/fs-kernel-forms"
+tag = "v0.0.5"
+asset = "fs-forms-simple-{version}-1.x86_64.rpm"
+format = "native"
+kind = "frontend"
 
 [[package]]
 id = "fs-activities"
@@ -139,7 +191,20 @@ repo = "FreeSynergy-Net/fs-activities"
 tag = "v0.0.2"
 asset = "fs-activities-{version}-linux-x86_64.tar.gz"
 kind = "program"
+needs = [{ id = "fs-activities-simple", version = "{version}" }]
 requires = []
+
+[[package]]
+id = "fs-activities-simple"
+stage = { en = "Preview", de = "Vorschau" }
+name = "Activities (simple frontend)"
+summary = "The window \"simple\" of Activities; the Activities system package needs it"
+description = { en = "The frontend \"simple\" of Activities, as its own system package. The system package of Activities cannot be installed without it. It is no further along than Activities itself: see there what works in this version.", de = "Das Frontend \"simple\" von Activities als eigenes Systempaket. Ohne es lässt sich das Systempaket von Activities nicht installieren. Es ist nicht weiter als Activities selbst: was in dieser Version geht, steht dort." }
+repo = "FreeSynergy-Net/fs-activities"
+tag = "v0.0.2"
+asset = "fs-activities-simple-{version}-1.x86_64.rpm"
+format = "native"
+kind = "frontend"
 
 [[package]]
 id = "fs-resources"
@@ -152,7 +217,20 @@ repo = "FreeSynergy-Net/fs-resources"
 tag = "v0.0.2"
 asset = "fs-resources-{version}-linux-x86_64.tar.gz"
 kind = "program"
+needs = [{ id = "fs-resources-simple", version = "{version}" }]
 requires = []
+
+[[package]]
+id = "fs-resources-simple"
+stage = { en = "Preview", de = "Vorschau" }
+name = "Resources (simple frontend)"
+summary = "The window \"simple\" of Resources; the Resources system package needs it"
+description = { en = "The frontend \"simple\" of Resources, as its own system package. The system package of Resources cannot be installed without it. It is no further along than Resources itself: see there what works in this version.", de = "Das Frontend \"simple\" von Resources als eigenes Systempaket. Ohne es lässt sich das Systempaket von Resources nicht installieren. Es ist nicht weiter als Resources selbst: was in dieser Version geht, steht dort." }
+repo = "FreeSynergy-Net/fs-resources"
+tag = "v0.0.2"
+asset = "fs-resources-simple-{version}-1.x86_64.rpm"
+format = "native"
+kind = "frontend"
 
 [[package]]
 id = "fs-broadcast"
@@ -165,12 +243,26 @@ repo = "FreeSynergy-Net/fs-broadcast"
 tag = "v0.0.2"
 asset = "fs-broadcast-{version}-linux-x86_64.tar.gz"
 kind = "program"
+needs = [{ id = "fs-broadcast-simple", version = "{version}" }]
 requires = []
 
 # A mirrored server (ADR 0077): the upstream version is the tag (`v26.11_2` = upstream 26.11_2, our build 1; a later build of it would be
 # `v26.11_2-fs2`), the package is held to format 2
 # on its own (`schema = 2`) while the other entries stay on format 1. Needs a store from 0.0.13 on (older ones skip it).
 # `gateway.reverse-proxy` is `planned` in fs-kernel-interfaces since v0.0.21 (`capabilities_ref`); planned is a warning, not an error.
+
+[[package]]
+id = "fs-broadcast-simple"
+stage = { en = "Preview", de = "Vorschau" }
+name = "Broadcast (simple frontend)"
+summary = "The window \"simple\" of Broadcast; the Broadcast system package needs it"
+description = { en = "The frontend \"simple\" of Broadcast, as its own system package. The system package of Broadcast cannot be installed without it. It is no further along than Broadcast itself: see there what works in this version.", de = "Das Frontend \"simple\" von Broadcast als eigenes Systempaket. Ohne es lässt sich das Systempaket von Broadcast nicht installieren. Es ist nicht weiter als Broadcast selbst: was in dieser Version geht, steht dort." }
+repo = "FreeSynergy-Net/fs-broadcast"
+tag = "v0.0.2"
+asset = "fs-broadcast-simple-{version}-1.x86_64.rpm"
+format = "native"
+kind = "frontend"
+
 [[package]]
 id = "zentinel"
 name = "Zentinel"
