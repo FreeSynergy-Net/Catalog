@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<components version="1.0" origin="freesynergy" fs-serial="1796719098" fs-expires="1799743098">
+<components version="1.0" origin="freesynergy" fs-serial="1796757463" fs-expires="1799781463">
   <component type="desktop-application">
     <id>fs-packages</id>
-    <name>FreeSynergy.Packages</name>
+    <name>Packages</name>
     <summary>Install, update and remove FreeSynergy programs, frontends, components and themes</summary>
     <description xml:lang="en"><p>FreeSynergy Packages: install, update and remove FreeSynergy programs, frontends, components and themes. Everything comes from signed catalogs and is checked against the project key before it is installed; a failed update is rolled back.</p></description>
     <description xml:lang="de"><p>FreeSynergy Packages: Programme, Frontends, Komponenten und Themes von FreeSynergy installieren, aktualisieren und entfernen. Alles stammt aus signierten Katalogen und wird vor der Installation gegen den Projektschlüssel geprüft; ein fehlgeschlagenes Update wird zurückgerollt.</p></description>
@@ -46,10 +46,11 @@
   </component>
   <component type="desktop-application">
     <id>fs-tasks</id>
-    <name>FreeSynergy.Tasks</name>
-    <summary>Tasks and Kanban</summary>
-    <description xml:lang="en"><p>Working version. Plan what has to be done: lists, status and Kanban views, due dates and relations between tasks. The data lives in the planning module, which comes with the package. Your tasks stay in your own data folder.</p></description>
-    <description xml:lang="de"><p>Arbeitsversion. Plane, was zu tun ist: Listen, Status- und Kanban-Ansichten, Fälligkeiten und Beziehungen zwischen Aufgaben. Die Daten liegen im Modul planning, das mit dem Paket kommt. Deine Aufgaben bleiben in deinem eigenen Datenordner.</p></description>
+    <name>Tasks</name>
+    <summary>Working version: Tasks, dependencies and boards</summary>
+    <summary xml:lang="de">Arbeitsversion: Aufgaben, Abhängigkeiten und Boards</summary>
+    <description xml:lang="en"><p>Working version: Plan and track tasks as JSCalendar tasks, with dependencies and boards.</p></description>
+    <description xml:lang="de"><p>Arbeitsversion: Aufgaben als JSCalendar-Aufgaben planen und verfolgen, mit Abhängigkeiten und Boards.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-tasks</url>
     <releases>
       <release version="0.0.17" date="2026-12-08">
@@ -70,7 +71,7 @@
   </component>
   <component type="desktop-application">
     <id>fs-people</id>
-    <name>FreeSynergy.People</name>
+    <name>People</name>
     <summary>People and contacts</summary>
     <description><p>Your people and contacts: cards with names, mail, phone and notes, groups of people, and vCard import and export. Everything stays in your own data folder.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-people</url>
@@ -113,9 +114,9 @@
   </component>
   <component type="desktop-application">
     <id>fs-calendars</id>
-    <name>FreeSynergy.Calendars</name>
-    <summary>Calendars and events</summary>
-    <description><p>Plan your days: a window with month, week, day and an overview of events, shown in this preview with example data. The core (events with times and zones, repeating events, import and export as iCalendar) is not wired to the window yet. What is not built yet is shown and says so. Contract: draft.</p></description>
+    <name>Calendars</name>
+    <summary>Preview: Month, week, day and agenda views with example data; no real events yet</summary>
+    <description><p>Preview: Plan your days: a window with month, week, day and an overview of events, shown in this preview with example data. The core (events with times and zones, repeating events, import and export as iCalendar) is not wired to the window yet. What is not built yet is shown and says so. Contract: draft.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-calendars</url>
     <releases>
       <release version="0.0.5" date="2026-11-17">
@@ -176,7 +177,7 @@
   </component>
   <component type="desktop-application">
     <id>fs-files</id>
-    <name>FreeSynergy.Files</name>
+    <name>Files</name>
     <summary>Files and folders</summary>
     <description><p>Your files in one place, kept under their real names: folders, files, upload and download, rename, move, copy, trash and restore, and storage places. Pictures are listed as a gallery facet. What is not built yet is shown and says so.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-files</url>
@@ -224,7 +225,7 @@
   </component>
   <component type="desktop-application">
     <id>fs-texts</id>
-    <name>FreeSynergy.Texts</name>
+    <name>Texts</name>
     <summary>Texts that belong together</summary>
     <description><p>Texts that belong together: pages in a tree with links and backlinks, search, and import and export of Markdown. The window opens editable; pages can be made, renamed, deleted and saved there. Your texts stay in your own data folder.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-texts</url>
@@ -267,8 +268,8 @@
   </component>
   <component type="desktop-application">
     <id>fs-groups</id>
-    <name>FreeSynergy.Groups</name>
-    <summary>Groups and nesting</summary>
+    <name>Groups</name>
+    <summary>Create, rename and delete groups; nesting is not in the window yet</summary>
     <description><p>Your groups: create, rename, set the kind of and delete groups in a window; nesting, members and invitations are in the program core. Works alone, no directory server needed.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-groups</url>
     <releases>
@@ -310,8 +311,8 @@
   </component>
   <component type="desktop-application">
     <id>fs-maps</id>
-    <name>FreeSynergy.Maps</name>
-    <summary>Places and maps</summary>
+    <name>Maps</name>
+    <summary>Places as lists and sheets; no map view yet</summary>
     <description><p>Your places as lists and sheets. A first version: there is no map view yet, only the lists and the sheet of each place.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-maps</url>
     <releases>
@@ -353,9 +354,9 @@
   </component>
   <component type="desktop-application">
     <id>fs-draw</id>
-    <name>FreeSynergy.Draw</name>
-    <summary>An endless board for ideas, drawings and diagrams</summary>
-    <description><p>An endless board for ideas: shapes, text, arrows and drawings that several people can change at once without a referee. This first version is a window with its server that says plainly what works today and what comes; the engine behind it (boards, pages, merging, undo, SVG export) is not wired to the window yet, so nothing can be drawn there. What is not built yet is shown and says so. Contract: draft.</p></description>
+    <name>Draw</name>
+    <summary>Preview: A board for drawings is the goal; nothing can be drawn in the window yet</summary>
+    <description><p>Preview: An endless board for ideas: shapes, text, arrows and drawings that several people can change at once without a referee. This first version is a window with its server that says plainly what works today and what comes; the engine behind it (boards, pages, merging, undo, SVG export) is not wired to the window yet, so nothing can be drawn there. What is not built yet is shown and says so. Contract: draft.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-draw</url>
     <releases>
       <release version="0.0.2" date="2026-11-17">
@@ -416,9 +417,9 @@
   </component>
   <component type="desktop-application">
     <id>fs-messages</id>
-    <name>FreeSynergy.Messages</name>
-    <summary>Mail, chat and AI agents in one place, encrypted only</summary>
-    <description><p>Say something to someone: mail, chat and AI agents in one program, and a message is only sent if it can be sent encrypted. This first version is a window with its server that says plainly what works today and what comes; the core (message model, encrypted-only sending, mail and Matrix connectors, AI guard) is not wired to the window yet. What is not built yet is shown and says so. Contract: draft.</p></description>
+    <name>Messages</name>
+    <summary>Preview: Mail, chat and AI agents are the goal; the window shows no messages yet</summary>
+    <description><p>Preview: Say something to someone: mail, chat and AI agents in one program, and a message is only sent if it can be sent encrypted. This first version is a window with its server that says plainly what works today and what comes; the core (message model, encrypted-only sending, mail and Matrix connectors, AI guard) is not wired to the window yet. What is not built yet is shown and says so. Contract: draft.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-messages</url>
     <releases>
       <release version="0.0.3" date="2026-11-17">
@@ -479,9 +480,9 @@
   </component>
   <component type="desktop-application">
     <id>fs-forms</id>
-    <name>FreeSynergy.Forms</name>
-    <summary>Surveys where an anonymous answer really is anonymous</summary>
-    <description><p>Ask questions, collect answers and read the result: named or anonymous, where anonymous answers are kept in a separate box with no log and no time, and results appear only for a minimum group size. This first version is a window with its server that says plainly what works today and what comes; the core (surveys, ballots, results, counting methods, CSV export) is not connected to the window yet, so no survey can be made there. What is not built yet is shown and says so. Contract: draft.</p></description>
+    <name>Forms</name>
+    <summary>Preview: Surveys where an anonymous answer really is anonymous</summary>
+    <description><p>Preview: Ask questions, collect answers and read the result: named or anonymous, where anonymous answers are kept in a separate box with no log and no time, and results appear only for a minimum group size. This first version is a window with its server that says plainly what works today and what comes; the core (surveys, ballots, results, counting methods, CSV export) is not connected to the window yet, so no survey can be made there. What is not built yet is shown and says so. Contract: draft.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-kernel-forms</url>
     <releases>
       <release version="0.0.5" date="2026-11-20">
@@ -542,9 +543,9 @@
   </component>
   <component type="desktop-application">
     <id>fs-activities</id>
-    <name>FreeSynergy.Activities</name>
-    <summary>What happened in your programs: one local timeline, newest first</summary>
-    <description><p>See what happened in your programs: a timeline of activities as short summaries, never the content, kept local and yours. This first version is a window with its server that says plainly what works today and what comes; the core (timeline, filters, summaries, forgetting) is not wired to the window yet. What is not built yet is shown and says so. Contract: draft.</p></description>
+    <name>Activities</name>
+    <summary>Preview: A timeline window with example data; no real activities yet</summary>
+    <description><p>Preview: See what happened in your programs: a timeline of activities as short summaries, never the content, kept local and yours. This first version is a window with its server that says plainly what works today and what comes; the core (timeline, filters, summaries, forgetting) is not wired to the window yet. What is not built yet is shown and says so. Contract: draft.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-activities</url>
     <releases>
       <release version="0.0.2" date="2026-11-17">
@@ -605,9 +606,9 @@
   </component>
   <component type="desktop-application">
     <id>fs-resources</id>
-    <name>FreeSynergy.Resources</name>
-    <summary>Things, rooms, material and time: what we have and need</summary>
-    <description><p>Know what a group has and needs: things, rooms and material, and who may use them when. This first version is a window with its server that says plainly what works today and what comes; the core (reservations that cannot overbook, free time, needs and offers, your own capacity) is not connected to the window yet, so nothing can be managed in it. What is not built yet is shown and says so. Contract: draft.</p></description>
+    <name>Resources</name>
+    <summary>Preview: Things, rooms, material and time: what we have and need</summary>
+    <description><p>Preview: Know what a group has and needs: things, rooms and material, and who may use them when. This first version is a window with its server that says plainly what works today and what comes; the core (reservations that cannot overbook, free time, needs and offers, your own capacity) is not connected to the window yet, so nothing can be managed in it. What is not built yet is shown and says so. Contract: draft.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-resources</url>
     <releases>
       <release version="0.0.2" date="2026-11-17">
@@ -668,9 +669,9 @@
   </component>
   <component type="desktop-application">
     <id>fs-broadcast</id>
-    <name>FreeSynergy.Broadcast</name>
-    <summary>Go live: one stream to several places</summary>
-    <description><p>Send one live stream to several places at once. This first version is a window with its server that says plainly what works today and what comes; the core (streams, targets, forwarding) is not wired to the window yet, so no real stream is shown and nothing in it can be used yet. What is not built yet is shown and says so. Contract: draft.</p></description>
+    <name>Broadcast</name>
+    <summary>Preview: Go live: one stream to several places</summary>
+    <description><p>Preview: Send one live stream to several places at once. This first version is a window with its server that says plainly what works today and what comes; the core (streams, targets, forwarding) is not wired to the window yet, so no real stream is shown and nothing in it can be used yet. What is not built yet is shown and says so. Contract: draft.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-broadcast</url>
     <releases>
       <release version="0.0.2" date="2026-11-17">
