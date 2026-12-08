@@ -3,6 +3,7 @@
 ## Unreleased (unreviewed/catalog-names)
 
 - `<name>`, `<summary>` and `<description>` come from the program's own data at its tag (`scaffold.toml`, else its `.desktop` entry), with `xml:lang` for every language the program ships; packages.toml is the fallback. `<name>` carries no `FreeSynergy.` prefix. Mirrored programs (`upstream`) are unchanged. (AI-assisted by Claude Sonnet 5.5)
+- Forms, Resources and Broadcast keep the previous short line, marked `Preview` (their own line says more than the version can do); Tasks is marked `Working version` as its changelog says. New optional keys `stage` and `own_summary`. (AI-assisted by Claude Sonnet 5.5)
 
 ## Unreleased (unreviewed/rename-a2)
 

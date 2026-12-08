@@ -106,21 +106,35 @@ def _plain_name(name):
     return re.sub(r"^FreeSynergy[. ]", "", name)
 
 
+def _staged(value, stage):
+    """`value` with the stage word in front, in every language the text has (English where the stage has no such word)."""
+    if isinstance(value, dict):
+        words = dict(schema.texts(stage)) if isinstance(stage, dict) else {"en": stage}
+        return {lang: f"{words.get(lang, words['en'])}: {text}" for lang, text in value.items()}
+    return f"{stage['en'] if isinstance(stage, dict) else stage}: {value}"
+
+
 def with_own_texts(p):
     """`p` with name, summary and description taken from the program's own data at its tag, in every language it ships. What the
-    program does not say stays as packages.toml says it; nothing is translated here. A mirrored program (`upstream`) is left alone."""
+    program does not say stays as packages.toml says it; nothing is translated here. A mirrored program (`upstream`) is left alone.
+    `own_summary = false` keeps the short line of packages.toml (the program's own line says more than this version can do);
+    `stage` (the program's word for how far it is) is put in front of summary and description."""
     out = dict(p)
     own = None
     if not p.get("upstream"):
         own = next((found for found in (source(p) for source in OWN_TEXTS) if found), None)
     for field, value in (own or {}).items():
-        if not value:
+        if not value or (field == "summary" and p.get("own_summary") is False):
             continue
         why = schema.text_problem(value)
         if why:
             print(f"::warning title=catalog: {p['id']}::own {field} not used: {why}")
         else:
             out[field] = value
+    if p.get("stage"):
+        for field in ("summary", "description"):
+            if out.get(field):
+                out[field] = _staged(out[field], p["stage"])
     name = out["name"]
     out["name"] = {k: _plain_name(v) for k, v in name.items()} if isinstance(name, dict) else _plain_name(name)
     return out

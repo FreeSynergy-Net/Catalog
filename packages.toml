@@ -1,6 +1,7 @@
 # The packages this catalog offers. One table per package; `tag` is the release tag in `repo`.
 # `python3 scripts/gen_catalog.py` reads the public release and writes catalog.xml; CI does it and signs (sign.yml).
 # Versions count 0.0.N (ADR 0064).
+# `stage` and `own_summary = false` are set by hand from what the program says about its version; check them when its tag is raised.
 capabilities_ref = "v0.0.21"  # fs-kernel-interfaces tag whose schema/capabilities.txt is THE capability list
 
 [[package]]
@@ -15,6 +16,7 @@ kind = "program"
 
 [[package]]
 id = "fs-tasks"
+stage = { en = "Working version", de = "Arbeitsversion" }
 name = "FreeSynergy.Tasks"
 summary = "Tasks and Kanban"
 description = { en = "Working version. Plan what has to be done: lists, status and Kanban views, due dates and relations between tasks. The data lives in the planning module, which comes with the package. Your tasks stay in your own data folder.", de = "Arbeitsversion. Plane, was zu tun ist: Listen, Status- und Kanban-Ansichten, Fälligkeiten und Beziehungen zwischen Aufgaben. Die Daten liegen im Modul planning, das mit dem Paket kommt. Deine Aufgaben bleiben in deinem eigenen Datenordner." }
@@ -106,6 +108,8 @@ kind = "program"
 
 [[package]]
 id = "fs-forms"
+stage = { en = "Preview", de = "Vorschau" }
+own_summary = false
 name = "FreeSynergy.Forms"
 summary = "Surveys where an anonymous answer really is anonymous"
 description = "Ask questions, collect answers and read the result: named or anonymous, where anonymous answers are kept in a separate box with no log and no time, and results appear only for a minimum group size. This first version is a window with its server that says plainly what works today and what comes; the core (surveys, ballots, results, counting methods, CSV export) is not connected to the window yet, so no survey can be made there. What is not built yet is shown and says so. Contract: draft."
@@ -128,6 +132,8 @@ requires = []
 
 [[package]]
 id = "fs-resources"
+stage = { en = "Preview", de = "Vorschau" }
+own_summary = false
 name = "FreeSynergy.Resources"
 summary = "Things, rooms, material and time: what we have and need"
 description = "Know what a group has and needs: things, rooms and material, and who may use them when. This first version is a window with its server that says plainly what works today and what comes; the core (reservations that cannot overbook, free time, needs and offers, your own capacity) is not connected to the window yet, so nothing can be managed in it. What is not built yet is shown and says so. Contract: draft."
@@ -139,6 +145,8 @@ requires = []
 
 [[package]]
 id = "fs-broadcast"
+stage = { en = "Preview", de = "Vorschau" }
+own_summary = false
 name = "FreeSynergy.Broadcast"
 summary = "Go live: one stream to several places"
 description = "Send one live stream to several places at once. This first version is a window with its server that says plainly what works today and what comes; the core (streams, targets, forwarding) is not wired to the window yet, so no real stream is shown and nothing in it can be used yet. What is not built yet is shown and says so. Contract: draft."

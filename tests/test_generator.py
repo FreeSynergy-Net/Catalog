@@ -246,6 +246,17 @@ class OwnTexts(unittest.TestCase):
         self.assertIn('<name>X</name>\n    <summary>S</summary>\n    <summary xml:lang="de">Z</summary>', xml)
         self.assertIn('<description xml:lang="de"><p>B</p></description>', xml)
 
+    def test_stage_and_kept_summary(self):
+        p = with_(summary="Kept line", own_summary=False, stage={"en": "Preview", "de": "Vorschau"})
+        xml = build(p, repo_file=own_files(blueprint=BLUEPRINT))
+        self.assertIn("<summary>Preview: Kept line</summary>", xml)
+        self.assertNotIn("<summary>S</summary>", xml)
+        self.assertIn('<description xml:lang="de"><p>Vorschau: B</p></description>', xml)
+
+    def test_bad_stage_and_own_summary(self):
+        self.assertIn("stage", messages(dict(GOOD, stage={"de": "Vorschau"})))
+        self.assertIn("own_summary", messages(dict(GOOD, own_summary="no")))
+
     def test_nothing_own_keeps_the_catalog_text_without_the_prefix(self):
         xml = build(with_(name="FreeSynergy.X"))
         self.assertIn("<name>X</name>\n    <summary>s</summary>", xml)

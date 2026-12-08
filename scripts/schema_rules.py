@@ -97,6 +97,12 @@ def validate(p, caps=None, schema=1):
         if is_str(p.get(key)) and CONTROL.search(p[key]):
             c.err(key, "contains a character that XML does not allow")
     check_text(c, "description", p.get("description"), "the text description is the fallback of the store and is required")
+    if "stage" in p:
+        stage = p["stage"]
+        if not (is_str(stage) and stage.strip() or isinstance(stage, dict) and is_str(stage.get("en")) and all(is_str(v) and v.strip() and not CONTROL.search(v) for v in stage.values())):
+            c.err("stage", "must be a word or a table of language = word with `en`")
+    if "own_summary" in p and not isinstance(p["own_summary"], bool):
+        c.err("own_summary", "must be true or false")
     check_icon(c, p)
     check_origin(c, p)
     named = check_capabilities(c, p, caps)
