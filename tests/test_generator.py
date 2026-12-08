@@ -246,6 +246,25 @@ class OwnTexts(unittest.TestCase):
         self.assertIn('<name>X</name>\n    <summary>S</summary>\n    <summary xml:lang="de">Z</summary>', xml)
         self.assertIn('<description xml:lang="de"><p>B</p></description>', xml)
 
+    def test_summary_is_one_text_with_its_languages(self):
+        p = with_(summary={"en": "Line", "de": "Zeile"}, own_summary=False, stage={"en": "Preview", "de": "Vorschau"})
+        self.assertEqual(messages(p), "")
+        xml = build(p, repo_file=own_files(desktop="[Desktop Entry]\nName=X\nComment=Other line\n"))
+        self.assertIn('<summary>Preview: Line</summary>\n    <summary xml:lang="de">Vorschau: Zeile</summary>', xml)
+
+    def test_same_english_keeps_the_catalog_languages_and_a_different_one_stands_alone(self):
+        p = with_(summary={"en": "Line", "de": "Zeile"})
+        same = build(p, repo_file=own_files(desktop="[Desktop Entry]\nName=X\nComment=Line\n"))
+        self.assertIn('<summary>Line</summary>\n    <summary xml:lang="de">Zeile</summary>', same)
+        other = build(p, repo_file=own_files(desktop="[Desktop Entry]\nName=X\nComment=Other line\n"))
+        self.assertIn("<summary>Other line</summary>", other)
+        self.assertNotIn("Zeile", other)
+
+    def test_name_and_summary_need_english_and_no_empty_language(self):
+        self.assertIn("summary", messages(dict(GOOD, summary={"de": "Zeile"})))
+        self.assertIn("summary", messages(dict(GOOD, summary={"en": "Line", "de": " "})))
+        self.assertIn("name", messages(dict(GOOD, name=" ")))
+
     def test_stage_and_kept_summary(self):
         p = with_(summary="Kept line", own_summary=False, stage={"en": "Preview", "de": "Vorschau"})
         xml = build(p, repo_file=own_files(blueprint=BLUEPRINT))

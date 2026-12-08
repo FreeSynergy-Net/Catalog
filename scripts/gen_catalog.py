@@ -114,9 +114,26 @@ def _staged(value, stage):
     return f"{stage['en'] if isinstance(stage, dict) else stage}: {value}"
 
 
+def _languages(value):
+    return value if isinstance(value, dict) else {"en": value}
+
+
+def _one_text(own, catalog):
+    """(the text to use, the languages left behind). A text is one text with all its languages: where the program says the same
+    English as packages.toml, the languages only packages.toml has belong to it. Where the English differs they would translate
+    another line, so the program's own text stands alone."""
+    mine, listed = _languages(own), _languages(catalog)
+    missing = sorted(listed.keys() - mine.keys())
+    if not missing:
+        return own, []
+    if mine["en"] == listed.get("en"):
+        return {**listed, **mine}, []
+    return own, missing
+
+
 def with_own_texts(p):
     """`p` with name, summary and description taken from the program's own data at its tag, in every language it ships. What the
-    program does not say stays as packages.toml says it; nothing is translated here. A mirrored program (`upstream`) is left alone.
+    program does not say stays as packages.toml says it (languages too, see `_one_text`); nothing is translated here. A mirrored program (`upstream`) is left alone.
     `own_summary = false` keeps the short line of packages.toml (the program's own line says more than this version can do);
     `stage` (the program's word for how far it is) is put in front of summary and description."""
     out = dict(p)
@@ -130,7 +147,9 @@ def with_own_texts(p):
         if why:
             print(f"::warning title=catalog: {p['id']}::own {field} not used: {why}")
         else:
-            out[field] = value
+            out[field], missing = _one_text(value, p[field]) if p.get(field) else (value, [])
+            if missing:
+                print(f"::warning title=catalog: {p['id']}::own {field} differs from packages.toml and has no `{'`, `'.join(missing)}`: that language is not offered")
     if p.get("stage"):
         for field in ("summary", "description"):
             if out.get(field):

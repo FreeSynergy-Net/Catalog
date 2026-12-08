@@ -1,9 +1,14 @@
 # Changelog
 
+## Unreleased (unreviewed/catalog-summary-languages)
+
+- `summary` is one text with its languages inside (`{ en, de }`), written as `<summary>` plus `<summary xml:lang="de">`; `name` may be the same where a language differs. Every entry has a German summary, translated from its English line. The check accepts such tables and wants `en` and no empty language. A program's own text with the same English line keeps the other languages of packages.toml. Written with AI help (Claude Sonnet 5.5).
+- Auf Deutsch: `summary` ist ein Text mit den Sprachen darin; jeder Eintrag hat eine deutsche Kurzzeile, übersetzt aus der englischen. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5).
+
 ## Unreleased (unreviewed/german-texts)
 
-- Every `program` entry has its `description` in English and German. On top of `catalog-names`: the maps short line is corrected, and fs-tasks no longer repeats the stage word (its catalog text still comes from its own `scaffold.toml`). The English texts were checked against the release tag and narrowed where they promised more than the version can do (maps: it does have a map screen, without map data). Summaries of forms, resources and broadcast say only what works. `summary` carries no languages in the format, so it stays English. Written with AI help (Claude Sonnet 5.5).
-- Auf Deutsch: Jeder Eintrag der Art `program` hat seine `description` auf Englisch und Deutsch. Die englischen Texte sind am Release-Tag geprüft und dort zurückgenommen, wo sie mehr versprachen, als die Version kann (maps: eine Kartenseite gibt es, ohne Kartendaten). Die Kurzzeilen von forms, resources und broadcast sagen nur, was geht. `summary` kennt im Format keine Sprachen und bleibt englisch. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5).
+- Every `program` entry has its `description` in English and German. On top of `catalog-names`: the maps short line is corrected, and fs-tasks no longer repeats the stage word (its catalog text still comes from its own `scaffold.toml`). The English texts were checked against the release tag and narrowed where they promised more than the version can do (maps: it does have a map screen, without map data). Summaries of forms, resources and broadcast say only what works. Written with AI help (Claude Sonnet 5.5).
+- Auf Deutsch: Jeder Eintrag der Art `program` hat seine `description` auf Englisch und Deutsch. Die englischen Texte sind am Release-Tag geprüft und dort zurückgenommen, wo sie mehr versprachen, als die Version kann (maps: eine Kartenseite gibt es, ohne Kartendaten). Die Kurzzeilen von forms, resources und broadcast sagen nur, was geht. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5).
 
 ## Unreleased (unreviewed/catalog-names)
 

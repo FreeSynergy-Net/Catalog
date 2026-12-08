@@ -1,6 +1,6 @@
 """Format 2, part 2b: the rules for texts, icon, wiki block, pictures and the change history (Specification)."""
 from schema_base import (CONTROL, DATE, FINGERPRINT, LANG, SHA256, UUID7, VERSION, clear_license, has_text, https, is_int, is_str,
-                         text_problem)
+                         text_problem, texts)
 
 
 def check_text(c, field, value, what):
@@ -10,6 +10,15 @@ def check_text(c, field, value, what):
         c.err(field, bad)
     elif not has_text(value):
         c.need(field, what)
+
+
+def check_line(c, field, value):
+    """A one-line text (`name`, `summary`): required in every format, a string or a language table with no empty language."""
+    bad = text_problem(value) if value is not None else None
+    if bad:
+        c.err(field, bad)
+    elif not has_text(value) or not all(t.strip() for _, t in texts(value)):
+        c.err(field, "required text is missing")
 
 
 def check_icon(c, p):
