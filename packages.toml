@@ -73,7 +73,8 @@ asset = "fs-files-{version}-linux-x86_64.tar.gz"
 kind = "program"
 
 [[package]]
-id = "fs-texts"
+# the id is the name of the rpm and deb package (`rpm -qp` must give the offer's name); the tar.gz and the program keep the name fs-texts
+id = "fs-texts-bin"
 name = "FreeSynergy.Texts"
 summary = "Texts that belong together"
 description = { en = "Texts that belong together: pages in a tree with links, and search. The window opens editable; pages can be made, renamed, deleted and saved there, and you write them as Markdown. A folder of Markdown files can be imported with the start option `--read`. The normal window shows no backlinks and has no export yet. Your texts stay in your own data folder.", de = "Texte, die zusammengehören: Seiten in einem Baum mit Links, und Suche. Das Fenster öffnet bearbeitbar; du kannst dort Seiten anlegen, umbenennen, löschen und speichern und schreibst sie als Markdown. Einen Ordner mit Markdown-Dateien importierst du mit der Startoption `--read`. Das normale Fenster zeigt noch keine Rückverweise und hat noch keinen Export. Deine Texte bleiben in deinem eigenen Datenordner." }
