@@ -6,6 +6,7 @@ capabilities_ref = "v0.0.21"  # fs-kernel-interfaces tag whose schema/capabiliti
 
 [[package]]
 id = "fs-packages"
+own_summary = false
 name = "FreeSynergy.Packages"
 summary = "Install, update and remove FreeSynergy programs, frontends, components and themes"
 description = { en = "FreeSynergy Packages: install, update and remove FreeSynergy programs, frontends, components and themes. Everything comes from signed catalogs and is checked against the project key before it is installed; a failed update is rolled back.", de = "FreeSynergy Packages: Programme, Frontends, Komponenten und Themes von FreeSynergy installieren, aktualisieren und entfernen. Alles stammt aus signierten Katalogen und wird vor der Installation gegen den Projektschlüssel geprüft; ein fehlgeschlagenes Update wird zurückgerollt." }
@@ -38,8 +39,10 @@ kind = "program"
 
 [[package]]
 id = "fs-calendars"
+stage = { en = "Preview", de = "Vorschau" }
+own_summary = false
 name = "FreeSynergy.Calendars"
-summary = "Calendars and events"
+summary = "Month, week, day and agenda views with example data; no real events yet"
 description = "Plan your days: a window with month, week, day and an overview of events, shown in this preview with example data. The core (events with times and zones, repeating events, import and export as iCalendar) is not wired to the window yet. What is not built yet is shown and says so. Contract: draft."
 repo = "FreeSynergy-Net/fs-calendars"
 tag = "v0.0.5"
@@ -68,8 +71,9 @@ kind = "program"
 
 [[package]]
 id = "fs-groups"
+own_summary = false
 name = "FreeSynergy.Groups"
-summary = "Groups and nesting"
+summary = "Create, rename and delete groups; nesting is not in the window yet"
 description = "Your groups: create, rename, set the kind of and delete groups in a window; nesting, members and invitations are in the program core. Works alone, no directory server needed."
 repo = "FreeSynergy-Net/fs-groups"
 tag = "v0.0.2"
@@ -78,8 +82,9 @@ kind = "program"
 
 [[package]]
 id = "fs-maps"
+own_summary = false
 name = "FreeSynergy.Maps"
-summary = "Places and maps"
+summary = "Places as lists and sheets; no map view yet"
 description = "Your places as lists and sheets. A first version: there is no map view yet, only the lists and the sheet of each place."
 repo = "FreeSynergy-Net/fs-maps"
 tag = "v0.0.4"
@@ -88,8 +93,10 @@ kind = "program"
 
 [[package]]
 id = "fs-draw"
+stage = { en = "Preview", de = "Vorschau" }
+own_summary = false
 name = "FreeSynergy.Draw"
-summary = "An endless board for ideas, drawings and diagrams"
+summary = "A board for drawings is the goal; nothing can be drawn in the window yet"
 description = "An endless board for ideas: shapes, text, arrows and drawings that several people can change at once without a referee. This first version is a window with its server that says plainly what works today and what comes; the engine behind it (boards, pages, merging, undo, SVG export) is not wired to the window yet, so nothing can be drawn there. What is not built yet is shown and says so. Contract: draft."
 repo = "FreeSynergy-Net/fs-draw"
 tag = "v0.0.2"
@@ -98,8 +105,10 @@ kind = "program"
 
 [[package]]
 id = "fs-messages"
+stage = { en = "Preview", de = "Vorschau" }
+own_summary = false
 name = "FreeSynergy.Messages"
-summary = "Mail, chat and AI agents in one place, encrypted only"
+summary = "Mail, chat and AI agents are the goal; the window shows no messages yet"
 description = "Say something to someone: mail, chat and AI agents in one program, and a message is only sent if it can be sent encrypted. This first version is a window with its server that says plainly what works today and what comes; the core (message model, encrypted-only sending, mail and Matrix connectors, AI guard) is not wired to the window yet. What is not built yet is shown and says so. Contract: draft."
 repo = "FreeSynergy-Net/fs-messages"
 tag = "v0.0.3"
@@ -121,8 +130,10 @@ requires = []
 
 [[package]]
 id = "fs-activities"
+stage = { en = "Preview", de = "Vorschau" }
+own_summary = false
 name = "FreeSynergy.Activities"
-summary = "What happened in your programs: one local timeline, newest first"
+summary = "A timeline window with example data; no real activities yet"
 description = "See what happened in your programs: a timeline of activities as short summaries, never the content, kept local and yours. This first version is a window with its server that says plainly what works today and what comes; the core (timeline, filters, summaries, forgetting) is not wired to the window yet. What is not built yet is shown and says so. Contract: draft."
 repo = "FreeSynergy-Net/fs-activities"
 tag = "v0.0.2"
