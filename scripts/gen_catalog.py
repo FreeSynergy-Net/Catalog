@@ -54,6 +54,78 @@ def sums(release):
     return {line.split()[1].lstrip("*"): line.split()[0] for line in text.splitlines() if line.strip()}
 
 
+def repo_file(repo, ref, path):
+    """The text of one file of a public repository at a tag, or None when the tag has no such file. Any other failure is `Transient`."""
+    done = subprocess.run(["gh", "api", "-H", "Accept: application/vnd.github.raw", f"repos/{repo}/contents/{path}?ref={ref}"], capture_output=True, text=True)
+    if done.returncode == 0:
+        return done.stdout
+    if "404" in done.stderr or "Not Found" in done.stderr:
+        return None
+    raise Transient(f"{repo} {ref}: {path} could not be read: {done.stderr.strip()}")
+
+
+def _pascal(word):
+    return "".join(w[:1].upper() + w[1:] for w in word.split("-"))
+
+
+def from_blueprint(p):
+    """`scaffold.toml` of a data-only program: its texts per language; the name as fs-blueprint writes it into the desktop entry."""
+    text = repo_file(p["repo"], p["tag"], "scaffold.toml")
+    if text is None:
+        return None
+    try:
+        program = tomllib.loads(text)["program"]
+        return {"name": _pascal(program["name"]), "summary": program.get("summary"), "description": program.get("description")}
+    except (tomllib.TOMLDecodeError, KeyError, TypeError, AttributeError) as why:
+        print(f"::warning title=catalog: {p['id']}::scaffold.toml not readable: {why}")
+        return None
+
+
+def from_desktop(p):
+    """`packaging/net.freesynergy.<Name>.desktop` (freedesktop): Name and Comment with their `[language]` variants."""
+    text = repo_file(p["repo"], p["tag"], f"packaging/net.freesynergy.{_pascal(p['id'].removeprefix('fs-'))}.desktop")
+    if text is None:
+        return None
+    found, group = {"Name": {}, "Comment": {}}, ""
+    for line in text.splitlines():
+        if line.startswith("["):
+            group = line.strip()
+            continue
+        m = re.match(r"^(Name|Comment)(?:\[([A-Za-z]+(?:_[A-Za-z]+)?)(?:@[^\]]*)?\])?\s*=\s*(.*\S)\s*$", line)
+        if m and group == "[Desktop Entry]":
+            found[m[1]][(m[2] or "en").replace("_", "-")] = m[3]
+    return {"name": found["Name"], "summary": found["Comment"]}
+
+
+# Where a program says its own texts, first hit wins. A new source is a new function in this list.
+OWN_TEXTS = (from_blueprint, from_desktop)
+
+
+def _plain_name(name):
+    """The name a person reads: without the project prefix (`FreeSynergy.Tasks` is the id written long)."""
+    return re.sub(r"^FreeSynergy[. ]", "", name)
+
+
+def with_own_texts(p):
+    """`p` with name, summary and description taken from the program's own data at its tag, in every language it ships. What the
+    program does not say stays as packages.toml says it; nothing is translated here. A mirrored program (`upstream`) is left alone."""
+    out = dict(p)
+    own = None
+    if not p.get("upstream"):
+        own = next((found for found in (source(p) for source in OWN_TEXTS) if found), None)
+    for field, value in (own or {}).items():
+        if not value:
+            continue
+        why = schema.text_problem(value)
+        if why:
+            print(f"::warning title=catalog: {p['id']}::own {field} not used: {why}")
+        else:
+            out[field] = value
+    name = out["name"]
+    out["name"] = {k: _plain_name(v) for k, v in name.items()} if isinstance(name, dict) else _plain_name(name)
+    return out
+
+
 # (file name ending, fs-format, platform): what the store's catalog reader (fs-packages-catalog) matches by arch and system.
 NATIVE = [
     (".x86_64.rpm", "rpm", "x86_64-linux-gnu"),
@@ -127,10 +199,9 @@ def entry(p):
         older += f"""
       <release version={q(v)} date={q(h['date'])}>{schema.release_description_xml(h['changes'])}
       </release>"""
+    p = with_own_texts(p)
     component = f"""  <component type="{schema.KINDS[kind]}">
-    <id>{escape(p['id'])}</id>
-    <name>{escape(p['name'])}</name>
-    <summary>{escape(p['summary'])}</summary>{schema.description_xml(p)}
+    <id>{escape(p['id'])}</id>{schema.translated_xml('name', p['name'])}{schema.translated_xml('summary', p['summary'])}{schema.description_xml(p)}
     <url type="homepage">https://github.com/{escape(p['repo'])}</url>{icon_line}{provides_line}{schema.replaces_xml(p)}{schema.screenshots_xml(shots, hashes)}
     <releases>
       <release version={q(version)}{date_attr}>{schema.release_description_xml(mine.get('changes'))}

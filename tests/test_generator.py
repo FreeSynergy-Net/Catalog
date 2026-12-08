@@ -227,5 +227,30 @@ class NoarchRpmMain(unittest.TestCase):
         self.assertIn("format", messages(dict(GOOD, format="zip")))
 
 
+DESKTOP = "[Desktop Entry]\nName=FreeSynergy.X\nComment=Own line\nComment[de]=Eigene Zeile\n[Desktop Action n]\nName=New\n"
+BLUEPRINT = '[program]\nname = "x"\nsummary = { en = "S", de = "Z" }\ndescription = { en = "D", de = "B" }\n'
+
+
+def own_files(**found):
+    return lambda _repo, _ref, path: found.get("blueprint") if path == "scaffold.toml" else found.get("desktop")
+
+
+class OwnTexts(unittest.TestCase):
+    def test_desktop_entry(self):
+        xml = build(with_(), repo_file=own_files(desktop=DESKTOP))
+        self.assertIn("<name>X</name>", xml)
+        self.assertIn('<summary>Own line</summary>\n    <summary xml:lang="de">Eigene Zeile</summary>', xml)
+
+    def test_blueprint(self):
+        xml = build(with_(), repo_file=own_files(blueprint=BLUEPRINT, desktop=DESKTOP))
+        self.assertIn('<name>X</name>\n    <summary>S</summary>\n    <summary xml:lang="de">Z</summary>', xml)
+        self.assertIn('<description xml:lang="de"><p>B</p></description>', xml)
+
+    def test_nothing_own_keeps_the_catalog_text_without_the_prefix(self):
+        xml = build(with_(name="FreeSynergy.X"))
+        self.assertIn("<name>X</name>\n    <summary>s</summary>", xml)
+        self.assertNotIn("xml:lang", xml.split("<releases>")[0])
+
+
 if __name__ == "__main__":
     unittest.main()

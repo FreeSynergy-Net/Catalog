@@ -19,4 +19,4 @@ from schema_base import *  # noqa: E402,F401,F403
 from schema_base import (CONTROL, DATE, FEATURE_KEY, ICON_LIMIT, KINDS, NEW_KINDS, PNG_MAGIC, SCREENSHOT_LIMIT, SHA256, UUID7, VERSION,  # noqa: E402,F401
                          Issue, clear_license, format_capabilities, icon_ok, image_ok, parse_capabilities, parse_capability, uses_capabilities)
 from schema_rules import check_catalog, parse_retired, validate  # noqa: E402,F401
-from schema_xml import custom_values, replaces_xml, description_xml, release_description_xml, screenshots_xml  # noqa: E402,F401
+from schema_xml import custom_values, replaces_xml, description_xml, release_description_xml, screenshots_xml, translated_xml  # noqa: E402,F401

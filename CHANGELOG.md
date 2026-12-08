@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (unreviewed/catalog-names)
+
+- `<name>`, `<summary>` and `<description>` come from the program's own data at its tag (`scaffold.toml`, else its `.desktop` entry), with `xml:lang` for every language the program ships; packages.toml is the fallback. `<name>` carries no `FreeSynergy.` prefix. Mirrored programs (`upstream`) are unchanged. (AI-assisted by Claude Sonnet 5.5)
+
 ## Unreleased (unreviewed/rename-a2)
 
 - Addresses follow the naming wave: every `repo` is `FreeSynergy-Net/...`; `fs-forms` now lives in `fs-kernel-forms`, `fs-zentinel` in `fs-service-zentinel` (ids, names and asset names unchanged). `bump_catalog.py` accepts repos under `FreeSynergy-Net/` only; the capability list is read from `fs-kernel-interfaces`.

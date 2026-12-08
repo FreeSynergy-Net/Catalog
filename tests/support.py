@@ -66,10 +66,10 @@ def wrap(body):
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<components version="1.0" origin="freesynergy" fs-schema="2" fs-serial="0" fs-expires="0">\n{body}\n</components>\n'
 
 
-def build(p, fetch=local_fetch, schema=2):
+def build(p, fetch=local_fetch, schema=2, repo_file=lambda *_: None):
     gen.CTX.update(schema=schema, caps=CAPS, caps_file=None)
     with mock.patch.object(gen, "gh", lambda _path: release_for(p)), mock.patch.object(gen, "sums", lambda r: {a["name"]: "ab" * 32 for a in r["assets"]}), \
-            mock.patch.object(gen, "fetch", fetch):
+            mock.patch.object(gen, "fetch", fetch), mock.patch.object(gen, "repo_file", repo_file):
         return gen.entry(p)
 
 

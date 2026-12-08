@@ -2,6 +2,11 @@
 from schema_base import escape, format_capabilities, lang_attr, paragraphs, quoteattr, texts
 
 
+def translated_xml(tag, value):
+    """AppStream `<name>`/`<summary>`: first the element without a language (English), then one per further language."""
+    return "".join(f"\n    <{tag}{lang_attr(None if lang == 'en' else lang)}>{escape(' '.join(t.split()))}</{tag}>" for lang, t in texts(value))
+
+
 def description_xml(p):
     value = p.get("description")
     if not value:

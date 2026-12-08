@@ -5,6 +5,7 @@ spec = importlib.util.spec_from_file_location("g", __import__("os").path.join(__
 names = ["fs-store-0.0.9-linux-x86_64.tar.gz","fs-store-0.0.9-1.x86_64.rpm","fs-store-0.0.9-1.aarch64.rpm","fs-store_0.0.9-1_amd64.deb","fs-store_0.0.9-1_arm64.deb","fs-store-0.0.9-windows-x86_64-setup.exe","fs-store-0.0.9-windows-x86_64.zip","SHA256SUMS.txt"]
 assets = [{"name": n, "browser_download_url": "https://x/"+n} for n in names] + [{"name": n+".asc", "browser_download_url": "https://x/"+n+".asc"} for n in names[:-3]+[names[5]]]
 g.gh = lambda path: {"tag_name": "v0.0.9", "draft": False, "assets": assets}
+g.repo_file = lambda *_: None
 g.sums = lambda r: {n: "ab" for n in names}
 x = g.entry({"repo": "FreeSynergy-Net/fs-store", "tag": "v0.0.9", "asset": "fs-store-{version}-linux-x86_64.tar.gz", "id": "fs-store", "name": "S", "summary": "s"})
 import re
