@@ -3,7 +3,7 @@ import re
 from difflib import get_close_matches
 
 from schema_base import CONTROL, FEATURE_KEY, KINDS, MEDIATYPE, NEW_KINDS, SEMVER, TAG, WRAPPER_TAG, Ctx, Issue, is_str, parse_capability
-from schema_rules_content import (check_history, check_icon, check_origin, check_screenshots, check_text, check_wiki)
+from schema_rules_content import (check_history, check_icon, check_line, check_origin, check_screenshots, check_text, check_wiki)
 
 
 def capability_list(c, value, field, caps):
@@ -75,7 +75,7 @@ def validate(p, caps=None, schema=1):
     c = Ctx(p["id"] if is_str(p.get("id")) and p["id"].strip() else "?", schema)
     if bad_schema:
         c.err("schema", "must be 1 or 2")
-    for key in ("id", "name", "summary", "repo", "tag", "asset"):
+    for key in ("id", "repo", "tag", "asset"):
         if not is_str(p.get(key)) or not p[key].strip():
             c.err(key, "required text is missing")
     if is_str(p.get("id")) and not re.match(r"^[a-z0-9][a-z0-9-]*$", p["id"]):
@@ -94,8 +94,7 @@ def validate(p, caps=None, schema=1):
     elif fmt == "rpm" and not (is_str(p.get("asset")) and p["asset"].endswith(".noarch.rpm")):
         c.err("format", "`rpm` as main file needs `asset` ending in `.noarch.rpm` (per-machine rpm files come by themselves next to a tar.gz)")
     for key in ("name", "summary"):
-        if is_str(p.get(key)) and CONTROL.search(p[key]):
-            c.err(key, "contains a character that XML does not allow")
+        check_line(c, key, p.get(key))
     check_text(c, "description", p.get("description"), "the text description is the fallback of the store and is required")
     if "stage" in p:
         stage = p["stage"]

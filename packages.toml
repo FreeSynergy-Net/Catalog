@@ -1,6 +1,7 @@
 # The packages this catalog offers. One table per package; `tag` is the release tag in `repo`.
 # `python3 scripts/gen_catalog.py` reads the public release and writes catalog.xml; CI does it and signs (sign.yml).
 # Versions count 0.0.N (ADR 0064).
+# `summary`, `description` (and `name`, only where a language differs) are ONE text with its languages inside: `{ en = "..", de = ".." }`.
 # `stage` and `own_summary = false` are set by hand from what the program says about its version; check them when its tag is raised.
 capabilities_ref = "v0.0.21"  # fs-kernel-interfaces tag whose schema/capabilities.txt is THE capability list
 
@@ -8,7 +9,7 @@ capabilities_ref = "v0.0.21"  # fs-kernel-interfaces tag whose schema/capabiliti
 id = "fs-packages"
 own_summary = false
 name = "FreeSynergy.Packages"
-summary = "Install, update and remove FreeSynergy programs, frontends, components and themes"
+summary = { en = "Install, update and remove FreeSynergy programs, frontends, components and themes", de = "Programme, Frontends, Components und Themes von FreeSynergy installieren, aktualisieren und entfernen" }
 description = { en = "FreeSynergy Packages: install, update and remove FreeSynergy programs, frontends, components and themes. Everything comes from signed catalogs and is checked against the project key before it is installed; a failed update is rolled back. This version has no window: you use it from the command line.", de = "FreeSynergy Packages: Programme, Frontends, Components und Themes von FreeSynergy installieren, aktualisieren und entfernen. Alles stammt aus signierten Catalogs und wird vor der Installation gegen den Projektschlüssel geprüft; ein fehlgeschlagenes Update wird zurückgerollt. Diese Version hat kein Fenster: du bedienst sie über die Kommandozeile." }
 repo = "FreeSynergy-Net/fs-packages"
 tag = "v0.0.24"
@@ -19,7 +20,7 @@ kind = "program"
 id = "fs-tasks"
 stage = { en = "Working version", de = "Arbeitsversion" }
 name = "FreeSynergy.Tasks"
-summary = "Tasks and Kanban"
+summary = { en = "Tasks and Kanban", de = "Aufgaben und Kanban" }
 description = { en = "Plan what has to be done: lists, status and Kanban views and due dates. Relations between tasks cannot be used in the window yet. The data lives in the planning module, which comes with the package. Your tasks stay in your own data folder.", de = "Plane, was zu tun ist: Listen, Status- und Kanban-Ansichten und Fälligkeiten. Beziehungen zwischen Aufgaben kannst du im Fenster noch nicht nutzen. Die Daten liegen im module planning, das mit dem package kommt. Deine Aufgaben bleiben in deinem eigenen Datenordner." }
 repo = "FreeSynergy-Net/fs-tasks"
 tag = "v0.0.17"
@@ -30,7 +31,7 @@ kind = "program"
 [[package]]
 id = "fs-people"
 name = "FreeSynergy.People"
-summary = "People and contacts"
+summary = { en = "People and contacts", de = "Personen und Kontakte" }
 description = { en = "Your people and contacts: cards you can list, search, create, change and delete, with name, mail, phone and organisation; notes on a card are shown. vCard import and export are start options on the command line. Groups of people cannot be managed in the window yet. Everything stays in your own data folder.", de = "Deine Personen und Kontakte: Karten, die du auflisten, suchen, anlegen, ändern und löschen kannst, mit Name, Mail, Telefon und Organisation; Notizen auf einer Karte werden angezeigt. vCard-Import und -Export sind Startoptionen in der Kommandozeile. Gruppen von Personen kannst du im Fenster noch nicht verwalten. Alles bleibt in deinem eigenen Datenordner." }
 repo = "FreeSynergy-Net/fs-people"
 tag = "v0.0.14"
@@ -42,7 +43,7 @@ id = "fs-calendars"
 stage = { en = "Preview", de = "Vorschau" }
 own_summary = false
 name = "FreeSynergy.Calendars"
-summary = "Month, week, day and agenda views with example data; no real events yet"
+summary = { en = "Month, week, day and agenda views with example data; no real events yet", de = "Monats-, Wochen-, Tages- und Agenda-Ansicht mit Beispieldaten; noch keine echten Termine" }
 description = { en = "Plan your days: a window with month, week, day and an overview of events, shown in this preview with example data. The core (events with times and zones, repeating events, import and export as iCalendar) is not wired to the window yet. What is not built yet is shown and says so. Contract: draft.", de = "Plane deine Tage: ein Fenster mit Monat, Woche, Tag und einer Terminübersicht, in dieser Vorschau mit Beispieldaten. Der Kern (Termine mit Uhrzeiten und Zeitzonen, Serientermine, Import und Export als iCalendar) ist noch nicht an das Fenster angeschlossen. Was noch nicht gebaut ist, wird gezeigt und sagt es. Contract: Entwurf." }
 repo = "FreeSynergy-Net/fs-calendars"
 tag = "v0.0.5"
@@ -52,7 +53,7 @@ kind = "program"
 [[package]]
 id = "fs-files"
 name = "FreeSynergy.Files"
-summary = "Files and folders"
+summary = { en = "Files and folders", de = "Dateien und Ordner" }
 description = { en = "Your files in one place, kept under their real names: folders, files, upload and download, rename, move, copy, trash and restore, in one storage of your own. There is no gallery view and there are no previews yet; pictures can only be listed on their own with the start option `--facet gallery`.", de = "Deine Dateien an einem Ort, unter ihren echten Namen: Ordner, Dateien, Hoch- und Herunterladen, Umbenennen, Verschieben, Kopieren, Papierkorb und Wiederherstellen, in einem eigenen Speicher. Eine Galerie-Ansicht und Vorschauen gibt es noch nicht; Bilder lassen sich nur mit der Startoption `--facet gallery` für sich auflisten." }
 repo = "FreeSynergy-Net/fs-files"
 tag = "v0.0.11"
@@ -62,7 +63,7 @@ kind = "program"
 [[package]]
 id = "fs-texts"
 name = "FreeSynergy.Texts"
-summary = "Texts that belong together"
+summary = { en = "Texts that belong together", de = "Texte, die zusammengehören" }
 description = { en = "Texts that belong together: pages in a tree with links, and search. The window opens editable; pages can be made, renamed, deleted and saved there, and you write them as Markdown. A folder of Markdown files can be imported with the start option `--read`. The normal window shows no backlinks and has no export yet. Your texts stay in your own data folder.", de = "Texte, die zusammengehören: Seiten in einem Baum mit Links, und Suche. Das Fenster öffnet bearbeitbar; du kannst dort Seiten anlegen, umbenennen, löschen und speichern und schreibst sie als Markdown. Einen Ordner mit Markdown-Dateien importierst du mit der Startoption `--read`. Das normale Fenster zeigt noch keine Rückverweise und hat noch keinen Export. Deine Texte bleiben in deinem eigenen Datenordner." }
 repo = "FreeSynergy-Net/fs-texts"
 tag = "v0.0.13"
@@ -73,7 +74,7 @@ kind = "program"
 id = "fs-groups"
 own_summary = false
 name = "FreeSynergy.Groups"
-summary = "Create, rename and delete groups; nesting is not in the window yet"
+summary = { en = "Create, rename and delete groups; nesting is not in the window yet", de = "Gruppen anlegen, umbenennen und löschen; Verschachtelung ist noch nicht im Fenster" }
 description = { en = "Your groups: create, rename, set the kind of and delete groups in a window; nesting, members and invitations are in the program core, not in the window yet. Works alone, no directory server needed.", de = "Deine Gruppen: in einem Fenster Gruppen anlegen, umbenennen, ihre Art festlegen und löschen; Verschachtelung, Mitglieder und Einladungen stecken im Programmkern, noch nicht im Fenster. Läuft allein, ein Verzeichnisserver ist nicht nötig." }
 repo = "FreeSynergy-Net/fs-groups"
 tag = "v0.0.2"
@@ -84,7 +85,7 @@ kind = "program"
 id = "fs-maps"
 own_summary = false
 name = "FreeSynergy.Maps"
-summary = "Places on a map screen and as lists; no map data comes with it"
+summary = { en = "Places on a map screen and as lists; no map data comes with it", de = "Orte auf einer Kartenseite und als Listen; es kommen keine Kartendaten mit" }
 description = { en = "Your places on a map screen and as lists and sheets. A first version: no map data comes with it and no map server is set, so your places show as markers on an empty map until you give it your own map file or address (`FS_MAPS_TILES` or `FS_MAPS_TILES_URL`). There is no address search and no routing.", de = "Deine Orte auf einer Kartenseite und als Listen und Blätter. Eine erste Version: es kommen keine Kartendaten mit und kein Kartenserver ist eingestellt, deine Orte erscheinen also als Marken auf einer leeren Karte, bis du eine eigene Kartendatei oder Adresse angibst (`FS_MAPS_TILES` oder `FS_MAPS_TILES_URL`). Eine Adresssuche und Routen gibt es nicht." }
 repo = "FreeSynergy-Net/fs-maps"
 tag = "v0.0.4"
@@ -96,7 +97,7 @@ id = "fs-draw"
 stage = { en = "Preview", de = "Vorschau" }
 own_summary = false
 name = "FreeSynergy.Draw"
-summary = "A board for drawings is the goal; nothing can be drawn in the window yet"
+summary = { en = "A board for drawings is the goal; nothing can be drawn in the window yet", de = "Eine Tafel für Zeichnungen ist das Ziel; im Fenster kann noch nichts gezeichnet werden" }
 description = { en = "The goal is an endless board for ideas: shapes, text, arrows and drawings that several people can change at once. This first version is a window with its server that says plainly what works today and what comes; the engine behind it (boards, pages, merging, undo, SVG export) is not wired to the window yet, so nothing can be drawn there, and nothing sends changes between devices. What is not built yet is shown and says so. Contract: draft.", de = "Das Ziel ist eine endlose Tafel für Ideen: Formen, Text, Pfeile und Zeichnungen, die mehrere gleichzeitig ändern können. Diese erste Version ist ein Fenster mit Server, das offen sagt, was heute geht und was kommt; die Engine dahinter (Tafeln, Seiten, Zusammenführen, Rückgängig, SVG-Export) ist noch nicht an das Fenster angeschlossen, du kannst dort also nichts zeichnen, und Änderungen werden nicht zwischen Geräten übertragen. Was noch nicht gebaut ist, wird gezeigt und sagt es. Contract: Entwurf." }
 repo = "FreeSynergy-Net/fs-draw"
 tag = "v0.0.2"
@@ -108,7 +109,7 @@ id = "fs-messages"
 stage = { en = "Preview", de = "Vorschau" }
 own_summary = false
 name = "FreeSynergy.Messages"
-summary = "Mail, chat and AI agents are the goal; the window shows no messages yet"
+summary = { en = "Mail, chat and AI agents are the goal; the window shows no messages yet", de = "Mail, Chat und KI-Agenten sind das Ziel; das Fenster zeigt noch keine Nachrichten" }
 description = { en = "The goal is mail, chat and AI agents in one program, where a message is only sent if it can be sent encrypted. This first version is a window with its server that says plainly what works today and what comes; the core (message model, encrypted-only sending, mail and Matrix connectors, AI guard) is not wired to the window yet, so you cannot read or send messages in it. What is not built yet is shown and says so. Contract: draft.", de = "Das Ziel sind Mail, Chat und KI-Agenten in einem Programm, in dem eine Nachricht nur gesendet wird, wenn sie verschlüsselt gesendet werden kann. Diese erste Version ist ein Fenster mit Server, das offen sagt, was heute geht und was kommt; der Kern (Nachrichtenmodell, nur verschlüsselt senden, Mail- und Matrix-Anschluss, KI-Wächter) ist noch nicht an das Fenster angeschlossen, du kannst darin also keine Nachrichten lesen oder senden. Was noch nicht gebaut ist, wird gezeigt und sagt es. Contract: Entwurf." }
 repo = "FreeSynergy-Net/fs-messages"
 tag = "v0.0.3"
@@ -120,7 +121,7 @@ id = "fs-forms"
 stage = { en = "Preview", de = "Vorschau" }
 own_summary = false
 name = "FreeSynergy.Forms"
-summary = "Surveys with anonymous answers are the goal; no survey can be made yet"
+summary = { en = "Surveys with anonymous answers are the goal; no survey can be made yet", de = "Umfragen mit anonymen Antworten sind das Ziel; noch kann keine Umfrage angelegt werden" }
 description = { en = "The goal is to ask questions, collect answers and read the result, named or anonymous. This first version is a window with its server that says plainly what works today and what comes; the core (surveys, ballots, results, counting methods, CSV export) is not connected to the window yet, so no survey can be made there. In the core, anonymous answers are kept in a separate box with no log and no time, and results appear only for a minimum group size. What is not built yet is shown and says so. Contract: draft.", de = "Das Ziel: Fragen stellen, Antworten sammeln und das Ergebnis lesen, mit Namen oder anonym. Diese erste Version ist ein Fenster mit Server, das offen sagt, was heute geht und was kommt; der Kern (Umfragen, Stimmabgabe, Ergebnisse, Zählverfahren, CSV-Export) ist noch nicht an das Fenster angeschlossen, du kannst dort also keine Umfrage anlegen. Im Kern liegen anonyme Antworten in einem eigenen Behälter ohne Protokoll und ohne Zeit, und Ergebnisse erscheinen erst ab einer Mindestgruppengröße. Was noch nicht gebaut ist, wird gezeigt und sagt es. Contract: Entwurf." }
 repo = "FreeSynergy-Net/fs-kernel-forms"
 tag = "v0.0.5"
@@ -133,7 +134,7 @@ id = "fs-activities"
 stage = { en = "Preview", de = "Vorschau" }
 own_summary = false
 name = "FreeSynergy.Activities"
-summary = "A timeline window with example data; no real activities yet"
+summary = { en = "A timeline window with example data; no real activities yet", de = "Ein Fenster mit Zeitleiste und Beispieldaten; noch keine echten Aktivitäten" }
 description = { en = "The goal is to see what happened in your programs: a timeline of activities as short summaries, never the content, kept local and yours. This first version is a window with its server that says plainly what works today and what comes; its timeline shows example data marked as a preview, because the core (timeline, filters, summaries, forgetting) is not wired to the window yet. What is not built yet is shown and says so. Contract: draft.", de = "Das Ziel: sehen, was in deinen Programmen passiert ist, als Zeitleiste mit kurzen Zusammenfassungen, nie mit dem Inhalt, lokal und deine. Diese erste Version ist ein Fenster mit Server, das offen sagt, was heute geht und was kommt; seine Zeitleiste zeigt als Vorschau markierte Beispieldaten, weil der Kern (Zeitleiste, Filter, Zusammenfassungen, Vergessen) noch nicht an das Fenster angeschlossen ist. Was noch nicht gebaut ist, wird gezeigt und sagt es. Contract: Entwurf." }
 repo = "FreeSynergy-Net/fs-activities"
 tag = "v0.0.2"
@@ -146,7 +147,7 @@ id = "fs-resources"
 stage = { en = "Preview", de = "Vorschau" }
 own_summary = false
 name = "FreeSynergy.Resources"
-summary = "Managing things, rooms and time is the goal; nothing can be managed yet"
+summary = { en = "Managing things, rooms and time is the goal; nothing can be managed yet", de = "Dinge, Räume und Zeit zu verwalten ist das Ziel; noch kann nichts verwaltet werden" }
 description = { en = "The goal is to know what a group has and needs: things, rooms and material, and who may use them when. This first version is a window with its server that says plainly what works today and what comes; the core (reservations that cannot overbook, free time, needs and offers, your own capacity) is not connected to the window yet, so nothing can be managed in it. What is not built yet is shown and says so. Contract: draft.", de = "Das Ziel: wissen, was eine Gruppe hat und braucht, also Dinge, Räume und Material, und wer sie wann nutzen darf. Diese erste Version ist ein Fenster mit Server, das offen sagt, was heute geht und was kommt; der Kern (Reservierungen ohne Überbuchung, freie Zeit, Bedarf und Angebot, deine eigene Kapazität) ist noch nicht an das Fenster angeschlossen, du kannst darin also noch nichts verwalten. Was noch nicht gebaut ist, wird gezeigt und sagt es. Contract: Entwurf." }
 repo = "FreeSynergy-Net/fs-resources"
 tag = "v0.0.2"
@@ -159,7 +160,7 @@ id = "fs-broadcast"
 stage = { en = "Preview", de = "Vorschau" }
 own_summary = false
 name = "FreeSynergy.Broadcast"
-summary = "One stream to several places is the goal; the window shows sample data only"
+summary = { en = "One stream to several places is the goal; the window shows sample data only", de = "Ein Stream an mehrere Orte ist das Ziel; das Fenster zeigt nur Beispieldaten" }
 description = { en = "The goal is to send one live stream to several places at once. This first version is a window with its server that says plainly what works today and what comes; its dashboard shows sample data marked as a preview, and the core (streams, targets, forwarding) is not wired to the window yet, so no real stream is shown and nothing in it can be used yet. What is not built yet is shown and says so. Contract: draft.", de = "Das Ziel: einen Live-Stream an mehrere Orte gleichzeitig senden. Diese erste Version ist ein Fenster mit Server, das offen sagt, was heute geht und was kommt; sein Dashboard zeigt als Vorschau markierte Beispieldaten, und der Kern (Streams, Ziele, Weiterleiten) ist noch nicht an das Fenster angeschlossen, es wird also kein echter Stream gezeigt und du kannst darin noch nichts bedienen. Was noch nicht gebaut ist, wird gezeigt und sagt es. Contract: Entwurf." }
 repo = "FreeSynergy-Net/fs-broadcast"
 tag = "v0.0.2"
@@ -174,7 +175,7 @@ requires = []
 [[package]]
 id = "zentinel"
 name = "Zentinel"
-summary = "Reverse proxy with TLS, routing and rate limits"
+summary = { en = "Reverse proxy with TLS, routing and rate limits", de = "Reverse-Proxy mit TLS, Routing und Ratenbegrenzung" }
 repo = "FreeSynergy-Net/fs-service-zentinel"
 tag = "v26.11_6"
 asset = "zentinel-{version}-linux-amd64.tar.gz"
