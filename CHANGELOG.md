@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased (unreviewed/german-texts)
+
+- Every `program` entry has its `description` in English and German. On top of `catalog-names`: the maps short line is corrected, and fs-tasks no longer repeats the stage word (its catalog text still comes from its own `scaffold.toml`). The English texts were checked against the release tag and narrowed where they promised more than the version can do (maps: it does have a map screen, without map data). Summaries of forms, resources and broadcast say only what works. `summary` carries no languages in the format, so it stays English. Written with AI help (Claude Sonnet 5.5).
+- Auf Deutsch: Jeder Eintrag der Art `program` hat seine `description` auf Englisch und Deutsch. Die englischen Texte sind am Release-Tag geprüft und dort zurückgenommen, wo sie mehr versprachen, als die Version kann (maps: eine Kartenseite gibt es, ohne Kartendaten). Die Kurzzeilen von forms, resources und broadcast sagen nur, was geht. `summary` kennt im Format keine Sprachen und bleibt englisch. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5).
+
 ## Unreleased (unreviewed/catalog-names)
 
 - `<name>`, `<summary>` and `<description>` come from the program's own data at its tag (`scaffold.toml`, else its `.desktop` entry), with `xml:lang` for every language the program ships; packages.toml is the fallback. `<name>` carries no `FreeSynergy.` prefix. Mirrored programs (`upstream`) are unchanged. (AI-assisted by Claude Sonnet 5.5)
