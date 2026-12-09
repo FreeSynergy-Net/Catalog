@@ -22,7 +22,7 @@ name = "FreeSynergy.Tasks"
 summary = "Tasks and Kanban"
 description = { en = "Plan what has to be done: lists, status and Kanban views and due dates. Relations between tasks cannot be used in the window yet. The data lives in the planning module, which comes with the package. Your tasks stay in your own data folder.", de = "Plane, was zu tun ist: Listen, Status- und Kanban-Ansichten und Fälligkeiten. Beziehungen zwischen Aufgaben kannst du im Fenster noch nicht nutzen. Die Daten liegen im module planning, das mit dem package kommt. Deine Aufgaben bleiben in deinem eigenen Datenordner." }
 repo = "FreeSynergy-Net/fs-tasks"
-tag = "v0.0.17"
+tag = "v0.0.18"
 asset = "fs-tasks-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "program"
