@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<components version="1.0" origin="freesynergy" fs-serial="1797355703" fs-expires="1800379703">
+<components version="1.0" origin="freesynergy" fs-serial="1797360910" fs-expires="1800384910">
   <component type="desktop-application">
     <id>fs-packages</id>
     <name>Packages</name>
@@ -120,43 +120,21 @@
     <description xml:lang="en"><p>Preview: Plan your days: a window with month, week, day and an overview of events, shown in this preview with example data. The core (events with times and zones, repeating events, import and export as iCalendar) is not wired to the window yet. What is not built yet is shown and says so. Contract: draft.</p></description>
     <description xml:lang="de"><p>Vorschau: Plane deine Tage: ein Fenster mit Monat, Woche, Tag und einer Terminübersicht, in dieser Vorschau mit Beispieldaten. Der Kern (Termine mit Uhrzeiten und Zeitzonen, Serientermine, Import und Export als iCalendar) ist noch nicht an das Fenster angeschlossen. Was noch nicht gebaut ist, wird gezeigt und sagt es. Contract: Entwurf.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-calendars</url>
+    <requires>
+      <id>fs-calendars-simple</id>
+    </requires>
     <releases>
       <release version="0.0.5" date="2026-11-17">
         <artifacts>
           <artifact type="binary" platform="x86_64-linux-gnu">
-            <location>https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.5/fs-calendars-0.0.5-linux-x86_64.tar.gz</location>
-            <checksum type="sha256">7ee3d859399bdc87389e826842810a4dd1f75c063390712cb37f3337fe3fcc71</checksum>
-            <size type="download">20651687</size>
+            <location>https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.5/fs-calendars-0.0.5-1.x86_64.rpm</location>
+            <checksum type="sha256">316c6230721242ca1f7cc33ece3b6185e966176e091b1ffba7bedfc028af8299</checksum>
+            <size type="download">7098532</size>
           </artifact>
           <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.5/fs-calendars-0.0.5-1.aarch64.rpm.asc">
             <location>https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.5/fs-calendars-0.0.5-1.aarch64.rpm</location>
             <checksum type="sha256">710eacf1bdb983cd14cf8bb49e0301249eb04c2b71c5b19e7d2e079f8c7e8582</checksum>
             <size type="download">6658298</size>
-          </artifact>
-          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.5/fs-calendars-0.0.5-1.x86_64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.5/fs-calendars-0.0.5-1.x86_64.rpm</location>
-            <checksum type="sha256">316c6230721242ca1f7cc33ece3b6185e966176e091b1ffba7bedfc028af8299</checksum>
-            <size type="download">7098532</size>
-          </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.5/fs-calendars-simple-0.0.5-1.aarch64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.5/fs-calendars-simple-0.0.5-1.aarch64.rpm</location>
-            <checksum type="sha256">be8b3cadbd8181aaf28ba96b2f71493e69b6272de9350cd4347f1669fcb9c7f0</checksum>
-            <size type="download">7506359</size>
-          </artifact>
-          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.5/fs-calendars-simple-0.0.5-1.x86_64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.5/fs-calendars-simple-0.0.5-1.x86_64.rpm</location>
-            <checksum type="sha256">7a34afb2601f266296f1bd3f5500634d28d59e58022c8cab9e007617caa0a817</checksum>
-            <size type="download">7809487</size>
-          </artifact>
-          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.5/fs-calendars-simple_0.0.5-1_amd64.deb.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.5/fs-calendars-simple_0.0.5-1_amd64.deb</location>
-            <checksum type="sha256">f75ec28017de0cf8712ed13ff72f49272c3864a8b7e4b4c6e5fc1c3dbc835339</checksum>
-            <size type="download">7292292</size>
-          </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.5/fs-calendars-simple_0.0.5-1_arm64.deb.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.5/fs-calendars-simple_0.0.5-1_arm64.deb</location>
-            <checksum type="sha256">bd8270800c94e46f06268a4bc42eb4519721af886d898a5756f82f9a77c15a53</checksum>
-            <size type="download">6533472</size>
           </artifact>
           <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.5/fs-calendars_0.0.5-1_amd64.deb.asc">
             <location>https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.5/fs-calendars_0.0.5-1_amd64.deb</location>
@@ -173,8 +151,8 @@
     </releases>
     <custom>
       <value key="fs:kind">program</value>
-      <value key="fs:format">tar.gz</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.5/fs-calendars-0.0.5-linux-x86_64.tar.gz.asc</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.5/fs-calendars-0.0.5-1.x86_64.rpm.asc</value>
     </custom>
   </component>
   <component type="desktop-application">
@@ -365,43 +343,21 @@
     <description xml:lang="en"><p>Preview: The goal is an endless board for ideas: shapes, text, arrows and drawings that several people can change at once. This first version is a window with its server that says plainly what works today and what comes; the engine behind it (boards, pages, merging, undo, SVG export) is not wired to the window yet, so nothing can be drawn there, and nothing sends changes between devices. What is not built yet is shown and says so. Contract: draft.</p></description>
     <description xml:lang="de"><p>Vorschau: Das Ziel ist eine endlose Tafel für Ideen: Formen, Text, Pfeile und Zeichnungen, die mehrere gleichzeitig ändern können. Diese erste Version ist ein Fenster mit Server, das offen sagt, was heute geht und was kommt; die Engine dahinter (Tafeln, Seiten, Zusammenführen, Rückgängig, SVG-Export) ist noch nicht an das Fenster angeschlossen, du kannst dort also nichts zeichnen, und Änderungen werden nicht zwischen Geräten übertragen. Was noch nicht gebaut ist, wird gezeigt und sagt es. Contract: Entwurf.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-draw</url>
+    <requires>
+      <id>fs-draw-simple</id>
+    </requires>
     <releases>
       <release version="0.0.2" date="2026-11-17">
         <artifacts>
           <artifact type="binary" platform="x86_64-linux-gnu">
-            <location>https://github.com/FreeSynergy-Net/fs-draw/releases/download/v0.0.2/fs-draw-0.0.2-linux-x86_64.tar.gz</location>
-            <checksum type="sha256">37dca39ed4c48f2c873cb528503cc2e46dabe0f332e551c76716ad4a7d177dbc</checksum>
-            <size type="download">18376639</size>
+            <location>https://github.com/FreeSynergy-Net/fs-draw/releases/download/v0.0.2/fs-draw-0.0.2-1.x86_64.rpm</location>
+            <checksum type="sha256">238b5ffd6287847fc75553acd53e80e1812ef1679279e5eb57c73f5e6fde8ad2</checksum>
+            <size type="download">6496840</size>
           </artifact>
           <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-draw/releases/download/v0.0.2/fs-draw-0.0.2-1.aarch64.rpm.asc">
             <location>https://github.com/FreeSynergy-Net/fs-draw/releases/download/v0.0.2/fs-draw-0.0.2-1.aarch64.rpm</location>
             <checksum type="sha256">9e9bca889656641ec993f4be53b76464573f54e27a62dd41fbce8ced24c1484c</checksum>
             <size type="download">6077928</size>
-          </artifact>
-          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-draw/releases/download/v0.0.2/fs-draw-0.0.2-1.x86_64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-draw/releases/download/v0.0.2/fs-draw-0.0.2-1.x86_64.rpm</location>
-            <checksum type="sha256">238b5ffd6287847fc75553acd53e80e1812ef1679279e5eb57c73f5e6fde8ad2</checksum>
-            <size type="download">6496840</size>
-          </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-draw/releases/download/v0.0.2/fs-draw-simple-0.0.2-1.aarch64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-draw/releases/download/v0.0.2/fs-draw-simple-0.0.2-1.aarch64.rpm</location>
-            <checksum type="sha256">ff3e83bc642c897c1f9258fb692d7cc227902de7f3ae20cedb77754721638549</checksum>
-            <size type="download">6271983</size>
-          </artifact>
-          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-draw/releases/download/v0.0.2/fs-draw-simple-0.0.2-1.x86_64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-draw/releases/download/v0.0.2/fs-draw-simple-0.0.2-1.x86_64.rpm</location>
-            <checksum type="sha256">3e50f7b48773752f9f81df5c740cd280e17862ee89487caf0c0b34590c18b55f</checksum>
-            <size type="download">6843388</size>
-          </artifact>
-          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-draw/releases/download/v0.0.2/fs-draw-simple_0.0.2-1_amd64.deb.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-draw/releases/download/v0.0.2/fs-draw-simple_0.0.2-1_amd64.deb</location>
-            <checksum type="sha256">7a609c020c88a2feaff79b748caf238ba8ce577318832619b04455be7e348d85</checksum>
-            <size type="download">6275444</size>
-          </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-draw/releases/download/v0.0.2/fs-draw-simple_0.0.2-1_arm64.deb.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-draw/releases/download/v0.0.2/fs-draw-simple_0.0.2-1_arm64.deb</location>
-            <checksum type="sha256">96b83b8544f409cb2a87726d2043cfe6d3d4f598a127154e1784cc571b98019f</checksum>
-            <size type="download">5377140</size>
           </artifact>
           <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-draw/releases/download/v0.0.2/fs-draw_0.0.2-1_amd64.deb.asc">
             <location>https://github.com/FreeSynergy-Net/fs-draw/releases/download/v0.0.2/fs-draw_0.0.2-1_amd64.deb</location>
@@ -418,8 +374,8 @@
     </releases>
     <custom>
       <value key="fs:kind">program</value>
-      <value key="fs:format">tar.gz</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-draw/releases/download/v0.0.2/fs-draw-0.0.2-linux-x86_64.tar.gz.asc</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-draw/releases/download/v0.0.2/fs-draw-0.0.2-1.x86_64.rpm.asc</value>
     </custom>
   </component>
   <component type="desktop-application">
@@ -429,43 +385,21 @@
     <description xml:lang="en"><p>Preview: The goal is mail, chat and AI agents in one program, where a message is only sent if it can be sent encrypted. This first version is a window with its server that says plainly what works today and what comes; the core (message model, encrypted-only sending, mail and Matrix connectors, AI guard) is not wired to the window yet, so you cannot read or send messages in it. What is not built yet is shown and says so. Contract: draft.</p></description>
     <description xml:lang="de"><p>Vorschau: Das Ziel sind Mail, Chat und KI-Agenten in einem Programm, in dem eine Nachricht nur gesendet wird, wenn sie verschlüsselt gesendet werden kann. Diese erste Version ist ein Fenster mit Server, das offen sagt, was heute geht und was kommt; der Kern (Nachrichtenmodell, nur verschlüsselt senden, Mail- und Matrix-Anschluss, KI-Wächter) ist noch nicht an das Fenster angeschlossen, du kannst darin also keine Nachrichten lesen oder senden. Was noch nicht gebaut ist, wird gezeigt und sagt es. Contract: Entwurf.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-messages</url>
+    <requires>
+      <id>fs-messages-simple</id>
+    </requires>
     <releases>
       <release version="0.0.3" date="2026-11-17">
         <artifacts>
           <artifact type="binary" platform="x86_64-linux-gnu">
-            <location>https://github.com/FreeSynergy-Net/fs-messages/releases/download/v0.0.3/fs-messages-0.0.3-linux-x86_64.tar.gz</location>
-            <checksum type="sha256">8d8fbc5d8d19d43e8fe2411aebc4e837e4c7beba93c57f19e72b5b74f75ff3ec</checksum>
-            <size type="download">12525941</size>
+            <location>https://github.com/FreeSynergy-Net/fs-messages/releases/download/v0.0.3/fs-messages-0.0.3-1.x86_64.rpm</location>
+            <checksum type="sha256">56c93f52798142166cfb2f8da930c58f8e5c1c796f1d5706cd5a305256bc401a</checksum>
+            <size type="download">910838</size>
           </artifact>
           <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-messages/releases/download/v0.0.3/fs-messages-0.0.3-1.aarch64.rpm.asc">
             <location>https://github.com/FreeSynergy-Net/fs-messages/releases/download/v0.0.3/fs-messages-0.0.3-1.aarch64.rpm</location>
             <checksum type="sha256">f4df14bd4107fd77416b24be55c2956e3092f76f0ee68358ec3244c70f81d02c</checksum>
             <size type="download">601162</size>
-          </artifact>
-          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-messages/releases/download/v0.0.3/fs-messages-0.0.3-1.x86_64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-messages/releases/download/v0.0.3/fs-messages-0.0.3-1.x86_64.rpm</location>
-            <checksum type="sha256">56c93f52798142166cfb2f8da930c58f8e5c1c796f1d5706cd5a305256bc401a</checksum>
-            <size type="download">910838</size>
-          </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-messages/releases/download/v0.0.3/fs-messages-simple-0.0.3-1.aarch64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-messages/releases/download/v0.0.3/fs-messages-simple-0.0.3-1.aarch64.rpm</location>
-            <checksum type="sha256">fd0559d9ccc18133560055e4b3d2006b8cb255714b5498d36cd36f6d844ea906</checksum>
-            <size type="download">7589596</size>
-          </artifact>
-          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-messages/releases/download/v0.0.3/fs-messages-simple-0.0.3-1.x86_64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-messages/releases/download/v0.0.3/fs-messages-simple-0.0.3-1.x86_64.rpm</location>
-            <checksum type="sha256">755671af8d4fb1aa737a54bf40223631c0b3b8a7062648612259d9821ad9f0ed</checksum>
-            <size type="download">8174500</size>
-          </artifact>
-          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-messages/releases/download/v0.0.3/fs-messages-simple_0.0.3-1_amd64.deb.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-messages/releases/download/v0.0.3/fs-messages-simple_0.0.3-1_amd64.deb</location>
-            <checksum type="sha256">dbbeff4e6c73fe58619432c75be300cbceb071444386a645820869c1270333f7</checksum>
-            <size type="download">7641884</size>
-          </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-messages/releases/download/v0.0.3/fs-messages-simple_0.0.3-1_arm64.deb.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-messages/releases/download/v0.0.3/fs-messages-simple_0.0.3-1_arm64.deb</location>
-            <checksum type="sha256">9ae251dde3cde5ac7e3c79aac91f2e12c3c6f692da94d4561fbc5af9a9440d18</checksum>
-            <size type="download">6607508</size>
           </artifact>
           <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-messages/releases/download/v0.0.3/fs-messages_0.0.3-1_amd64.deb.asc">
             <location>https://github.com/FreeSynergy-Net/fs-messages/releases/download/v0.0.3/fs-messages_0.0.3-1_amd64.deb</location>
@@ -482,8 +416,8 @@
     </releases>
     <custom>
       <value key="fs:kind">program</value>
-      <value key="fs:format">tar.gz</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-messages/releases/download/v0.0.3/fs-messages-0.0.3-linux-x86_64.tar.gz.asc</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-messages/releases/download/v0.0.3/fs-messages-0.0.3-1.x86_64.rpm.asc</value>
     </custom>
   </component>
   <component type="desktop-application">
@@ -493,43 +427,21 @@
     <description xml:lang="en"><p>Preview: The goal is to ask questions, collect answers and read the result, named or anonymous. This first version is a window with its server that says plainly what works today and what comes; the core (surveys, ballots, results, counting methods, CSV export) is not connected to the window yet, so no survey can be made there. In the core, anonymous answers are kept in a separate box with no log and no time, and results appear only for a minimum group size. What is not built yet is shown and says so. Contract: draft.</p></description>
     <description xml:lang="de"><p>Vorschau: Das Ziel: Fragen stellen, Antworten sammeln und das Ergebnis lesen, mit Namen oder anonym. Diese erste Version ist ein Fenster mit Server, das offen sagt, was heute geht und was kommt; der Kern (Umfragen, Stimmabgabe, Ergebnisse, Zählverfahren, CSV-Export) ist noch nicht an das Fenster angeschlossen, du kannst dort also keine Umfrage anlegen. Im Kern liegen anonyme Antworten in einem eigenen Behälter ohne Protokoll und ohne Zeit, und Ergebnisse erscheinen erst ab einer Mindestgruppengröße. Was noch nicht gebaut ist, wird gezeigt und sagt es. Contract: Entwurf.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-kernel-forms</url>
+    <requires>
+      <id>fs-forms-simple</id>
+    </requires>
     <releases>
       <release version="0.0.5" date="2026-11-20">
         <artifacts>
           <artifact type="binary" platform="x86_64-linux-gnu">
-            <location>https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-0.0.5-linux-x86_64.tar.gz</location>
-            <checksum type="sha256">ddde7162119253f4ba63982d994520081640ab8c2dbba762299db4606c97714e</checksum>
-            <size type="download">12705331</size>
+            <location>https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-0.0.5-1.x86_64.rpm</location>
+            <checksum type="sha256">14fc03e2510cba8c76e21b10658699c83fc9eb00bdc29d6dd9f1f3753bb99bd0</checksum>
+            <size type="download">1017279</size>
           </artifact>
           <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-0.0.5-1.aarch64.rpm.asc">
             <location>https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-0.0.5-1.aarch64.rpm</location>
             <checksum type="sha256">f3d234dd8e20ef75680dd8a8ee6efdc8e618853b1ee23e9e8676fc4ed3b0abcb</checksum>
             <size type="download">695391</size>
-          </artifact>
-          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-0.0.5-1.x86_64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-0.0.5-1.x86_64.rpm</location>
-            <checksum type="sha256">14fc03e2510cba8c76e21b10658699c83fc9eb00bdc29d6dd9f1f3753bb99bd0</checksum>
-            <size type="download">1017279</size>
-          </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-simple-0.0.5-1.aarch64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-simple-0.0.5-1.aarch64.rpm</location>
-            <checksum type="sha256">6862002fce351233baa65d0358b2b49fb5dc855e3980ed29848ca4f6ec7f6d85</checksum>
-            <size type="download">7627402</size>
-          </artifact>
-          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-simple-0.0.5-1.x86_64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-simple-0.0.5-1.x86_64.rpm</location>
-            <checksum type="sha256">78903777ffae7e30d1da98e47663591b13d360c9b238157f1776b8f4ee293df3</checksum>
-            <size type="download">8228486</size>
-          </artifact>
-          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-simple_0.0.5-1_amd64.deb.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-simple_0.0.5-1_amd64.deb</location>
-            <checksum type="sha256">58da7431ad2b679fbec403d278cd3e8b7b1961ab411d0d7036d394d55db03427</checksum>
-            <size type="download">7654924</size>
-          </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-simple_0.0.5-1_arm64.deb.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-simple_0.0.5-1_arm64.deb</location>
-            <checksum type="sha256">b2e2383d2b1e3f4b480b7da4bf26b49d65774b3059cef114e5a07fc0f5056958</checksum>
-            <size type="download">6647020</size>
           </artifact>
           <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms_0.0.5-1_amd64.deb.asc">
             <location>https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms_0.0.5-1_amd64.deb</location>
@@ -546,8 +458,8 @@
     </releases>
     <custom>
       <value key="fs:kind">program</value>
-      <value key="fs:format">tar.gz</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-0.0.5-linux-x86_64.tar.gz.asc</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-0.0.5-1.x86_64.rpm.asc</value>
     </custom>
   </component>
   <component type="desktop-application">
@@ -557,43 +469,21 @@
     <description xml:lang="en"><p>Preview: The goal is to see what happened in your programs: a timeline of activities as short summaries, never the content, kept local and yours. This first version is a window with its server that says plainly what works today and what comes; its timeline shows example data marked as a preview, because the core (timeline, filters, summaries, forgetting) is not wired to the window yet. What is not built yet is shown and says so. Contract: draft.</p></description>
     <description xml:lang="de"><p>Vorschau: Das Ziel: sehen, was in deinen Programmen passiert ist, als Zeitleiste mit kurzen Zusammenfassungen, nie mit dem Inhalt, lokal und deine. Diese erste Version ist ein Fenster mit Server, das offen sagt, was heute geht und was kommt; seine Zeitleiste zeigt als Vorschau markierte Beispieldaten, weil der Kern (Zeitleiste, Filter, Zusammenfassungen, Vergessen) noch nicht an das Fenster angeschlossen ist. Was noch nicht gebaut ist, wird gezeigt und sagt es. Contract: Entwurf.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-activities</url>
+    <requires>
+      <id>fs-activities-simple</id>
+    </requires>
     <releases>
       <release version="0.0.2" date="2026-11-17">
         <artifacts>
           <artifact type="binary" platform="x86_64-linux-gnu">
-            <location>https://github.com/FreeSynergy-Net/fs-activities/releases/download/v0.0.2/fs-activities-0.0.2-linux-x86_64.tar.gz</location>
-            <checksum type="sha256">cd110889912d4ebaa3630da242db35d0d3d845b3102e1c43cfb6e3bc6579c586</checksum>
-            <size type="download">12812303</size>
+            <location>https://github.com/FreeSynergy-Net/fs-activities/releases/download/v0.0.2/fs-activities-0.0.2-1.x86_64.rpm</location>
+            <checksum type="sha256">b72cd884c635d77b96666496b677bfb5d0fc696984d3e8fb708983f28dd4fb3e</checksum>
+            <size type="download">905798</size>
           </artifact>
           <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-activities/releases/download/v0.0.2/fs-activities-0.0.2-1.aarch64.rpm.asc">
             <location>https://github.com/FreeSynergy-Net/fs-activities/releases/download/v0.0.2/fs-activities-0.0.2-1.aarch64.rpm</location>
             <checksum type="sha256">7c8d7dd21f63e84b749b871598992bdf0963984a5d354cea19a4611ae985b93b</checksum>
             <size type="download">592528</size>
-          </artifact>
-          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-activities/releases/download/v0.0.2/fs-activities-0.0.2-1.x86_64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-activities/releases/download/v0.0.2/fs-activities-0.0.2-1.x86_64.rpm</location>
-            <checksum type="sha256">b72cd884c635d77b96666496b677bfb5d0fc696984d3e8fb708983f28dd4fb3e</checksum>
-            <size type="download">905798</size>
-          </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-activities/releases/download/v0.0.2/fs-activities-simple-0.0.2-1.aarch64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-activities/releases/download/v0.0.2/fs-activities-simple-0.0.2-1.aarch64.rpm</location>
-            <checksum type="sha256">69987a30a73d89f13c42078dd1222df9a0ced82fa2bb311a8fa5e96e34db4bf8</checksum>
-            <size type="download">7794326</size>
-          </artifact>
-          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-activities/releases/download/v0.0.2/fs-activities-simple-0.0.2-1.x86_64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-activities/releases/download/v0.0.2/fs-activities-simple-0.0.2-1.x86_64.rpm</location>
-            <checksum type="sha256">de783cda631c710b2e07c4d598032f588d7fe6aa6aaf64932761294b54fdad2e</checksum>
-            <size type="download">8412343</size>
-          </artifact>
-          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-activities/releases/download/v0.0.2/fs-activities-simple_0.0.2-1_amd64.deb.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-activities/releases/download/v0.0.2/fs-activities-simple_0.0.2-1_amd64.deb</location>
-            <checksum type="sha256">bf36c073f7e6efc2edaa15087b6f4b2e13dcd21e331efe7e7094ab2a113046b2</checksum>
-            <size type="download">7817740</size>
-          </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-activities/releases/download/v0.0.2/fs-activities-simple_0.0.2-1_arm64.deb.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-activities/releases/download/v0.0.2/fs-activities-simple_0.0.2-1_arm64.deb</location>
-            <checksum type="sha256">cb7e5657d56dd52477184bf2345345a74551b5eb90d25af58029a6edc03d5aef</checksum>
-            <size type="download">6796200</size>
           </artifact>
           <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-activities/releases/download/v0.0.2/fs-activities_0.0.2-1_amd64.deb.asc">
             <location>https://github.com/FreeSynergy-Net/fs-activities/releases/download/v0.0.2/fs-activities_0.0.2-1_amd64.deb</location>
@@ -610,8 +500,8 @@
     </releases>
     <custom>
       <value key="fs:kind">program</value>
-      <value key="fs:format">tar.gz</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-activities/releases/download/v0.0.2/fs-activities-0.0.2-linux-x86_64.tar.gz.asc</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-activities/releases/download/v0.0.2/fs-activities-0.0.2-1.x86_64.rpm.asc</value>
     </custom>
   </component>
   <component type="desktop-application">
@@ -621,43 +511,21 @@
     <description xml:lang="en"><p>Preview: The goal is to know what a group has and needs: things, rooms and material, and who may use them when. This first version is a window with its server that says plainly what works today and what comes; the core (reservations that cannot overbook, free time, needs and offers, your own capacity) is not connected to the window yet, so nothing can be managed in it. What is not built yet is shown and says so. Contract: draft.</p></description>
     <description xml:lang="de"><p>Vorschau: Das Ziel: wissen, was eine Gruppe hat und braucht, also Dinge, Räume und Material, und wer sie wann nutzen darf. Diese erste Version ist ein Fenster mit Server, das offen sagt, was heute geht und was kommt; der Kern (Reservierungen ohne Überbuchung, freie Zeit, Bedarf und Angebot, deine eigene Kapazität) ist noch nicht an das Fenster angeschlossen, du kannst darin also noch nichts verwalten. Was noch nicht gebaut ist, wird gezeigt und sagt es. Contract: Entwurf.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-resources</url>
+    <requires>
+      <id>fs-resources-simple</id>
+    </requires>
     <releases>
       <release version="0.0.2" date="2026-11-17">
         <artifacts>
           <artifact type="binary" platform="x86_64-linux-gnu">
-            <location>https://github.com/FreeSynergy-Net/fs-resources/releases/download/v0.0.2/fs-resources-0.0.2-linux-x86_64.tar.gz</location>
-            <checksum type="sha256">0adf7473f62fd88f9f5acfd3b6b42efee748e8c3b36465276470b58d649119d6</checksum>
-            <size type="download">12543980</size>
+            <location>https://github.com/FreeSynergy-Net/fs-resources/releases/download/v0.0.2/fs-resources-0.0.2-1.x86_64.rpm</location>
+            <checksum type="sha256">7281f115fd53f093d4a292f8b29adff510238fef630915b469ce2218bb28d4fb</checksum>
+            <size type="download">910817</size>
           </artifact>
           <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-resources/releases/download/v0.0.2/fs-resources-0.0.2-1.aarch64.rpm.asc">
             <location>https://github.com/FreeSynergy-Net/fs-resources/releases/download/v0.0.2/fs-resources-0.0.2-1.aarch64.rpm</location>
             <checksum type="sha256">80cd1665de148f7d7661c3cb3f92aedeafe9c5b9fb49d43d1f90204263b73415</checksum>
             <size type="download">600978</size>
-          </artifact>
-          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-resources/releases/download/v0.0.2/fs-resources-0.0.2-1.x86_64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-resources/releases/download/v0.0.2/fs-resources-0.0.2-1.x86_64.rpm</location>
-            <checksum type="sha256">7281f115fd53f093d4a292f8b29adff510238fef630915b469ce2218bb28d4fb</checksum>
-            <size type="download">910817</size>
-          </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-resources/releases/download/v0.0.2/fs-resources-simple-0.0.2-1.aarch64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-resources/releases/download/v0.0.2/fs-resources-simple-0.0.2-1.aarch64.rpm</location>
-            <checksum type="sha256">3e1e5a343f4736515921e9d8c7eee2d2dd44bc16aa7a3f23200012303eccd1c9</checksum>
-            <size type="download">7599111</size>
-          </artifact>
-          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-resources/releases/download/v0.0.2/fs-resources-simple-0.0.2-1.x86_64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-resources/releases/download/v0.0.2/fs-resources-simple-0.0.2-1.x86_64.rpm</location>
-            <checksum type="sha256">c67d26617ed47622fa21861b00c5388cb3d57a367e3036acdfa7ca1e1bb42d0f</checksum>
-            <size type="download">8202780</size>
-          </artifact>
-          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-resources/releases/download/v0.0.2/fs-resources-simple_0.0.2-1_amd64.deb.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-resources/releases/download/v0.0.2/fs-resources-simple_0.0.2-1_amd64.deb</location>
-            <checksum type="sha256">8951ff1de6f8dd490a105bf56d0b99f4a99cf6e442deb33eb83bd44b222d24a5</checksum>
-            <size type="download">7642420</size>
-          </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-resources/releases/download/v0.0.2/fs-resources-simple_0.0.2-1_arm64.deb.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-resources/releases/download/v0.0.2/fs-resources-simple_0.0.2-1_arm64.deb</location>
-            <checksum type="sha256">f5cf9a0775408ac54e4dcf53530a8e69aa3748ef8a617e7cc44bdd12bf7f2afa</checksum>
-            <size type="download">6618276</size>
           </artifact>
           <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-resources/releases/download/v0.0.2/fs-resources_0.0.2-1_amd64.deb.asc">
             <location>https://github.com/FreeSynergy-Net/fs-resources/releases/download/v0.0.2/fs-resources_0.0.2-1_amd64.deb</location>
@@ -674,8 +542,8 @@
     </releases>
     <custom>
       <value key="fs:kind">program</value>
-      <value key="fs:format">tar.gz</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-resources/releases/download/v0.0.2/fs-resources-0.0.2-linux-x86_64.tar.gz.asc</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-resources/releases/download/v0.0.2/fs-resources-0.0.2-1.x86_64.rpm.asc</value>
     </custom>
   </component>
   <component type="desktop-application">
@@ -685,43 +553,21 @@
     <description xml:lang="en"><p>Preview: The goal is to send one live stream to several places at once. This first version is a window with its server that says plainly what works today and what comes; its dashboard shows sample data marked as a preview, and the core (streams, targets, forwarding) is not wired to the window yet, so no real stream is shown and nothing in it can be used yet. What is not built yet is shown and says so. Contract: draft.</p></description>
     <description xml:lang="de"><p>Vorschau: Das Ziel: einen Live-Stream an mehrere Orte gleichzeitig senden. Diese erste Version ist ein Fenster mit Server, das offen sagt, was heute geht und was kommt; sein Dashboard zeigt als Vorschau markierte Beispieldaten, und der Kern (Streams, Ziele, Weiterleiten) ist noch nicht an das Fenster angeschlossen, es wird also kein echter Stream gezeigt und du kannst darin noch nichts bedienen. Was noch nicht gebaut ist, wird gezeigt und sagt es. Contract: Entwurf.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-broadcast</url>
+    <requires>
+      <id>fs-broadcast-simple</id>
+    </requires>
     <releases>
       <release version="0.0.2" date="2026-11-17">
         <artifacts>
           <artifact type="binary" platform="x86_64-linux-gnu">
-            <location>https://github.com/FreeSynergy-Net/fs-broadcast/releases/download/v0.0.2/fs-broadcast-0.0.2-linux-x86_64.tar.gz</location>
-            <checksum type="sha256">4f751489bba925d17997e2178a329ddb0adeea99877d2c14ce0874f82c32609b</checksum>
-            <size type="download">12581499</size>
+            <location>https://github.com/FreeSynergy-Net/fs-broadcast/releases/download/v0.0.2/fs-broadcast-0.0.2-1.x86_64.rpm</location>
+            <checksum type="sha256">debeba64c52bf4cf0c24da1d28b53b7ddb579af0da6dbc16859ed13bf75809cc</checksum>
+            <size type="download">912092</size>
           </artifact>
           <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-broadcast/releases/download/v0.0.2/fs-broadcast-0.0.2-1.aarch64.rpm.asc">
             <location>https://github.com/FreeSynergy-Net/fs-broadcast/releases/download/v0.0.2/fs-broadcast-0.0.2-1.aarch64.rpm</location>
             <checksum type="sha256">a4ac6a93f41b2aa4875a7897b41b1646a392cb9b74dca8f27341d86648962307</checksum>
             <size type="download">600229</size>
-          </artifact>
-          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-broadcast/releases/download/v0.0.2/fs-broadcast-0.0.2-1.x86_64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-broadcast/releases/download/v0.0.2/fs-broadcast-0.0.2-1.x86_64.rpm</location>
-            <checksum type="sha256">debeba64c52bf4cf0c24da1d28b53b7ddb579af0da6dbc16859ed13bf75809cc</checksum>
-            <size type="download">912092</size>
-          </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-broadcast/releases/download/v0.0.2/fs-broadcast-simple-0.0.2-1.aarch64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-broadcast/releases/download/v0.0.2/fs-broadcast-simple-0.0.2-1.aarch64.rpm</location>
-            <checksum type="sha256">80567530f95e0a4cc11e0f2e500eda9371451569c2175d175a755e083933f13e</checksum>
-            <size type="download">7625616</size>
-          </artifact>
-          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-broadcast/releases/download/v0.0.2/fs-broadcast-simple-0.0.2-1.x86_64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-broadcast/releases/download/v0.0.2/fs-broadcast-simple-0.0.2-1.x86_64.rpm</location>
-            <checksum type="sha256">5eae2a5ca713c434cbee5eddeb79daf9591c57e3c6dfefb4b9a45633e5a42c4e</checksum>
-            <size type="download">8221033</size>
-          </artifact>
-          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-broadcast/releases/download/v0.0.2/fs-broadcast-simple_0.0.2-1_amd64.deb.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-broadcast/releases/download/v0.0.2/fs-broadcast-simple_0.0.2-1_amd64.deb</location>
-            <checksum type="sha256">31fe79b1d42cb9c9a5a79157a3e4a19e06d26f5ae4535592287f1fa64a679028</checksum>
-            <size type="download">7661168</size>
-          </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-broadcast/releases/download/v0.0.2/fs-broadcast-simple_0.0.2-1_arm64.deb.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-broadcast/releases/download/v0.0.2/fs-broadcast-simple_0.0.2-1_arm64.deb</location>
-            <checksum type="sha256">2fb5f01fa3f463bd5a0ff92480e6797810fe9db8367cfd956d9afaf85a0d19cd</checksum>
-            <size type="download">6648652</size>
           </artifact>
           <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-broadcast/releases/download/v0.0.2/fs-broadcast_0.0.2-1_amd64.deb.asc">
             <location>https://github.com/FreeSynergy-Net/fs-broadcast/releases/download/v0.0.2/fs-broadcast_0.0.2-1_amd64.deb</location>
@@ -738,8 +584,8 @@
     </releases>
     <custom>
       <value key="fs:kind">program</value>
-      <value key="fs:format">tar.gz</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-broadcast/releases/download/v0.0.2/fs-broadcast-0.0.2-linux-x86_64.tar.gz.asc</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-broadcast/releases/download/v0.0.2/fs-broadcast-0.0.2-1.x86_64.rpm.asc</value>
     </custom>
   </component>
   <component type="service">
@@ -788,6 +634,511 @@
       <value key="fs:source-code">https://github.com/FreeSynergy-Net/fs-service-zentinel/releases/download/v26.11_3/zentinel-26.11_3-source.tar.gz</value>
       <value key="fs:maker">Zentinel project</value>
       <value key="fs:min-store">0.0.13</value>
+    </custom>
+  </component>
+  <component type="addon">
+    <id>fs-calendars-simple</id>
+    <name>Calendars (simple)</name>
+    <summary>The simple part of fs-calendars; fs-calendars needs it</summary>
+    <description xml:lang="en"><p>The simple part of fs-calendars (FL-1): its own offer, installed with fs-calendars. The offer fs-calendars lists it under `requires`.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-calendars</url>
+    <releases>
+      <release version="0.0.5" date="2026-11-17">
+        <artifacts>
+          <artifact type="binary" platform="x86_64-linux-gnu">
+            <location>https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.5/fs-calendars-simple-0.0.5-1.x86_64.rpm</location>
+            <checksum type="sha256">7a34afb2601f266296f1bd3f5500634d28d59e58022c8cab9e007617caa0a817</checksum>
+            <size type="download">7809487</size>
+          </artifact>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.5/fs-calendars-simple-0.0.5-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.5/fs-calendars-simple-0.0.5-1.aarch64.rpm</location>
+            <checksum type="sha256">be8b3cadbd8181aaf28ba96b2f71493e69b6272de9350cd4347f1669fcb9c7f0</checksum>
+            <size type="download">7506359</size>
+          </artifact>
+          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.5/fs-calendars-simple_0.0.5-1_amd64.deb.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.5/fs-calendars-simple_0.0.5-1_amd64.deb</location>
+            <checksum type="sha256">f75ec28017de0cf8712ed13ff72f49272c3864a8b7e4b4c6e5fc1c3dbc835339</checksum>
+            <size type="download">7292292</size>
+          </artifact>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.5/fs-calendars-simple_0.0.5-1_arm64.deb.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.5/fs-calendars-simple_0.0.5-1_arm64.deb</location>
+            <checksum type="sha256">bd8270800c94e46f06268a4bc42eb4519721af886d898a5756f82f9a77c15a53</checksum>
+            <size type="download">6533472</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.5/fs-calendars-simple-0.0.5-1.x86_64.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="addon">
+    <id>fs-draw-simple</id>
+    <name>Draw (simple)</name>
+    <summary>The simple part of fs-draw; fs-draw needs it</summary>
+    <description xml:lang="en"><p>The simple part of fs-draw (FL-1): its own offer, installed with fs-draw. The offer fs-draw lists it under `requires`.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-draw</url>
+    <releases>
+      <release version="0.0.2" date="2026-11-17">
+        <artifacts>
+          <artifact type="binary" platform="x86_64-linux-gnu">
+            <location>https://github.com/FreeSynergy-Net/fs-draw/releases/download/v0.0.2/fs-draw-simple-0.0.2-1.x86_64.rpm</location>
+            <checksum type="sha256">3e50f7b48773752f9f81df5c740cd280e17862ee89487caf0c0b34590c18b55f</checksum>
+            <size type="download">6843388</size>
+          </artifact>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-draw/releases/download/v0.0.2/fs-draw-simple-0.0.2-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-draw/releases/download/v0.0.2/fs-draw-simple-0.0.2-1.aarch64.rpm</location>
+            <checksum type="sha256">ff3e83bc642c897c1f9258fb692d7cc227902de7f3ae20cedb77754721638549</checksum>
+            <size type="download">6271983</size>
+          </artifact>
+          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-draw/releases/download/v0.0.2/fs-draw-simple_0.0.2-1_amd64.deb.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-draw/releases/download/v0.0.2/fs-draw-simple_0.0.2-1_amd64.deb</location>
+            <checksum type="sha256">7a609c020c88a2feaff79b748caf238ba8ce577318832619b04455be7e348d85</checksum>
+            <size type="download">6275444</size>
+          </artifact>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-draw/releases/download/v0.0.2/fs-draw-simple_0.0.2-1_arm64.deb.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-draw/releases/download/v0.0.2/fs-draw-simple_0.0.2-1_arm64.deb</location>
+            <checksum type="sha256">96b83b8544f409cb2a87726d2043cfe6d3d4f598a127154e1784cc571b98019f</checksum>
+            <size type="download">5377140</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-draw/releases/download/v0.0.2/fs-draw-simple-0.0.2-1.x86_64.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="addon">
+    <id>fs-messages-simple</id>
+    <name>Messages (simple)</name>
+    <summary>The simple part of fs-messages; fs-messages needs it</summary>
+    <description xml:lang="en"><p>The simple part of fs-messages (FL-1): its own offer, installed with fs-messages. The offer fs-messages lists it under `requires`.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-messages</url>
+    <releases>
+      <release version="0.0.3" date="2026-11-17">
+        <artifacts>
+          <artifact type="binary" platform="x86_64-linux-gnu">
+            <location>https://github.com/FreeSynergy-Net/fs-messages/releases/download/v0.0.3/fs-messages-simple-0.0.3-1.x86_64.rpm</location>
+            <checksum type="sha256">755671af8d4fb1aa737a54bf40223631c0b3b8a7062648612259d9821ad9f0ed</checksum>
+            <size type="download">8174500</size>
+          </artifact>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-messages/releases/download/v0.0.3/fs-messages-simple-0.0.3-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-messages/releases/download/v0.0.3/fs-messages-simple-0.0.3-1.aarch64.rpm</location>
+            <checksum type="sha256">fd0559d9ccc18133560055e4b3d2006b8cb255714b5498d36cd36f6d844ea906</checksum>
+            <size type="download">7589596</size>
+          </artifact>
+          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-messages/releases/download/v0.0.3/fs-messages-simple_0.0.3-1_amd64.deb.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-messages/releases/download/v0.0.3/fs-messages-simple_0.0.3-1_amd64.deb</location>
+            <checksum type="sha256">dbbeff4e6c73fe58619432c75be300cbceb071444386a645820869c1270333f7</checksum>
+            <size type="download">7641884</size>
+          </artifact>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-messages/releases/download/v0.0.3/fs-messages-simple_0.0.3-1_arm64.deb.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-messages/releases/download/v0.0.3/fs-messages-simple_0.0.3-1_arm64.deb</location>
+            <checksum type="sha256">9ae251dde3cde5ac7e3c79aac91f2e12c3c6f692da94d4561fbc5af9a9440d18</checksum>
+            <size type="download">6607508</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-messages/releases/download/v0.0.3/fs-messages-simple-0.0.3-1.x86_64.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="addon">
+    <id>fs-forms-simple</id>
+    <name>Forms (simple)</name>
+    <summary>The simple part of fs-forms; fs-forms needs it</summary>
+    <description xml:lang="en"><p>The simple part of fs-forms (FL-1): its own offer, installed with fs-forms. The offer fs-forms lists it under `requires`.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-kernel-forms</url>
+    <releases>
+      <release version="0.0.5" date="2026-11-20">
+        <artifacts>
+          <artifact type="binary" platform="x86_64-linux-gnu">
+            <location>https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-simple-0.0.5-1.x86_64.rpm</location>
+            <checksum type="sha256">78903777ffae7e30d1da98e47663591b13d360c9b238157f1776b8f4ee293df3</checksum>
+            <size type="download">8228486</size>
+          </artifact>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-simple-0.0.5-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-simple-0.0.5-1.aarch64.rpm</location>
+            <checksum type="sha256">6862002fce351233baa65d0358b2b49fb5dc855e3980ed29848ca4f6ec7f6d85</checksum>
+            <size type="download">7627402</size>
+          </artifact>
+          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-simple_0.0.5-1_amd64.deb.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-simple_0.0.5-1_amd64.deb</location>
+            <checksum type="sha256">58da7431ad2b679fbec403d278cd3e8b7b1961ab411d0d7036d394d55db03427</checksum>
+            <size type="download">7654924</size>
+          </artifact>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-simple_0.0.5-1_arm64.deb.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-simple_0.0.5-1_arm64.deb</location>
+            <checksum type="sha256">b2e2383d2b1e3f4b480b7da4bf26b49d65774b3059cef114e5a07fc0f5056958</checksum>
+            <size type="download">6647020</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-kernel-forms/releases/download/v0.0.5/fs-forms-simple-0.0.5-1.x86_64.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="addon">
+    <id>fs-activities-simple</id>
+    <name>Activities (simple)</name>
+    <summary>The simple part of fs-activities; fs-activities needs it</summary>
+    <description xml:lang="en"><p>The simple part of fs-activities (FL-1): its own offer, installed with fs-activities. The offer fs-activities lists it under `requires`.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-activities</url>
+    <releases>
+      <release version="0.0.2" date="2026-11-17">
+        <artifacts>
+          <artifact type="binary" platform="x86_64-linux-gnu">
+            <location>https://github.com/FreeSynergy-Net/fs-activities/releases/download/v0.0.2/fs-activities-simple-0.0.2-1.x86_64.rpm</location>
+            <checksum type="sha256">de783cda631c710b2e07c4d598032f588d7fe6aa6aaf64932761294b54fdad2e</checksum>
+            <size type="download">8412343</size>
+          </artifact>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-activities/releases/download/v0.0.2/fs-activities-simple-0.0.2-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-activities/releases/download/v0.0.2/fs-activities-simple-0.0.2-1.aarch64.rpm</location>
+            <checksum type="sha256">69987a30a73d89f13c42078dd1222df9a0ced82fa2bb311a8fa5e96e34db4bf8</checksum>
+            <size type="download">7794326</size>
+          </artifact>
+          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-activities/releases/download/v0.0.2/fs-activities-simple_0.0.2-1_amd64.deb.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-activities/releases/download/v0.0.2/fs-activities-simple_0.0.2-1_amd64.deb</location>
+            <checksum type="sha256">bf36c073f7e6efc2edaa15087b6f4b2e13dcd21e331efe7e7094ab2a113046b2</checksum>
+            <size type="download">7817740</size>
+          </artifact>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-activities/releases/download/v0.0.2/fs-activities-simple_0.0.2-1_arm64.deb.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-activities/releases/download/v0.0.2/fs-activities-simple_0.0.2-1_arm64.deb</location>
+            <checksum type="sha256">cb7e5657d56dd52477184bf2345345a74551b5eb90d25af58029a6edc03d5aef</checksum>
+            <size type="download">6796200</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-activities/releases/download/v0.0.2/fs-activities-simple-0.0.2-1.x86_64.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="addon">
+    <id>fs-resources-simple</id>
+    <name>Resources (simple)</name>
+    <summary>The simple part of fs-resources; fs-resources needs it</summary>
+    <description xml:lang="en"><p>The simple part of fs-resources (FL-1): its own offer, installed with fs-resources. The offer fs-resources lists it under `requires`.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-resources</url>
+    <releases>
+      <release version="0.0.2" date="2026-11-17">
+        <artifacts>
+          <artifact type="binary" platform="x86_64-linux-gnu">
+            <location>https://github.com/FreeSynergy-Net/fs-resources/releases/download/v0.0.2/fs-resources-simple-0.0.2-1.x86_64.rpm</location>
+            <checksum type="sha256">c67d26617ed47622fa21861b00c5388cb3d57a367e3036acdfa7ca1e1bb42d0f</checksum>
+            <size type="download">8202780</size>
+          </artifact>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-resources/releases/download/v0.0.2/fs-resources-simple-0.0.2-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-resources/releases/download/v0.0.2/fs-resources-simple-0.0.2-1.aarch64.rpm</location>
+            <checksum type="sha256">3e1e5a343f4736515921e9d8c7eee2d2dd44bc16aa7a3f23200012303eccd1c9</checksum>
+            <size type="download">7599111</size>
+          </artifact>
+          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-resources/releases/download/v0.0.2/fs-resources-simple_0.0.2-1_amd64.deb.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-resources/releases/download/v0.0.2/fs-resources-simple_0.0.2-1_amd64.deb</location>
+            <checksum type="sha256">8951ff1de6f8dd490a105bf56d0b99f4a99cf6e442deb33eb83bd44b222d24a5</checksum>
+            <size type="download">7642420</size>
+          </artifact>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-resources/releases/download/v0.0.2/fs-resources-simple_0.0.2-1_arm64.deb.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-resources/releases/download/v0.0.2/fs-resources-simple_0.0.2-1_arm64.deb</location>
+            <checksum type="sha256">f5cf9a0775408ac54e4dcf53530a8e69aa3748ef8a617e7cc44bdd12bf7f2afa</checksum>
+            <size type="download">6618276</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-resources/releases/download/v0.0.2/fs-resources-simple-0.0.2-1.x86_64.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="addon">
+    <id>fs-broadcast-simple</id>
+    <name>Broadcast (simple)</name>
+    <summary>The simple part of fs-broadcast; fs-broadcast needs it</summary>
+    <description xml:lang="en"><p>The simple part of fs-broadcast (FL-1): its own offer, installed with fs-broadcast. The offer fs-broadcast lists it under `requires`.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-broadcast</url>
+    <releases>
+      <release version="0.0.2" date="2026-11-17">
+        <artifacts>
+          <artifact type="binary" platform="x86_64-linux-gnu">
+            <location>https://github.com/FreeSynergy-Net/fs-broadcast/releases/download/v0.0.2/fs-broadcast-simple-0.0.2-1.x86_64.rpm</location>
+            <checksum type="sha256">5eae2a5ca713c434cbee5eddeb79daf9591c57e3c6dfefb4b9a45633e5a42c4e</checksum>
+            <size type="download">8221033</size>
+          </artifact>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-broadcast/releases/download/v0.0.2/fs-broadcast-simple-0.0.2-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-broadcast/releases/download/v0.0.2/fs-broadcast-simple-0.0.2-1.aarch64.rpm</location>
+            <checksum type="sha256">80567530f95e0a4cc11e0f2e500eda9371451569c2175d175a755e083933f13e</checksum>
+            <size type="download">7625616</size>
+          </artifact>
+          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-broadcast/releases/download/v0.0.2/fs-broadcast-simple_0.0.2-1_amd64.deb.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-broadcast/releases/download/v0.0.2/fs-broadcast-simple_0.0.2-1_amd64.deb</location>
+            <checksum type="sha256">31fe79b1d42cb9c9a5a79157a3e4a19e06d26f5ae4535592287f1fa64a679028</checksum>
+            <size type="download">7661168</size>
+          </artifact>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-broadcast/releases/download/v0.0.2/fs-broadcast-simple_0.0.2-1_arm64.deb.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-broadcast/releases/download/v0.0.2/fs-broadcast-simple_0.0.2-1_arm64.deb</location>
+            <checksum type="sha256">2fb5f01fa3f463bd5a0ff92480e6797810fe9db8367cfd956d9afaf85a0d19cd</checksum>
+            <size type="download">6648652</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-broadcast/releases/download/v0.0.2/fs-broadcast-simple-0.0.2-1.x86_64.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="addon">
+    <id>fs-starter</id>
+    <name>Starter</name>
+    <summary>Opens the window of a FreeSynergy program from its description</summary>
+    <description xml:lang="en"><p>The starter: it starts FreeSynergy programs and the module services they use. Every new-style program needs it.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-kernel-starter</url>
+    <releases>
+      <release version="0.0.29" date="2026-12-14">
+        <artifacts>
+          <artifact type="binary" platform="x86_64-linux-gnu">
+            <location>https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.0.29/fs-starter-0.0.29-1.x86_64.rpm</location>
+            <checksum type="sha256">b84caf1b3f663add07f8eae2ea7852c8b339e736b7123cff88d035cbf61b1b56</checksum>
+            <size type="download">16509976</size>
+          </artifact>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.0.29/fs-starter-0.0.29-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.0.29/fs-starter-0.0.29-1.aarch64.rpm</location>
+            <checksum type="sha256">d13b10416830a1c83b6ce9bbb2cd6469f2acd39e52ea3d2d1cab9f130e80019b</checksum>
+            <size type="download">15285940</size>
+          </artifact>
+          <artifact type="binary" platform="x86_64-windows-msvc" fs-format="exe" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.0.29/fs-starter-0.0.29-windows-x86_64-setup.exe.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.0.29/fs-starter-0.0.29-windows-x86_64-setup.exe</location>
+            <checksum type="sha256">a3fc19714f415c9356623189a2bbf40570b801d0ddb9f1b71dff86eaf5fb7062</checksum>
+            <size type="download">19635751</size>
+          </artifact>
+          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.0.29/fs-starter_0.0.29-1_amd64.deb.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.0.29/fs-starter_0.0.29-1_amd64.deb</location>
+            <checksum type="sha256">4fd44798728c7e39112c990de15415cd65ae5df663b4c25ce9b563e44c0a8293</checksum>
+            <size type="download">15203740</size>
+          </artifact>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.0.29/fs-starter_0.0.29-1_arm64.deb.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.0.29/fs-starter_0.0.29-1_arm64.deb</location>
+            <checksum type="sha256">be282b79c680a00a1f87f557fbf320726c59489c8637d82a44ad319959388e96</checksum>
+            <size type="download">13264788</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.0.29/fs-starter-0.0.29-1.x86_64.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="addon">
+    <id>fs-module-catalog</id>
+    <name>Module.Catalog</name>
+    <summary>Module catalog</summary>
+    <description xml:lang="en"><p>The module catalog: the data and commands of one kind of thing, used by programs through the starter.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-catalog</url>
+    <releases>
+      <release version="0.2.3" date="2026-12-14">
+        <artifacts>
+          <artifact type="binary" platform="x86_64-linux-gnu">
+            <location>https://github.com/FreeSynergy-Net/fs-module-catalog/releases/download/v0.2.3/fs-module-catalog-0.2.3-1.x86_64.rpm</location>
+            <checksum type="sha256">3a626b9713926213dffbae3d42257d769fb5ae46b3c3e021bafdfe2480134202</checksum>
+            <size type="download">13868442</size>
+          </artifact>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-catalog/releases/download/v0.2.3/fs-module-catalog-0.2.3-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-module-catalog/releases/download/v0.2.3/fs-module-catalog-0.2.3-1.aarch64.rpm</location>
+            <checksum type="sha256">53e4f63addd3f7a0665fb194ec6fd340e64865e3c9729030cfc0a10840b30e1b</checksum>
+            <size type="download">13096118</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-catalog/releases/download/v0.2.3/fs-module-catalog-0.2.3-1.x86_64.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="addon">
+    <id>fs-module-event</id>
+    <name>Module.Event</name>
+    <summary>Module event</summary>
+    <description xml:lang="en"><p>The module event: the data and commands of one kind of thing, used by programs through the starter.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-event</url>
+    <releases>
+      <release version="0.5.0" date="2026-12-14">
+        <artifacts>
+          <artifact type="binary" platform="x86_64-linux-gnu">
+            <location>https://github.com/FreeSynergy-Net/fs-module-event/releases/download/v0.5.0/fs-module-event-0.5.0-1.x86_64.rpm</location>
+            <checksum type="sha256">80f028752f8c374ab5c380dafb67db3fab6f52ca550834596c0fea8475d738b4</checksum>
+            <size type="download">9377650</size>
+          </artifact>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-event/releases/download/v0.5.0/fs-module-event-0.5.0-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-module-event/releases/download/v0.5.0/fs-module-event-0.5.0-1.aarch64.rpm</location>
+            <checksum type="sha256">4f671ad7e51f025b893b0902331e814fdff61ce2ee04017d69eedafb47387754</checksum>
+            <size type="download">8819941</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-event/releases/download/v0.5.0/fs-module-event-0.5.0-1.x86_64.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="addon">
+    <id>fs-module-group</id>
+    <name>Module.Group</name>
+    <summary>Module group</summary>
+    <description xml:lang="en"><p>The module group: the data and commands of one kind of thing, used by programs through the starter.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-group</url>
+    <releases>
+      <release version="0.3.5" date="2026-12-14">
+        <artifacts>
+          <artifact type="binary" platform="x86_64-linux-gnu">
+            <location>https://github.com/FreeSynergy-Net/fs-module-group/releases/download/v0.3.5/fs-module-group-0.3.5-1.x86_64.rpm</location>
+            <checksum type="sha256">64f2bf4fe3887ed7b6888ebf1d10949125af5b9895d1e33defcd10d982074195</checksum>
+            <size type="download">9739464</size>
+          </artifact>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-group/releases/download/v0.3.5/fs-module-group-0.3.5-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-module-group/releases/download/v0.3.5/fs-module-group-0.3.5-1.aarch64.rpm</location>
+            <checksum type="sha256">cbaacb7ca9b1b324b6ec1267d6d843218546f015e12d9cadc5c697d88f29b1b3</checksum>
+            <size type="download">9141746</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-group/releases/download/v0.3.5/fs-module-group-0.3.5-1.x86_64.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="addon">
+    <id>fs-module-packages</id>
+    <name>Module.Packages</name>
+    <summary>Module packages</summary>
+    <description xml:lang="en"><p>The module packages: the data and commands of one kind of thing, used by programs through the starter.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-packages</url>
+    <releases>
+      <release version="0.1.2" date="2026-12-14">
+        <artifacts>
+          <artifact type="binary" platform="x86_64-linux-gnu">
+            <location>https://github.com/FreeSynergy-Net/fs-module-packages/releases/download/v0.1.2/fs-module-packages-0.1.2-1.x86_64.rpm</location>
+            <checksum type="sha256">2b9b111503948138664f17ec01ba00505c994c1ed96c28a6e1197223f549dacb</checksum>
+            <size type="download">11719973</size>
+          </artifact>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-packages/releases/download/v0.1.2/fs-module-packages-0.1.2-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-module-packages/releases/download/v0.1.2/fs-module-packages-0.1.2-1.aarch64.rpm</location>
+            <checksum type="sha256">56a74b32cc4cd9ae77ab74ff7b59bc84a414b3158a3c3aabdf83f5e5341751ac</checksum>
+            <size type="download">10960025</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-packages/releases/download/v0.1.2/fs-module-packages-0.1.2-1.x86_64.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="addon">
+    <id>fs-module-person</id>
+    <name>Module.Person</name>
+    <summary>Module person</summary>
+    <description xml:lang="en"><p>The module person: the data and commands of one kind of thing, used by programs through the starter.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-person</url>
+    <releases>
+      <release version="0.6.6" date="2026-12-14">
+        <artifacts>
+          <artifact type="binary" platform="x86_64-linux-gnu">
+            <location>https://github.com/FreeSynergy-Net/fs-module-person/releases/download/v0.6.6/fs-module-person-0.6.6-1.x86_64.rpm</location>
+            <checksum type="sha256">918b502b5f714e1cbb969bcfca730d33c39149ad18ef00efb0b7382b59f45c00</checksum>
+            <size type="download">9277683</size>
+          </artifact>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-person/releases/download/v0.6.6/fs-module-person-0.6.6-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-module-person/releases/download/v0.6.6/fs-module-person-0.6.6-1.aarch64.rpm</location>
+            <checksum type="sha256">0629d20fd700e18ca31549106327e0d3d437c547c0940c752fc09ff178a74416</checksum>
+            <size type="download">8690050</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-person/releases/download/v0.6.6/fs-module-person-0.6.6-1.x86_64.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="addon">
+    <id>fs-module-planning</id>
+    <name>Module.Planning</name>
+    <summary>Module planning</summary>
+    <description xml:lang="en"><p>The module planning: the data and commands of one kind of thing, used by programs through the starter.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-planning</url>
+    <releases>
+      <release version="0.7.0" date="2026-12-14">
+        <artifacts>
+          <artifact type="binary" platform="x86_64-linux-gnu">
+            <location>https://github.com/FreeSynergy-Net/fs-module-planning/releases/download/v0.7.0/fs-module-planning-0.7.0-1.x86_64.rpm</location>
+            <checksum type="sha256">6f47f2fe85427e4594f5792512ca0829fc88d9f0f1d8dd2579435262c402b97a</checksum>
+            <size type="download">9973105</size>
+          </artifact>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-planning/releases/download/v0.7.0/fs-module-planning-0.7.0-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-module-planning/releases/download/v0.7.0/fs-module-planning-0.7.0-1.aarch64.rpm</location>
+            <checksum type="sha256">02c0e70ce5a9fc153a33818e693cfe8c7b69faf845c5198d32d089098749bd54</checksum>
+            <size type="download">9357791</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-planning/releases/download/v0.7.0/fs-module-planning-0.7.0-1.x86_64.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="addon">
+    <id>fs-module-settings</id>
+    <name>Module.Settings</name>
+    <summary>Module settings</summary>
+    <description xml:lang="en"><p>The module settings: the data and commands of one kind of thing, used by programs through the starter.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-setting</url>
+    <releases>
+      <release version="0.8.2" date="2026-12-14">
+        <artifacts>
+          <artifact type="binary" platform="x86_64-linux-gnu">
+            <location>https://github.com/FreeSynergy-Net/fs-module-setting/releases/download/v0.8.2/fs-module-settings-0.8.2-1.x86_64.rpm</location>
+            <checksum type="sha256">82b893b10f66b37e8b25a5ac1e4349c4c801ebff1f9e9f97f0d829215fb7757f</checksum>
+            <size type="download">9691816</size>
+          </artifact>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-setting/releases/download/v0.8.2/fs-module-settings-0.8.2-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-module-setting/releases/download/v0.8.2/fs-module-settings-0.8.2-1.aarch64.rpm</location>
+            <checksum type="sha256">08fb0b9757f1aa14fa00fcc3d8dc6cc686002388a911ecc163c7f586e7aad08e</checksum>
+            <size type="download">9098356</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-setting/releases/download/v0.8.2/fs-module-settings-0.8.2-1.x86_64.rpm.asc</value>
     </custom>
   </component>
 </components>
