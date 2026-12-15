@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (unreviewed/sign-purpose-r2)
+
+- SK-3: `sign.yml` signs `catalog.xml` through the ONE implementation, the fs-tool-release action `sign-files` (mode detached, purpose `catalog`: the hashed, non-critical notation `purpose@freesynergy.net=catalog`); no gpg lines in this workflow any more. The installer's catalog reader (fs-signing-openpgp 0.2.0) refuses a signature without the notation. Takes effect with the next run (`gh workflow run sign.yml -R FreeSynergy-Net/Catalog`). Prepared with the help of an AI assistant (Claude).
+
 ## Unreleased (unreviewed/german-texts)
 
 - Every `program` entry has its `description` in English and German. On top of `catalog-names`: the maps short line is corrected, and fs-tasks no longer repeats the stage word (its catalog text still comes from its own `scaffold.toml`). The English texts were checked against the release tag and narrowed where they promised more than the version can do (maps: it does have a map screen, without map data). Summaries of forms, resources and broadcast say only what works. `summary` carries no languages in the format, so it stays English. Written with AI help (Claude Sonnet 5.5).

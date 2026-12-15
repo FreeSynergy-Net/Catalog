@@ -25,17 +25,27 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/gen_catalog.py
+      # SK-3: ONE signing implementation, the fs-tool-release action sign-files (purpose `catalog`, written as the hashed non-critical
+      # notation purpose@freesynergy.net=catalog). The action signs every file of a directory: catalog.xml is staged alone.
+      - name: Stage catalog.xml for signing
+        run: |
+          rm -rf sign-stage catalog.xml.asc
+          mkdir sign-stage
+          cp catalog.xml sign-stage/
       - name: Sign
-        env:
-          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
-          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+        uses: FreeSynergy-Net/fs-tool-release/actions/sign-files@204644da6ea890a2d8c2a03db8811996416adfc2 # sk3-sign-purpose-r2
+        with:
+          mode: detached
+          purpose: catalog
+          directory: sign-stage
+          private-key: ${{ secrets.GPG_PRIVATE_KEY }}
+          passphrase: ${{ secrets.GPG_PASSPHRASE }}
+      - name: Take the signature
         run: |
           set -euo pipefail
-          export GNUPGHOME="$(mktemp -d)"
-          printf '%s' "$GPG_PRIVATE_KEY" | gpg --batch --import
-          rm -f catalog.xml.asc
-          gpg --batch --pinentry-mode loopback --passphrase "$GPG_PASSPHRASE" --armor --detach-sign -o catalog.xml.asc catalog.xml
-          gpg --batch --verify catalog.xml.asc catalog.xml
+          test -s sign-stage/catalog.xml.asc
+          mv sign-stage/catalog.xml.asc catalog.xml.asc
+          rm -rf sign-stage
       - name: Commit catalog and signature together
         run: |
           git config user.name "FreeSynergy Release"
