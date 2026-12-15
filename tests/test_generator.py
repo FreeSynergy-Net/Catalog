@@ -224,7 +224,25 @@ class NoarchRpmMain(unittest.TestCase):
     def test_format_is_checked(self):
         self.assertEqual(problems(dict(self.P)), [])
         self.assertIn("noarch", messages(dict(GOOD, format="rpm")))
+        self.assertIn("format", messages(dict(GOOD, format="rpm", asset="fs-x-{version}.arm.rpm")))
         self.assertIn("format", messages(dict(GOOD, format="zip")))
+
+
+class ArchRpmOffers(unittest.TestCase):
+    """L-5 / FL-1: an offer is ONE package name: `<name>` and `<name>-simple` of one release are two offers, the first needs the second."""
+    P = dict(GOOD, asset="fs-x-{version}-1.x86_64.rpm", format="rpm", requires_offers=["fs-x-simple"])
+
+    def test_arch_rpm_main_and_requires(self):
+        root = ET.fromstring(build(dict(self.P)))
+        art = root.find("releases/release/artifacts/artifact")
+        self.assertEqual(art.get("platform"), "x86_64-linux-gnu")
+        self.assertEqual([i.text for i in root.findall("requires/id")], ["fs-x-simple"])
+        self.assertEqual(len(root.findall("releases/release/artifacts/artifact")), 1)  # main file not listed twice
+
+    def test_requires_offers_is_checked(self):
+        self.assertEqual(problems(dict(self.P)), [])
+        self.assertIn("requires_offers", messages(dict(self.P, requires_offers=["fs-x"])))
+        self.assertIn("requires_offers", messages(dict(self.P, requires_offers="fs-y")))
 
 
 DESKTOP = "[Desktop Entry]\nName=FreeSynergy.X\nComment=Own line\nComment[de]=Eigene Zeile\n[Desktop Action n]\nName=New\n"

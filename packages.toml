@@ -46,7 +46,9 @@ summary = "Month, week, day and agenda views with example data; no real events y
 description = { en = "Plan your days: a window with month, week, day and an overview of events, shown in this preview with example data. The core (events with times and zones, repeating events, import and export as iCalendar) is not wired to the window yet. What is not built yet is shown and says so. Contract: draft.", de = "Plane deine Tage: ein Fenster mit Monat, Woche, Tag und einer Terminübersicht, in dieser Vorschau mit Beispieldaten. Der Kern (Termine mit Uhrzeiten und Zeitzonen, Serientermine, Import und Export als iCalendar) ist noch nicht an das Fenster angeschlossen. Was noch nicht gebaut ist, wird gezeigt und sagt es. Contract: Entwurf." }
 repo = "FreeSynergy-Net/fs-calendars"
 tag = "v0.0.5"
-asset = "fs-calendars-{version}-linux-x86_64.tar.gz"
+asset = "fs-calendars-{version}-1.x86_64.rpm"
+format = "rpm"
+requires_offers = ["fs-calendars-simple"]
 kind = "program"
 
 [[package]]
@@ -100,7 +102,9 @@ summary = "A board for drawings is the goal; nothing can be drawn in the window 
 description = { en = "The goal is an endless board for ideas: shapes, text, arrows and drawings that several people can change at once. This first version is a window with its server that says plainly what works today and what comes; the engine behind it (boards, pages, merging, undo, SVG export) is not wired to the window yet, so nothing can be drawn there, and nothing sends changes between devices. What is not built yet is shown and says so. Contract: draft.", de = "Das Ziel ist eine endlose Tafel für Ideen: Formen, Text, Pfeile und Zeichnungen, die mehrere gleichzeitig ändern können. Diese erste Version ist ein Fenster mit Server, das offen sagt, was heute geht und was kommt; die Engine dahinter (Tafeln, Seiten, Zusammenführen, Rückgängig, SVG-Export) ist noch nicht an das Fenster angeschlossen, du kannst dort also nichts zeichnen, und Änderungen werden nicht zwischen Geräten übertragen. Was noch nicht gebaut ist, wird gezeigt und sagt es. Contract: Entwurf." }
 repo = "FreeSynergy-Net/fs-draw"
 tag = "v0.0.2"
-asset = "fs-draw-{version}-linux-x86_64.tar.gz"
+asset = "fs-draw-{version}-1.x86_64.rpm"
+format = "rpm"
+requires_offers = ["fs-draw-simple"]
 kind = "program"
 
 [[package]]
@@ -112,7 +116,9 @@ summary = "Mail, chat and AI agents are the goal; the window shows no messages y
 description = { en = "The goal is mail, chat and AI agents in one program, where a message is only sent if it can be sent encrypted. This first version is a window with its server that says plainly what works today and what comes; the core (message model, encrypted-only sending, mail and Matrix connectors, AI guard) is not wired to the window yet, so you cannot read or send messages in it. What is not built yet is shown and says so. Contract: draft.", de = "Das Ziel sind Mail, Chat und KI-Agenten in einem Programm, in dem eine Nachricht nur gesendet wird, wenn sie verschlüsselt gesendet werden kann. Diese erste Version ist ein Fenster mit Server, das offen sagt, was heute geht und was kommt; der Kern (Nachrichtenmodell, nur verschlüsselt senden, Mail- und Matrix-Anschluss, KI-Wächter) ist noch nicht an das Fenster angeschlossen, du kannst darin also keine Nachrichten lesen oder senden. Was noch nicht gebaut ist, wird gezeigt und sagt es. Contract: Entwurf." }
 repo = "FreeSynergy-Net/fs-messages"
 tag = "v0.0.3"
-asset = "fs-messages-{version}-linux-x86_64.tar.gz"
+asset = "fs-messages-{version}-1.x86_64.rpm"
+format = "rpm"
+requires_offers = ["fs-messages-simple"]
 kind = "program"
 
 [[package]]
@@ -124,7 +130,9 @@ summary = "Surveys with anonymous answers are the goal; no survey can be made ye
 description = { en = "The goal is to ask questions, collect answers and read the result, named or anonymous. This first version is a window with its server that says plainly what works today and what comes; the core (surveys, ballots, results, counting methods, CSV export) is not connected to the window yet, so no survey can be made there. In the core, anonymous answers are kept in a separate box with no log and no time, and results appear only for a minimum group size. What is not built yet is shown and says so. Contract: draft.", de = "Das Ziel: Fragen stellen, Antworten sammeln und das Ergebnis lesen, mit Namen oder anonym. Diese erste Version ist ein Fenster mit Server, das offen sagt, was heute geht und was kommt; der Kern (Umfragen, Stimmabgabe, Ergebnisse, Zählverfahren, CSV-Export) ist noch nicht an das Fenster angeschlossen, du kannst dort also keine Umfrage anlegen. Im Kern liegen anonyme Antworten in einem eigenen Behälter ohne Protokoll und ohne Zeit, und Ergebnisse erscheinen erst ab einer Mindestgruppengröße. Was noch nicht gebaut ist, wird gezeigt und sagt es. Contract: Entwurf." }
 repo = "FreeSynergy-Net/fs-kernel-forms"
 tag = "v0.0.5"
-asset = "fs-forms-{version}-linux-x86_64.tar.gz"
+asset = "fs-forms-{version}-1.x86_64.rpm"
+format = "rpm"
+requires_offers = ["fs-forms-simple"]
 kind = "program"
 requires = []
 
@@ -137,7 +145,9 @@ summary = "A timeline window with example data; no real activities yet"
 description = { en = "The goal is to see what happened in your programs: a timeline of activities as short summaries, never the content, kept local and yours. This first version is a window with its server that says plainly what works today and what comes; its timeline shows example data marked as a preview, because the core (timeline, filters, summaries, forgetting) is not wired to the window yet. What is not built yet is shown and says so. Contract: draft.", de = "Das Ziel: sehen, was in deinen Programmen passiert ist, als Zeitleiste mit kurzen Zusammenfassungen, nie mit dem Inhalt, lokal und deine. Diese erste Version ist ein Fenster mit Server, das offen sagt, was heute geht und was kommt; seine Zeitleiste zeigt als Vorschau markierte Beispieldaten, weil der Kern (Zeitleiste, Filter, Zusammenfassungen, Vergessen) noch nicht an das Fenster angeschlossen ist. Was noch nicht gebaut ist, wird gezeigt und sagt es. Contract: Entwurf." }
 repo = "FreeSynergy-Net/fs-activities"
 tag = "v0.0.2"
-asset = "fs-activities-{version}-linux-x86_64.tar.gz"
+asset = "fs-activities-{version}-1.x86_64.rpm"
+format = "rpm"
+requires_offers = ["fs-activities-simple"]
 kind = "program"
 requires = []
 
@@ -150,7 +160,9 @@ summary = "Managing things, rooms and time is the goal; nothing can be managed y
 description = { en = "The goal is to know what a group has and needs: things, rooms and material, and who may use them when. This first version is a window with its server that says plainly what works today and what comes; the core (reservations that cannot overbook, free time, needs and offers, your own capacity) is not connected to the window yet, so nothing can be managed in it. What is not built yet is shown and says so. Contract: draft.", de = "Das Ziel: wissen, was eine Gruppe hat und braucht, also Dinge, Räume und Material, und wer sie wann nutzen darf. Diese erste Version ist ein Fenster mit Server, das offen sagt, was heute geht und was kommt; der Kern (Reservierungen ohne Überbuchung, freie Zeit, Bedarf und Angebot, deine eigene Kapazität) ist noch nicht an das Fenster angeschlossen, du kannst darin also noch nichts verwalten. Was noch nicht gebaut ist, wird gezeigt und sagt es. Contract: Entwurf." }
 repo = "FreeSynergy-Net/fs-resources"
 tag = "v0.0.2"
-asset = "fs-resources-{version}-linux-x86_64.tar.gz"
+asset = "fs-resources-{version}-1.x86_64.rpm"
+format = "rpm"
+requires_offers = ["fs-resources-simple"]
 kind = "program"
 requires = []
 
@@ -163,7 +175,9 @@ summary = "One stream to several places is the goal; the window shows sample dat
 description = { en = "The goal is to send one live stream to several places at once. This first version is a window with its server that says plainly what works today and what comes; its dashboard shows sample data marked as a preview, and the core (streams, targets, forwarding) is not wired to the window yet, so no real stream is shown and nothing in it can be used yet. What is not built yet is shown and says so. Contract: draft.", de = "Das Ziel: einen Live-Stream an mehrere Orte gleichzeitig senden. Diese erste Version ist ein Fenster mit Server, das offen sagt, was heute geht und was kommt; sein Dashboard zeigt als Vorschau markierte Beispieldaten, und der Kern (Streams, Ziele, Weiterleiten) ist noch nicht an das Fenster angeschlossen, es wird also kein echter Stream gezeigt und du kannst darin noch nichts bedienen. Was noch nicht gebaut ist, wird gezeigt und sagt es. Contract: Entwurf." }
 repo = "FreeSynergy-Net/fs-broadcast"
 tag = "v0.0.2"
-asset = "fs-broadcast-{version}-linux-x86_64.tar.gz"
+asset = "fs-broadcast-{version}-1.x86_64.rpm"
+format = "rpm"
+requires_offers = ["fs-broadcast-simple"]
 kind = "program"
 requires = []
 
@@ -201,3 +215,172 @@ changes = { en = "Upstream 26.11_2: Debian packages for amd64 and arm64, signed.
 version = "26.11_3"
 date = "2026-11-16"
 changes = { en = "Upstream 26.11_3: Hetzner DNS-01 moved to the new Cloud API (fix 42be3102); see the release notes.", de = "Upstream 26.11_3: Hetzner DNS-01 auf die neue Cloud-API umgestellt (Fix 42be3102), siehe Release-Notes." }
+
+[[package]]
+id = "fs-calendars-simple"
+name = "FreeSynergy.Calendars (simple)"
+summary = "The simple part of fs-calendars; fs-calendars needs it"
+description = { en = "The simple part of fs-calendars (FL-1): its own offer, installed with fs-calendars. The offer fs-calendars lists it under `requires`." }
+repo = "FreeSynergy-Net/fs-calendars"
+tag = "v0.0.5"
+asset = "fs-calendars-simple-{version}-1.x86_64.rpm"
+format = "rpm"
+kind = "component"
+
+[[package]]
+id = "fs-draw-simple"
+name = "FreeSynergy.Draw (simple)"
+summary = "The simple part of fs-draw; fs-draw needs it"
+description = { en = "The simple part of fs-draw (FL-1): its own offer, installed with fs-draw. The offer fs-draw lists it under `requires`." }
+repo = "FreeSynergy-Net/fs-draw"
+tag = "v0.0.2"
+asset = "fs-draw-simple-{version}-1.x86_64.rpm"
+format = "rpm"
+kind = "component"
+
+[[package]]
+id = "fs-messages-simple"
+name = "FreeSynergy.Messages (simple)"
+summary = "The simple part of fs-messages; fs-messages needs it"
+description = { en = "The simple part of fs-messages (FL-1): its own offer, installed with fs-messages. The offer fs-messages lists it under `requires`." }
+repo = "FreeSynergy-Net/fs-messages"
+tag = "v0.0.3"
+asset = "fs-messages-simple-{version}-1.x86_64.rpm"
+format = "rpm"
+kind = "component"
+
+[[package]]
+id = "fs-forms-simple"
+name = "FreeSynergy.Forms (simple)"
+summary = "The simple part of fs-forms; fs-forms needs it"
+description = { en = "The simple part of fs-forms (FL-1): its own offer, installed with fs-forms. The offer fs-forms lists it under `requires`." }
+repo = "FreeSynergy-Net/fs-kernel-forms"
+tag = "v0.0.5"
+asset = "fs-forms-simple-{version}-1.x86_64.rpm"
+format = "rpm"
+kind = "component"
+
+[[package]]
+id = "fs-activities-simple"
+name = "FreeSynergy.Activities (simple)"
+summary = "The simple part of fs-activities; fs-activities needs it"
+description = { en = "The simple part of fs-activities (FL-1): its own offer, installed with fs-activities. The offer fs-activities lists it under `requires`." }
+repo = "FreeSynergy-Net/fs-activities"
+tag = "v0.0.2"
+asset = "fs-activities-simple-{version}-1.x86_64.rpm"
+format = "rpm"
+kind = "component"
+
+[[package]]
+id = "fs-resources-simple"
+name = "FreeSynergy.Resources (simple)"
+summary = "The simple part of fs-resources; fs-resources needs it"
+description = { en = "The simple part of fs-resources (FL-1): its own offer, installed with fs-resources. The offer fs-resources lists it under `requires`." }
+repo = "FreeSynergy-Net/fs-resources"
+tag = "v0.0.2"
+asset = "fs-resources-simple-{version}-1.x86_64.rpm"
+format = "rpm"
+kind = "component"
+
+[[package]]
+id = "fs-broadcast-simple"
+name = "FreeSynergy.Broadcast (simple)"
+summary = "The simple part of fs-broadcast; fs-broadcast needs it"
+description = { en = "The simple part of fs-broadcast (FL-1): its own offer, installed with fs-broadcast. The offer fs-broadcast lists it under `requires`." }
+repo = "FreeSynergy-Net/fs-broadcast"
+tag = "v0.0.2"
+asset = "fs-broadcast-simple-{version}-1.x86_64.rpm"
+format = "rpm"
+kind = "component"
+
+# L-5 (CUT-installer-round2): the base of every new-style program, each its OWN offer (one offer = one rpm name = what `rpm -qp` says).
+[[package]]
+id = "fs-starter"
+name = "FreeSynergy.Starter"
+summary = "Starts FreeSynergy programs and their modules"
+description = { en = "The starter: it starts FreeSynergy programs and the module services they use. Every new-style program needs it." }
+repo = "FreeSynergy-Net/fs-kernel-starter"
+tag = "v0.0.29"
+asset = "fs-starter-{version}-1.x86_64.rpm"
+format = "rpm"
+kind = "component"
+
+[[package]]
+id = "fs-module-catalog"
+name = "FreeSynergy.Module.Catalog"
+summary = "Module catalog"
+description = { en = "The module catalog: the data and commands of one kind of thing, used by programs through the starter." }
+repo = "FreeSynergy-Net/fs-module-catalog"
+tag = "v0.2.3"
+asset = "fs-module-catalog-{version}-1.x86_64.rpm"
+format = "rpm"
+kind = "component"
+
+[[package]]
+id = "fs-module-event"
+name = "FreeSynergy.Module.Event"
+summary = "Module event"
+description = { en = "The module event: the data and commands of one kind of thing, used by programs through the starter." }
+repo = "FreeSynergy-Net/fs-module-event"
+tag = "v0.5.0"
+asset = "fs-module-event-{version}-1.x86_64.rpm"
+format = "rpm"
+kind = "component"
+
+[[package]]
+id = "fs-module-group"
+name = "FreeSynergy.Module.Group"
+summary = "Module group"
+description = { en = "The module group: the data and commands of one kind of thing, used by programs through the starter." }
+repo = "FreeSynergy-Net/fs-module-group"
+tag = "v0.3.5"
+asset = "fs-module-group-{version}-1.x86_64.rpm"
+format = "rpm"
+kind = "component"
+
+[[package]]
+id = "fs-module-packages"
+name = "FreeSynergy.Module.Packages"
+summary = "Module packages"
+description = { en = "The module packages: the data and commands of one kind of thing, used by programs through the starter." }
+repo = "FreeSynergy-Net/fs-module-packages"
+tag = "v0.1.2"
+asset = "fs-module-packages-{version}-1.x86_64.rpm"
+format = "rpm"
+kind = "component"
+
+[[package]]
+id = "fs-module-person"
+name = "FreeSynergy.Module.Person"
+summary = "Module person"
+description = { en = "The module person: the data and commands of one kind of thing, used by programs through the starter." }
+repo = "FreeSynergy-Net/fs-module-person"
+tag = "v0.6.6"
+asset = "fs-module-person-{version}-1.x86_64.rpm"
+format = "rpm"
+kind = "component"
+
+[[package]]
+id = "fs-module-planning"
+name = "FreeSynergy.Module.Planning"
+summary = "Module planning"
+description = { en = "The module planning: the data and commands of one kind of thing, used by programs through the starter." }
+repo = "FreeSynergy-Net/fs-module-planning"
+tag = "v0.7.0"
+asset = "fs-module-planning-{version}-1.x86_64.rpm"
+format = "rpm"
+kind = "component"
+
+[[package]]
+id = "fs-module-settings"
+name = "FreeSynergy.Module.Settings"
+summary = "Module settings"
+description = { en = "The module settings: the data and commands of one kind of thing, used by programs through the starter." }
+repo = "FreeSynergy-Net/fs-module-setting"
+tag = "v0.8.2"
+asset = "fs-module-settings-{version}-1.x86_64.rpm"
+format = "rpm"
+kind = "component"
+
+# NOT offered yet: `freesynergy-filesystem` (0.0.18 is in the dnf channel, but it has no GitHub release with a `.asc` and a SHA256SUMS line, so
+# the generator cannot list it) and `fs-texts` (its release ships the package `fs-texts-bin`, which is not served). Cards in CHECKLIST of Catalog.

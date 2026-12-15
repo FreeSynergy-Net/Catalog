@@ -171,7 +171,9 @@ def entry(p):
     q = quoteattr
     kind = p.get("kind", "program")
     main_format = p.get("format", "tar.gz")  # main file: tar.gz (default) or one noarch rpm (the store reads `fs:format`, no `platform` = selection: fits any machine; installing needs an rpm system)
-    platform_attr = "" if main_format == "rpm" else ' platform="x86_64-linux-gnu"'
+    platform_attr = "" if wanted.endswith(".noarch.rpm") else ' platform="x86_64-linux-gnu"'
+    # an rpm offer owns only the files of ITS package: `fs-x-simple-...` never rides on the offer `fs-x` (one offer = one package name)
+    own_stem = wanted.split("-" + version)[0] if main_format == "rpm" else None
     # optional PNG icon: `icon = "https://..."` in packages.toml; its SHA-256 goes into the signed catalog
     icon_line = ""
     if p.get("icon"):
@@ -191,6 +193,10 @@ def entry(p):
     names = {x["name"] for x in release["assets"]}
     for a in sorted(release["assets"], key=lambda a: a["name"]):
         n = a["name"]
+        if own_stem and n != wanted and not (n.startswith(own_stem + "-" + version) or n.startswith(own_stem + "_" + version)):
+            continue
+        if n == wanted:
+            continue  # the main file is already the first artifact
         for suffix, fmt, platform in NATIVE:
             if n.endswith(suffix) and (n + ".asc") in names and n in sha_by_name:
                 sig_url = next(x["browser_download_url"] for x in release["assets"] if x["name"] == n + ".asc")
@@ -216,7 +222,7 @@ def entry(p):
     p = with_own_texts(p)
     component = f"""  <component type="{schema.KINDS[kind]}">
     <id>{escape(p['id'])}</id>{schema.translated_xml('name', p['name'])}{schema.translated_xml('summary', p['summary'])}{schema.description_xml(p)}
-    <url type="homepage">https://github.com/{escape(p['repo'])}</url>{icon_line}{provides_line}{schema.replaces_xml(p)}{schema.screenshots_xml(shots, hashes)}
+    <url type="homepage">https://github.com/{escape(p['repo'])}</url>{icon_line}{provides_line}{schema.replaces_xml(p)}{schema.requires_xml(p)}{schema.screenshots_xml(shots, hashes)}
     <releases>
       <release version={q(version)}{date_attr}>{schema.release_description_xml(mine.get('changes'))}
         <artifacts>

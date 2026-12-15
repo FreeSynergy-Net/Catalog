@@ -91,8 +91,11 @@ def validate(p, caps=None, schema=1):
     fmt = p.get("format", "tar.gz")
     if fmt not in ("tar.gz", "rpm"):
         c.err("format", "must be `tar.gz` (default) or `rpm`")
-    elif fmt == "rpm" and not (is_str(p.get("asset")) and p["asset"].endswith(".noarch.rpm")):
-        c.err("format", "`rpm` as main file needs `asset` ending in `.noarch.rpm` (per-machine rpm files come by themselves next to a tar.gz)")
+    elif fmt == "rpm" and not (is_str(p.get("asset")) and p["asset"].endswith((".noarch.rpm", ".x86_64.rpm"))):
+        c.err("format", "`rpm` as main file needs `asset` ending in `.noarch.rpm` or `.x86_64.rpm` (the other machines' rpm of the SAME package come by themselves)")
+    offers = p.get("requires_offers", [])
+    if not (isinstance(offers, list) and all(is_str(o) and re.match(r"^[a-z0-9][a-z0-9-]*$", o) and o != p.get("id") for o in offers)):
+        c.err("requires_offers", "must be a list of other offer ids (lower-case letters, digits, `-`)")
     for key in ("name", "summary"):
         if is_str(p.get(key)) and CONTROL.search(p[key]):
             c.err(key, "contains a character that XML does not allow")

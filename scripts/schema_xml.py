@@ -72,3 +72,11 @@ def replaces_xml(p):
     if not ids:
         return ""
     return "\n    <replaces>" + "".join(f"\n      <id>{escape(i)}</id>" for i in ids) + "\n    </replaces>"
+
+
+def requires_xml(p):
+    """AppStream `<requires><id>other-offer</id></requires>`: offers (catalog ids) that must be installed with this one (FL-1 / IO-8)."""
+    ids = p.get("requires_offers") or []
+    if not ids:
+        return ""
+    return "\n    <requires>" + "".join(f"\n      <id>{escape(i)}</id>" for i in ids) + "\n    </requires>"

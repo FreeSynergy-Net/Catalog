@@ -4,6 +4,10 @@
 
 - SK-3: `sign.yml` signs `catalog.xml` through the ONE implementation, the fs-tool-release action `sign-files` (mode detached, purpose `catalog`: the hashed, non-critical notation `purpose@freesynergy.net=catalog`); no gpg lines in this workflow any more. The installer's catalog reader (fs-signing-openpgp 0.2.0) refuses a signature without the notation. Takes effect with the next run (`gh workflow run sign.yml -R FreeSynergy-Net/Catalog`). Prepared with the help of an AI assistant (Claude).
 
+## Unreleased (unreviewed/base-offers)
+
+- L-5 (CUT-installer-round2): `fs-starter` and seven `fs-module-*` (catalog, event, group, packages, person, planning, settings) are offers of their own; the 7 double releases (calendars, draw, messages, forms, activities, resources, broadcast) are two offers each (`<name>` and `<name>-simple`), `<name>` carries AppStream `<requires><id><name>-simple</id></requires>` (new key `requires_offers`). New: `format = "rpm"` also takes a `.x86_64.rpm` main file, and an rpm offer lists only the files of its own package name. `catalog.xml` is NOT changed here; the sign run does that. (AI-assisted by Claude Sonnet 5.5)
+
 ## Unreleased (unreviewed/german-texts)
 
 - Every `program` entry has its `description` in English and German. On top of `catalog-names`: the maps short line is corrected, and fs-tasks no longer repeats the stage word (its catalog text still comes from its own `scaffold.toml`). The English texts were checked against the release tag and narrowed where they promised more than the version can do (maps: it does have a map screen, without map data). Summaries of forms, resources and broadcast say only what works. `summary` carries no languages in the format, so it stays English. Written with AI help (Claude Sonnet 5.5).
