@@ -34,8 +34,10 @@ jobs:
           export GNUPGHOME="$(mktemp -d)"
           printf '%s' "$GPG_PRIVATE_KEY" | gpg --batch --import
           rm -f catalog.xml.asc
-          gpg --batch --pinentry-mode loopback --passphrase "$GPG_PASSPHRASE" --armor --detach-sign -o catalog.xml.asc catalog.xml
+          gpg --batch --pinentry-mode loopback --passphrase "$GPG_PASSPHRASE" --armor --detach-sign --sig-notation purpose@freesynergy.net=catalog -o catalog.xml.asc catalog.xml
           gpg --batch --verify catalog.xml.asc catalog.xml
+          # SK-3: the signature must carry exactly one purpose notation `catalog` (the installer refuses a signature without it).
+          gpg --batch --status-fd 1 --verify catalog.xml.asc catalog.xml 2>/dev/null | grep -c "^\[GNUPG:\] NOTATION_DATA catalog$" | grep -qx 1
       - name: Commit catalog and signature together
         run: |
           git config user.name "FreeSynergy Release"
