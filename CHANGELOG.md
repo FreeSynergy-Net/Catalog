@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (unreviewed/installer-s1a-versions)
+
+- fs-module-catalog 0.7.0 -> 0.8.0 and fs-module-packages 0.1.2 -> 0.2.0 (AI-assisted by Claude Sonnet 5.5).
+
 ## Unreleased (unreviewed/installer-s1a-r1)
 
 - S1 (install with requirements): the retired legacy programs (fs-packages, fs-files, fs-texts, fs-maps, fs-draw, fs-messages, fs-forms, fs-activities, fs-resources, fs-broadcast) and all `-simple` parts are no longer offered. New: fs-installer, fs-settings and the nine frontends; fs-people, fs-groups, fs-calendars, fs-starter and the module entries at their rpm channel versions. No entry names a requirement yet (the released packages module refuses such an offer; step S1b adds them) (AI-assisted by Claude Sonnet 5.5).
