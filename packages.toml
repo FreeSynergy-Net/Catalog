@@ -2,7 +2,7 @@
 # `python3 scripts/gen_catalog.py` reads the public release and writes catalog.xml; CI does it and signs (sign.yml).
 # Versions count 0.0.N (ADR 0064).
 # `stage` is set by hand from what the program says about its version; check it when its tag is raised.
-# No entry has `requires_offers` yet: the released packages module refuses every offer that has a requirement. It comes back with step S1b.
+# no requires_offers before the forms row shows `with`
 capabilities_ref = "v0.0.21"  # fs-kernel-interfaces tag whose schema/capabilities.txt is THE capability list
 
 [[package]]
@@ -74,6 +74,18 @@ description = { en = "See the settings declared on this computer and change thos
 repo = "FreeSynergy-Net/fs-settings"
 tag = "v0.0.5"
 asset = "fs-settings-{version}-1.noarch.rpm"
+format = "rpm"
+kind = "program"
+
+[[package]]
+id = "fs-files"
+stage = { en = "Working version", de = "Arbeitsversion" }
+name = "FreeSynergy.Files"
+summary = "Your files and folders"
+description = { en = "See the files and folders of your FreeSynergy folder: make a folder, rename, move to the trash and restore.", de = "Die Dateien und Ordner deines FreeSynergy-Ordners ansehen: Ordner anlegen, umbenennen, in den Papierkorb legen und zurückholen." }
+repo = "FreeSynergy-Net/fs-files"
+tag = "v0.0.12"
+asset = "fs-files-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "program"
 
@@ -203,6 +215,17 @@ format = "rpm"
 kind = "component"
 
 [[package]]
+id = "fs-module-files"
+name = "FreeSynergy.Files module"
+summary = "Your files and folders"
+description = { en = "The files module: Your files and folders. Programs use it through the starter." }
+repo = "FreeSynergy-Net/fs-module-files"
+tag = "v0.2.0"
+asset = "fs-module-files-{version}-1.x86_64.rpm"
+format = "rpm"
+kind = "component"
+
+[[package]]
 id = "fs-frontend-installer-installer-catalog"
 name = "FreeSynergy.Installer: catalog view"
 summary = "Window of the installer that shows what is offered"
@@ -298,6 +321,17 @@ description = { en = "Window of Settings." }
 repo = "FreeSynergy-Net/fs-settings"
 tag = "v0.0.5"
 asset = "fs-frontend-settings-settings-{version}-1.noarch.rpm"
+format = "rpm"
+kind = "component"
+
+[[package]]
+id = "fs-frontend-files-files-manager"
+name = "FreeSynergy.Files: manager window"
+summary = "Window of Files"
+description = { en = "Window of Files." }
+repo = "FreeSynergy-Net/fs-files"
+tag = "v0.0.12"
+asset = "fs-frontend-files-files-manager-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "component"
 

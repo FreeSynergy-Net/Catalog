@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (unreviewed/catalog-files-r1)
+
+- New entries: fs-files, its frontend and the files module (AI-assisted by Claude Sonnet 5.5). `catalog.xml` is NOT changed here; the sign run does that.
+
 ## Unreleased (unreviewed/installer-s1a-versions)
 
 - fs-module-catalog 0.7.0 -> 0.8.0 and fs-module-packages 0.1.2 -> 0.2.0 (AI-assisted by Claude Sonnet 5.5).
