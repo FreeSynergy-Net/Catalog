@@ -2,7 +2,7 @@
 # `python3 scripts/gen_catalog.py` reads the public release and writes catalog.xml; CI does it and signs (sign.yml).
 # Versions count 0.0.N (ADR 0064).
 # `stage` is set by hand from what the program says about its version; check it when its tag is raised.
-# No entry has `requires_offers` yet: the released packages module refuses every offer that has a requirement. It comes back with step S1b.
+# no requires_offers before the forms row shows `with`
 capabilities_ref = "v0.0.21"  # fs-kernel-interfaces tag whose schema/capabilities.txt is THE capability list
 
 [[package]]
@@ -74,6 +74,30 @@ description = { en = "See the settings declared on this computer and change thos
 repo = "FreeSynergy-Net/fs-settings"
 tag = "v0.0.5"
 asset = "fs-settings-{version}-1.noarch.rpm"
+format = "rpm"
+kind = "program"
+
+[[package]]
+id = "fs-capture"
+stage = { en = "Working version", de = "Arbeitsversion" }
+name = "FreeSynergy.Capture"
+summary = "Screenshots of windows"
+description = { en = "Take screenshots of single windows and look through them as tiles. A whole screen only with explicit consent.", de = "Bildschirmfotos einzelner Fenster aufnehmen und als Kacheln durchsehen. Der ganze Bildschirm nur mit ausdrücklicher Zustimmung." }
+repo = "FreeSynergy-Net/fs-capture"
+tag = "v0.0.5"
+asset = "fs-capture-{version}-1.noarch.rpm"
+format = "rpm"
+kind = "program"
+
+[[package]]
+id = "fs-data"
+stage = { en = "Working version", de = "Arbeitsversion" }
+name = "FreeSynergy.Data"
+summary = "Tables of your own kinds"
+description = { en = "Show the records of a kind as a table, change a value in its cell and add a row.", de = "Die Datensätze einer Art als Tabelle zeigen, einen Wert in seiner Zelle ändern und eine Zeile hinzufügen." }
+repo = "FreeSynergy-Net/fs-data"
+tag = "v0.0.4"
+asset = "fs-data-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "program"
 
@@ -203,6 +227,28 @@ format = "rpm"
 kind = "component"
 
 [[package]]
+id = "fs-module-capture"
+name = "FreeSynergy.Capture module"
+summary = "Screenshots of windows"
+description = { en = "The capture module: Screenshots of windows. Programs use it through the starter." }
+repo = "FreeSynergy-Net/fs-module-capture"
+tag = "v0.0.6"
+asset = "fs-module-capture-{version}-1.x86_64.rpm"
+format = "rpm"
+kind = "component"
+
+[[package]]
+id = "fs-module-table"
+name = "FreeSynergy.Table module"
+summary = "Records of your own kinds"
+description = { en = "The table module: Records of your own kinds. Programs use it through the starter." }
+repo = "FreeSynergy-Net/fs-module-table"
+tag = "v0.0.3"
+asset = "fs-module-table-{version}-1.x86_64.rpm"
+format = "rpm"
+kind = "component"
+
+[[package]]
 id = "fs-frontend-installer-installer-catalog"
 name = "FreeSynergy.Installer: catalog view"
 summary = "Window of the installer that shows what is offered"
@@ -298,6 +344,28 @@ description = { en = "Window of Settings." }
 repo = "FreeSynergy-Net/fs-settings"
 tag = "v0.0.5"
 asset = "fs-frontend-settings-settings-{version}-1.noarch.rpm"
+format = "rpm"
+kind = "component"
+
+[[package]]
+id = "fs-frontend-capture-capture-tiles"
+name = "FreeSynergy.Capture: tiles window"
+summary = "Window of Capture"
+description = { en = "Window of Capture." }
+repo = "FreeSynergy-Net/fs-capture"
+tag = "v0.0.5"
+asset = "fs-frontend-capture-capture-tiles-{version}-1.noarch.rpm"
+format = "rpm"
+kind = "component"
+
+[[package]]
+id = "fs-frontend-data-data-table"
+name = "FreeSynergy.Data: table window"
+summary = "Window of Data"
+description = { en = "Window of Data." }
+repo = "FreeSynergy-Net/fs-data"
+tag = "v0.0.4"
+asset = "fs-frontend-data-data-table-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "component"
 
