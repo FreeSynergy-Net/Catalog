@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<components version="1.0" origin="freesynergy" fs-serial="1797455409" fs-expires="1800479409">
+<components version="1.0" origin="freesynergy" fs-serial="1797459229" fs-expires="1800483229">
   <component type="desktop-application">
     <id>fs-installer</id>
     <name>Installer</name>
@@ -148,6 +148,31 @@
       <value key="fs:kind">program</value>
       <value key="fs:format">rpm</value>
       <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-settings/releases/download/v0.0.5/fs-settings-0.0.5-1.noarch.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="desktop-application">
+    <id>fs-files</id>
+    <name>Files</name>
+    <summary>Working version: Your files and folders</summary>
+    <summary xml:lang="de">Arbeitsversion: Deine Dateien und Ordner</summary>
+    <description xml:lang="en"><p>Working version: See the files and folders of your FreeSynergy folder: make a folder, rename, move to the trash and restore.</p></description>
+    <description xml:lang="de"><p>Arbeitsversion: Die Dateien und Ordner deines FreeSynergy-Ordners ansehen: Ordner anlegen, umbenennen, in den Papierkorb legen und zurückholen.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-files</url>
+    <releases>
+      <release version="0.0.12" date="2026-12-16">
+        <artifacts>
+          <artifact type="binary">
+            <location>https://github.com/FreeSynergy-Net/fs-files/releases/download/v0.0.12/fs-files-0.0.12-1.noarch.rpm</location>
+            <checksum type="sha256">b8b3f044dc0fe0eae8f0a19c73438e1417e37b7581436af2c91ab1b6a5c67f66</checksum>
+            <size type="download">15827</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">program</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-files/releases/download/v0.0.12/fs-files-0.0.12-1.noarch.rpm.asc</value>
     </custom>
   </component>
   <component type="service">
@@ -438,6 +463,34 @@
     </custom>
   </component>
   <component type="addon">
+    <id>fs-module-files</id>
+    <name>Files module</name>
+    <summary>Your files and folders</summary>
+    <description xml:lang="en"><p>The files module: Your files and folders. Programs use it through the starter.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-files</url>
+    <releases>
+      <release version="0.2.0" date="2026-12-16">
+        <artifacts>
+          <artifact type="binary" platform="x86_64-linux-gnu">
+            <location>https://github.com/FreeSynergy-Net/fs-module-files/releases/download/v0.2.0/fs-module-files-0.2.0-1.x86_64.rpm</location>
+            <checksum type="sha256">05bb2c3798bbcea57e347ecdc2f85cc8caa0f647dca1d488c41201e9e06f9311</checksum>
+            <size type="download">2309048</size>
+          </artifact>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-files/releases/download/v0.2.0/fs-module-files-0.2.0-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-module-files/releases/download/v0.2.0/fs-module-files-0.2.0-1.aarch64.rpm</location>
+            <checksum type="sha256">babd50c6524f531faf3252c40a11533831e346edcab52f036397c0ebae8c7a08</checksum>
+            <size type="download">1867130</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-files/releases/download/v0.2.0/fs-module-files-0.2.0-1.x86_64.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="addon">
     <id>fs-frontend-installer-installer-catalog</id>
     <name>Installer: catalog view</name>
     <summary>Window of the installer that shows what is offered</summary>
@@ -642,6 +695,29 @@
       <value key="fs:kind">component</value>
       <value key="fs:format">rpm</value>
       <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-settings/releases/download/v0.0.5/fs-frontend-settings-settings-0.0.5-1.noarch.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="addon">
+    <id>fs-frontend-files-files-manager</id>
+    <name>Files: manager window</name>
+    <summary>Window of Files</summary>
+    <description xml:lang="en"><p>Window of Files.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-files</url>
+    <releases>
+      <release version="0.0.12" date="2026-12-16">
+        <artifacts>
+          <artifact type="binary">
+            <location>https://github.com/FreeSynergy-Net/fs-files/releases/download/v0.0.12/fs-frontend-files-files-manager-0.0.12-1.noarch.rpm</location>
+            <checksum type="sha256">d913346847313fb5f4c9ec8137b2c0e84dcf1fd74035790c7e62d647770fadd3</checksum>
+            <size type="download">14009</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-files/releases/download/v0.0.12/fs-frontend-files-files-manager-0.0.12-1.noarch.rpm.asc</value>
     </custom>
   </component>
 </components>
