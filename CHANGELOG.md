@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (unreviewed/catalog-data-r1)
+
+- New entries: fs-data, its frontend and the table module (AI-assisted by Claude Sonnet 5.5). `catalog.xml` is NOT changed here; the sign run does that.
+
 ## Unreleased (unreviewed/catalog-files-r1)
 
 - New entries: fs-files, its frontend and the files module (AI-assisted by Claude Sonnet 5.5). `catalog.xml` is NOT changed here; the sign run does that.

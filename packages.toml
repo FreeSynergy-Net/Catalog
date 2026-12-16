@@ -89,6 +89,18 @@ asset = "fs-files-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "program"
 
+[[package]]
+id = "fs-data"
+stage = { en = "Working version", de = "Arbeitsversion" }
+name = "FreeSynergy.Data"
+summary = "Tables of your own kinds"
+description = { en = "Today: the sample kind Books, read only", de = "Heute: die Beispielart Books, nur lesen" }
+repo = "FreeSynergy-Net/fs-data"
+tag = "v0.0.5"
+asset = "fs-data-{version}-1.noarch.rpm"
+format = "rpm"
+kind = "program"
+
 # A mirrored server (ADR 0077): the upstream version is the tag (`v26.11_2` = upstream 26.11_2, our build 1; a later build of it would be
 # `v26.11_2-fs2`), the package is held to format 2
 # on its own (`schema = 2`) while the other entries stay on format 1. Needs a store from 0.0.13 on (older ones skip it).
@@ -226,6 +238,17 @@ format = "rpm"
 kind = "component"
 
 [[package]]
+id = "fs-module-table"
+name = "FreeSynergy.Table module"
+summary = "Records of your own kinds"
+description = { en = "The table module: Records of your own kinds. Programs use it through the starter." }
+repo = "FreeSynergy-Net/fs-module-table"
+tag = "v0.0.4"
+asset = "fs-module-table-{version}-1.x86_64.rpm"
+format = "rpm"
+kind = "component"
+
+[[package]]
 id = "fs-frontend-installer-installer-catalog"
 name = "FreeSynergy.Installer: catalog view"
 summary = "Window of the installer that shows what is offered"
@@ -332,6 +355,17 @@ description = { en = "Window of Files." }
 repo = "FreeSynergy-Net/fs-files"
 tag = "v0.0.12"
 asset = "fs-frontend-files-files-manager-{version}-1.noarch.rpm"
+format = "rpm"
+kind = "component"
+
+[[package]]
+id = "fs-frontend-data-data-table"
+name = "FreeSynergy.Data: table window"
+summary = "Window of Data"
+description = { en = "Window of Data." }
+repo = "FreeSynergy-Net/fs-data"
+tag = "v0.0.5"
+asset = "fs-frontend-data-data-table-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "component"
 
