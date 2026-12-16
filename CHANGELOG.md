@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (unreviewed/catalog-requires-r1)
+
+- S1b: programs and modules name the offers that come with them (`requires_offers`); German texts for the component entries (AI-assisted by Claude Sonnet 5.5). `catalog.xml` is NOT changed here; the sign run does that.
+
 ## Unreleased (unreviewed/catalog-files-r1)
 
 - New entries: fs-files, its frontend and the files module (AI-assisted by Claude Sonnet 5.5). `catalog.xml` is NOT changed here; the sign run does that.
