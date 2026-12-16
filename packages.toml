@@ -2,10 +2,12 @@
 # `python3 scripts/gen_catalog.py` reads the public release and writes catalog.xml; CI does it and signs (sign.yml).
 # Versions count 0.0.N (ADR 0064).
 # `stage` is set by hand from what the program says about its version; check it when its tag is raised.
-# no requires_offers before the forms row shows `with`
+# `requires_offers` = the offers that come with this one (the Requires, for a program also the Recommends, of its rpm). The packages module
+# refused an offer with requirements; that limit ends with fs-module-packages 0.3.0.
 capabilities_ref = "v0.0.21"  # fs-kernel-interfaces tag whose schema/capabilities.txt is THE capability list
 
 [[package]]
+# No requires_offers: an installed fs-module-packages 0.2.0 would refuse to update the packages module once its entry has requirements.
 id = "fs-installer"
 stage = { en = "Working version", de = "Arbeitsversion" }
 name = "FreeSynergy.Installer"
@@ -28,6 +30,7 @@ tag = "v0.0.20"
 asset = "fs-people-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "program"
+requires_offers = ["fs-module-person", "fs-frontend-people-people-manager"]
 
 [[package]]
 id = "fs-groups"
@@ -40,6 +43,7 @@ tag = "v0.0.7"
 asset = "fs-groups-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "program"
+requires_offers = ["fs-module-group", "fs-module-person", "fs-frontend-groups-groups-manager"]
 
 [[package]]
 id = "fs-calendars"
@@ -52,6 +56,7 @@ tag = "v0.0.10"
 asset = "fs-calendars-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "program"
+requires_offers = ["fs-module-event", "fs-module-person", "fs-frontend-calendars-calendar"]
 
 [[package]]
 id = "fs-tasks"
@@ -64,6 +69,7 @@ tag = "v0.0.22"
 asset = "fs-tasks-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "program"
+requires_offers = ["fs-module-planning", "fs-frontend-tasks-board"]
 
 [[package]]
 id = "fs-settings"
@@ -76,6 +82,7 @@ tag = "v0.0.5"
 asset = "fs-settings-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "program"
+requires_offers = ["fs-module-settings", "fs-frontend-settings-settings"]
 
 [[package]]
 id = "fs-files"
@@ -88,6 +95,7 @@ tag = "v0.0.12"
 asset = "fs-files-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "program"
+requires_offers = ["fs-module-files", "fs-frontend-files-files-manager"]
 
 [[package]]
 id = "fs-data"
@@ -100,6 +108,7 @@ tag = "v0.0.5"
 asset = "fs-data-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "program"
+requires_offers = ["fs-module-table", "fs-frontend-data-data-table"]
 
 # A mirrored server (ADR 0077): the upstream version is the tag (`v26.11_2` = upstream 26.11_2, our build 1; a later build of it would be
 # `v26.11_2-fs2`), the package is held to format 2
@@ -142,7 +151,7 @@ changes = { en = "Upstream 26.11_3: Hetzner DNS-01 moved to the new Cloud API (f
 id = "fs-starter"
 name = "FreeSynergy.Starter"
 summary = "Starts FreeSynergy programs and their modules"
-description = { en = "The starter: it starts FreeSynergy programs and the module services they use. Every new-style program needs it." }
+description = { en = "The starter: it starts FreeSynergy programs and the module services they use. Every new-style program needs it.", de = "Der Starter: Er startet FreeSynergy-Programme und die Moduldienste, die sie nutzen. Jedes Programm der neuen Art braucht ihn." }
 repo = "FreeSynergy-Net/fs-kernel-starter"
 tag = "v0.10.0"
 asset = "fs-starter-{version}-1.x86_64.rpm"
@@ -153,7 +162,7 @@ kind = "component"
 id = "fs-module-catalog"
 name = "FreeSynergy.Catalog module"
 summary = "What catalog sources offer"
-description = { en = "The catalog module: What catalog sources offer. Programs use it through the starter." }
+description = { en = "The catalog module: What catalog sources offer. Programs use it through the starter.", de = "Das Modul catalog: Was Katalogquellen anbieten. Programme nutzen es über den Starter." }
 repo = "FreeSynergy-Net/fs-module-catalog"
 tag = "v0.10.2"
 asset = "fs-module-catalog-{version}-1.x86_64.rpm"
@@ -164,29 +173,32 @@ kind = "component"
 id = "fs-module-event"
 name = "FreeSynergy.Event module"
 summary = "Appointments and events"
-description = { en = "The event module: Appointments and events. Programs use it through the starter." }
+description = { en = "The event module: Appointments and events. Programs use it through the starter.", de = "Das Modul event: Termine und Ereignisse. Programme nutzen es über den Starter." }
 repo = "FreeSynergy-Net/fs-module-event"
 tag = "v0.5.1"
 asset = "fs-module-event-{version}-1.x86_64.rpm"
 format = "rpm"
 kind = "component"
+requires_offers = ["fs-module-person"]
 
 [[package]]
 id = "fs-module-group"
 name = "FreeSynergy.Group module"
 summary = "Groups and their members"
-description = { en = "The group module: Groups and their members. Programs use it through the starter." }
+description = { en = "The group module: Groups and their members. Programs use it through the starter.", de = "Das Modul group: Gruppen und ihre Mitglieder. Programme nutzen es über den Starter." }
 repo = "FreeSynergy-Net/fs-module-group"
 tag = "v0.4.1"
 asset = "fs-module-group-{version}-1.x86_64.rpm"
 format = "rpm"
 kind = "component"
+requires_offers = ["fs-module-person"]
 
 [[package]]
+# No requires_offers: an installed fs-module-packages 0.2.0 would refuse to update the packages module once its entry has requirements.
 id = "fs-module-packages"
 name = "FreeSynergy.Packages module"
 summary = "Installing, updating and removing packages"
-description = { en = "The packages module: Installing, updating and removing packages. Programs use it through the starter." }
+description = { en = "The packages module: Installing, updating and removing packages. Programs use it through the starter.", de = "Das Modul packages: Pakete installieren, aktualisieren und entfernen. Programme nutzen es über den Starter." }
 repo = "FreeSynergy-Net/fs-module-packages"
 tag = "v0.2.0"
 asset = "fs-module-packages-{version}-1.x86_64.rpm"
@@ -197,7 +209,7 @@ kind = "component"
 id = "fs-module-person"
 name = "FreeSynergy.Person module"
 summary = "Profiles of people"
-description = { en = "The person module: Profiles of people. Programs use it through the starter." }
+description = { en = "The person module: Profiles of people. Programs use it through the starter.", de = "Das Modul person: Profile von Personen. Programme nutzen es über den Starter." }
 repo = "FreeSynergy-Net/fs-module-person"
 tag = "v0.7.2"
 asset = "fs-module-person-{version}-1.x86_64.rpm"
@@ -208,51 +220,55 @@ kind = "component"
 id = "fs-module-planning"
 name = "FreeSynergy.Planning module"
 summary = "Tasks and their dependencies"
-description = { en = "The planning module: Tasks and their dependencies. Programs use it through the starter." }
+description = { en = "The planning module: Tasks and their dependencies. Programs use it through the starter.", de = "Das Modul planning: Aufgaben und ihre Abhängigkeiten. Programme nutzen es über den Starter." }
 repo = "FreeSynergy-Net/fs-module-planning"
 tag = "v0.7.2"
 asset = "fs-module-planning-{version}-1.x86_64.rpm"
 format = "rpm"
 kind = "component"
+requires_offers = ["fs-module-person"]
 
 [[package]]
 id = "fs-module-settings"
 name = "FreeSynergy.Settings module"
 summary = "Settings and their rules"
-description = { en = "The settings module: Settings and their rules. Programs use it through the starter." }
+description = { en = "The settings module: Settings and their rules. Programs use it through the starter.", de = "Das Modul settings: Einstellungen und ihre Regeln. Programme nutzen es über den Starter." }
 repo = "FreeSynergy-Net/fs-module-setting"
 tag = "v0.10.1"
 asset = "fs-module-settings-{version}-1.x86_64.rpm"
 format = "rpm"
 kind = "component"
+requires_offers = ["fs-module-person"]
 
 [[package]]
 id = "fs-module-files"
 name = "FreeSynergy.Files module"
 summary = "Your files and folders"
-description = { en = "The files module: Your files and folders. Programs use it through the starter." }
+description = { en = "The files module: Your files and folders. Programs use it through the starter.", de = "Das Modul files: Deine Dateien und Ordner. Programme nutzen es über den Starter." }
 repo = "FreeSynergy-Net/fs-module-files"
 tag = "v0.2.0"
 asset = "fs-module-files-{version}-1.x86_64.rpm"
 format = "rpm"
 kind = "component"
+requires_offers = ["fs-module-person"]
 
 [[package]]
 id = "fs-module-table"
 name = "FreeSynergy.Table module"
 summary = "Records of your own kinds"
-description = { en = "The table module: Records of your own kinds. Programs use it through the starter." }
+description = { en = "The table module: Records of your own kinds. Programs use it through the starter.", de = "Das Modul table: Datensätze eigener Arten. Programme nutzen es über den Starter." }
 repo = "FreeSynergy-Net/fs-module-table"
 tag = "v0.0.4"
 asset = "fs-module-table-{version}-1.x86_64.rpm"
 format = "rpm"
 kind = "component"
+requires_offers = ["fs-module-person"]
 
 [[package]]
 id = "fs-frontend-installer-installer-catalog"
 name = "FreeSynergy.Installer: catalog view"
 summary = "Window of the installer that shows what is offered"
-description = { en = "Window of the installer that shows what is offered." }
+description = { en = "Window of the installer that shows what is offered.", de = "Fenster des Installers, das zeigt, was angeboten wird." }
 repo = "FreeSynergy-Net/fs-installer"
 tag = "v0.0.1"
 asset = "fs-frontend-installer-installer-catalog-{version}-1.noarch.rpm"
@@ -263,7 +279,7 @@ kind = "component"
 id = "fs-frontend-installer-installer-installed"
 name = "FreeSynergy.Installer: installed view"
 summary = "Window of the installer that shows what is installed"
-description = { en = "Window of the installer that shows what is installed." }
+description = { en = "Window of the installer that shows what is installed.", de = "Fenster des Installers, das zeigt, was installiert ist." }
 repo = "FreeSynergy-Net/fs-installer"
 tag = "v0.0.1"
 asset = "fs-frontend-installer-installer-installed-{version}-1.noarch.rpm"
@@ -274,7 +290,7 @@ kind = "component"
 id = "fs-frontend-installer-installer-sources"
 name = "FreeSynergy.Installer: sources view"
 summary = "Window of the installer that shows the catalog sources"
-description = { en = "Window of the installer that shows the catalog sources." }
+description = { en = "Window of the installer that shows the catalog sources.", de = "Fenster des Installers, das zeigt, welche Katalogquellen es gibt." }
 repo = "FreeSynergy-Net/fs-installer"
 tag = "v0.0.1"
 asset = "fs-frontend-installer-installer-sources-{version}-1.noarch.rpm"
@@ -285,7 +301,7 @@ kind = "component"
 id = "fs-frontend-people-people-manager"
 name = "FreeSynergy.People: manager window"
 summary = "Window of People to list and edit profiles"
-description = { en = "Window of People to list and edit profiles." }
+description = { en = "Window of People to list and edit profiles.", de = "Fenster von People zum Auflisten und Bearbeiten von Profilen." }
 repo = "FreeSynergy-Net/fs-people"
 tag = "v0.0.20"
 asset = "fs-frontend-people-people-manager-{version}-1.noarch.rpm"
@@ -296,7 +312,7 @@ kind = "component"
 id = "fs-frontend-people-people-cards"
 name = "FreeSynergy.People: cards window"
 summary = "Window of People that shows the profiles as cards"
-description = { en = "Window of People that shows the profiles as cards." }
+description = { en = "Window of People that shows the profiles as cards.", de = "Fenster von People, das die Profile als Karten zeigt." }
 repo = "FreeSynergy-Net/fs-people"
 tag = "v0.0.20"
 asset = "fs-frontend-people-people-cards-{version}-1.noarch.rpm"
@@ -307,7 +323,7 @@ kind = "component"
 id = "fs-frontend-groups-groups-manager"
 name = "FreeSynergy.Groups: manager window"
 summary = "Window of Groups to manage groups and their members"
-description = { en = "Window of Groups to manage groups and their members." }
+description = { en = "Window of Groups to manage groups and their members.", de = "Fenster von Groups zum Verwalten von Gruppen und ihren Mitgliedern." }
 repo = "FreeSynergy-Net/fs-groups"
 tag = "v0.0.7"
 asset = "fs-frontend-groups-groups-manager-{version}-1.noarch.rpm"
@@ -318,7 +334,7 @@ kind = "component"
 id = "fs-frontend-calendars-calendar"
 name = "FreeSynergy.Calendars: calendar window"
 summary = "Window of Calendars with the appointments"
-description = { en = "Window of Calendars with the appointments." }
+description = { en = "Window of Calendars with the appointments.", de = "Fenster von Calendars mit den Terminen." }
 repo = "FreeSynergy-Net/fs-calendars"
 tag = "v0.0.10"
 asset = "fs-frontend-calendars-calendar-{version}-1.noarch.rpm"
@@ -329,7 +345,7 @@ kind = "component"
 id = "fs-frontend-tasks-board"
 name = "FreeSynergy.Tasks: board window"
 summary = "Window of Tasks with the board"
-description = { en = "Window of Tasks with the board." }
+description = { en = "Window of Tasks with the board.", de = "Fenster von Tasks mit dem Board." }
 repo = "FreeSynergy-Net/fs-tasks"
 tag = "v0.0.22"
 asset = "fs-frontend-tasks-board-{version}-1.noarch.rpm"
@@ -340,7 +356,7 @@ kind = "component"
 id = "fs-frontend-settings-settings"
 name = "FreeSynergy.Settings: settings window"
 summary = "Window of Settings"
-description = { en = "Window of Settings." }
+description = { en = "Window of Settings.", de = "Fenster von Settings." }
 repo = "FreeSynergy-Net/fs-settings"
 tag = "v0.0.5"
 asset = "fs-frontend-settings-settings-{version}-1.noarch.rpm"
@@ -351,7 +367,7 @@ kind = "component"
 id = "fs-frontend-files-files-manager"
 name = "FreeSynergy.Files: manager window"
 summary = "Window of Files"
-description = { en = "Window of Files." }
+description = { en = "Window of Files.", de = "Fenster von Files." }
 repo = "FreeSynergy-Net/fs-files"
 tag = "v0.0.12"
 asset = "fs-frontend-files-files-manager-{version}-1.noarch.rpm"
@@ -362,7 +378,7 @@ kind = "component"
 id = "fs-frontend-data-data-table"
 name = "FreeSynergy.Data: table window"
 summary = "Window of Data"
-description = { en = "Window of Data." }
+description = { en = "Window of Data.", de = "Fenster von Data." }
 repo = "FreeSynergy-Net/fs-data"
 tag = "v0.0.5"
 asset = "fs-frontend-data-data-table-{version}-1.noarch.rpm"
