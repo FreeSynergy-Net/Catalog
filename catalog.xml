@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<components version="1.0" origin="freesynergy" fs-serial="1797444960" fs-expires="1800468960">
+<components version="1.0" origin="freesynergy" fs-serial="1797455409" fs-expires="1800479409">
   <component type="desktop-application">
     <id>fs-installer</id>
     <name>Installer</name>
@@ -34,12 +34,12 @@
     <description xml:lang="de"><p>Arbeitsversion: Die Profile von Personen als JSContact-Karten führen: auflisten, ansehen, anlegen, ändern und löschen.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-people</url>
     <releases>
-      <release version="0.0.19" date="2026-12-16">
+      <release version="0.0.20" date="2026-12-16">
         <artifacts>
           <artifact type="binary">
-            <location>https://github.com/FreeSynergy-Net/fs-people/releases/download/v0.0.19/fs-people-0.0.19-1.noarch.rpm</location>
-            <checksum type="sha256">b7c19a84be9f80f3c2f79f10acde8267667d1e8c95f7c62025bff68b10e54233</checksum>
-            <size type="download">17716</size>
+            <location>https://github.com/FreeSynergy-Net/fs-people/releases/download/v0.0.20/fs-people-0.0.20-1.noarch.rpm</location>
+            <checksum type="sha256">33c78610a934f8c09f32dc75f0161e4ea50dbde2202d8188ad7bf3f142f46f7c</checksum>
+            <size type="download">17719</size>
           </artifact>
         </artifacts>
       </release>
@@ -47,7 +47,7 @@
     <custom>
       <value key="fs:kind">program</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-people/releases/download/v0.0.19/fs-people-0.0.19-1.noarch.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-people/releases/download/v0.0.20/fs-people-0.0.20-1.noarch.rpm.asc</value>
     </custom>
   </component>
   <component type="desktop-application">
@@ -59,12 +59,12 @@
     <description xml:lang="de"><p>Arbeitsversion: Gruppen und ihre Mitglieder führen: auflisten, ansehen, anlegen, ändern und löschen.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-groups</url>
     <releases>
-      <release version="0.0.6" date="2026-12-16">
+      <release version="0.0.7" date="2026-12-16">
         <artifacts>
           <artifact type="binary">
-            <location>https://github.com/FreeSynergy-Net/fs-groups/releases/download/v0.0.6/fs-groups-0.0.6-1.noarch.rpm</location>
-            <checksum type="sha256">c6a51b42cf456cb691b861aec025bf7bb71f5dd62b00ec9e517afef4bb5e2b6b</checksum>
-            <size type="download">16626</size>
+            <location>https://github.com/FreeSynergy-Net/fs-groups/releases/download/v0.0.7/fs-groups-0.0.7-1.noarch.rpm</location>
+            <checksum type="sha256">dda0f96c60348495b16bd6dbee96636d9d46bc4f425ece40802d940c06bb0a0c</checksum>
+            <size type="download">16625</size>
           </artifact>
         </artifacts>
       </release>
@@ -72,7 +72,7 @@
     <custom>
       <value key="fs:kind">program</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-groups/releases/download/v0.0.6/fs-groups-0.0.6-1.noarch.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-groups/releases/download/v0.0.7/fs-groups-0.0.7-1.noarch.rpm.asc</value>
     </custom>
   </component>
   <component type="desktop-application">
@@ -84,12 +84,12 @@
     <description xml:lang="de"><p>Arbeitsversion: Termine als JSCalendar-Ereignisse führen und nach Monat, Woche, Agenda oder Zeitleiste anzeigen.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-calendars</url>
     <releases>
-      <release version="0.0.9" date="2026-12-16">
+      <release version="0.0.10" date="2026-12-16">
         <artifacts>
           <artifact type="binary">
-            <location>https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.9/fs-calendars-0.0.9-1.noarch.rpm</location>
-            <checksum type="sha256">e40e673b97c365f9ec45c1cfdbe96eb4eadba2d2b577fcbef2ba827c3eee088f</checksum>
-            <size type="download">17513</size>
+            <location>https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.10/fs-calendars-0.0.10-1.noarch.rpm</location>
+            <checksum type="sha256">e0ab60eedfbf1c25c94fa8f6811c0ab58d5dd87d276b91352af19800147b638b</checksum>
+            <size type="download">17518</size>
           </artifact>
         </artifacts>
       </release>
@@ -97,7 +97,7 @@
     <custom>
       <value key="fs:kind">program</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.9/fs-calendars-0.0.9-1.noarch.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.10/fs-calendars-0.0.10-1.noarch.rpm.asc</value>
     </custom>
   </component>
   <component type="desktop-application">
@@ -109,12 +109,12 @@
     <description xml:lang="de"><p>Arbeitsversion: Aufgaben als JSCalendar-Aufgaben planen und verfolgen, mit Abhängigkeiten und Boards.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-tasks</url>
     <releases>
-      <release version="0.0.21" date="2026-12-16">
+      <release version="0.0.22" date="2026-12-16">
         <artifacts>
           <artifact type="binary">
-            <location>https://github.com/FreeSynergy-Net/fs-tasks/releases/download/v0.0.21/fs-tasks-0.0.21-1.noarch.rpm</location>
-            <checksum type="sha256">ec950570fc22c8d144c3097ca12f01271b0b39ca97683521ca507c62693ecbaa</checksum>
-            <size type="download">22163</size>
+            <location>https://github.com/FreeSynergy-Net/fs-tasks/releases/download/v0.0.22/fs-tasks-0.0.22-1.noarch.rpm</location>
+            <checksum type="sha256">ddd607ebc6da93d46594505358e065f568962b16706758d5ef6389c3a65f4531</checksum>
+            <size type="download">22161</size>
           </artifact>
         </artifacts>
       </release>
@@ -122,7 +122,7 @@
     <custom>
       <value key="fs:kind">program</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-tasks/releases/download/v0.0.21/fs-tasks-0.0.21-1.noarch.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-tasks/releases/download/v0.0.22/fs-tasks-0.0.22-1.noarch.rpm.asc</value>
     </custom>
   </component>
   <component type="desktop-application">
@@ -134,12 +134,12 @@
     <description xml:lang="de"><p>Arbeitsversion: Die auf diesem Rechner angemeldeten Einstellungen sehen und die mit einer Auswahlliste ändern, zum Beispiel den Stil.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-settings</url>
     <releases>
-      <release version="0.0.4" date="2026-12-10">
+      <release version="0.0.5" date="2026-12-16">
         <artifacts>
           <artifact type="binary">
-            <location>https://github.com/FreeSynergy-Net/fs-settings/releases/download/v0.0.4/fs-settings-0.0.4-1.noarch.rpm</location>
-            <checksum type="sha256">a4978c8d3cdbc77a5b584bcad50cdb18e840b098cd6457937fddbdc9f203139f</checksum>
-            <size type="download">15049</size>
+            <location>https://github.com/FreeSynergy-Net/fs-settings/releases/download/v0.0.5/fs-settings-0.0.5-1.noarch.rpm</location>
+            <checksum type="sha256">b887ee7bb4bdafe5e3e5c7970cf16d170c86d597d285c22b3154076996a653bf</checksum>
+            <size type="download">15505</size>
           </artifact>
         </artifacts>
       </release>
@@ -147,7 +147,7 @@
     <custom>
       <value key="fs:kind">program</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-settings/releases/download/v0.0.4/fs-settings-0.0.4-1.noarch.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-settings/releases/download/v0.0.5/fs-settings-0.0.5-1.noarch.rpm.asc</value>
     </custom>
   </component>
   <component type="service">
@@ -205,32 +205,32 @@
     <description xml:lang="en"><p>The starter: it starts FreeSynergy programs and the module services they use. Every new-style program needs it.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-kernel-starter</url>
     <releases>
-      <release version="0.9.0" date="2026-12-16">
+      <release version="0.10.0" date="2026-12-16">
         <artifacts>
           <artifact type="binary" platform="x86_64-linux-gnu">
-            <location>https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.9.0/fs-starter-0.9.0-1.x86_64.rpm</location>
-            <checksum type="sha256">620d3dd29ec367ee96612a539c05837a9bf6e62240c3b7ae213a93813fd97796</checksum>
-            <size type="download">16805560</size>
+            <location>https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.10.0/fs-starter-0.10.0-1.x86_64.rpm</location>
+            <checksum type="sha256">a66af78e49413f577ecab9c5cad8b7b47e11ffaf8736080a90ae631f9df64bb9</checksum>
+            <size type="download">17371303</size>
           </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.9.0/fs-starter-0.9.0-1.aarch64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.9.0/fs-starter-0.9.0-1.aarch64.rpm</location>
-            <checksum type="sha256">cc75ee694650e67a70fce493019be443961bc99ac051337f02cf1cecaba7bf1c</checksum>
-            <size type="download">15542155</size>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.10.0/fs-starter-0.10.0-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.10.0/fs-starter-0.10.0-1.aarch64.rpm</location>
+            <checksum type="sha256">c07570fe7ab9536700cb387533b059726c42496c01a60ba0bd7ffff144ee0809</checksum>
+            <size type="download">16007531</size>
           </artifact>
-          <artifact type="binary" platform="x86_64-windows-msvc" fs-format="exe" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.9.0/fs-starter-0.9.0-windows-x86_64-setup.exe.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.9.0/fs-starter-0.9.0-windows-x86_64-setup.exe</location>
-            <checksum type="sha256">68525f22480061d6772342884a8ab0097970c4c90e28172f3491067f71bc3e81</checksum>
-            <size type="download">20102482</size>
+          <artifact type="binary" platform="x86_64-windows-msvc" fs-format="exe" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.10.0/fs-starter-0.10.0-windows-x86_64-setup.exe.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.10.0/fs-starter-0.10.0-windows-x86_64-setup.exe</location>
+            <checksum type="sha256">79fb549ccefa8e37c328587cef4d6eb0b73f706e46753fb0dc27df6b5a9bc864</checksum>
+            <size type="download">20590872</size>
           </artifact>
-          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.9.0/fs-starter_0.9.0-1_amd64.deb.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.9.0/fs-starter_0.9.0-1_amd64.deb</location>
-            <checksum type="sha256">840fc7e63fbe99b34c4047c85bd3511367132c259782f49abb283c139fb4185b</checksum>
-            <size type="download">15477508</size>
+          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.10.0/fs-starter_0.10.0-1_amd64.deb.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.10.0/fs-starter_0.10.0-1_amd64.deb</location>
+            <checksum type="sha256">ff555391737be899021f416e4e0f1ca98f2b3c1928253a4e0e02bb48491edccd</checksum>
+            <size type="download">15969048</size>
           </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.9.0/fs-starter_0.9.0-1_arm64.deb.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.9.0/fs-starter_0.9.0-1_arm64.deb</location>
-            <checksum type="sha256">1a4775ffa908df8359d8f907022cdde806fa85813a300013f146ce89d8b3fc6a</checksum>
-            <size type="download">13482072</size>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.10.0/fs-starter_0.10.0-1_arm64.deb.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.10.0/fs-starter_0.10.0-1_arm64.deb</location>
+            <checksum type="sha256">c60b7eeb5bf49a1c1190a0c83919c55c3a6093853874a217fa1b774e550efb39</checksum>
+            <size type="download">13893448</size>
           </artifact>
         </artifacts>
       </release>
@@ -238,7 +238,7 @@
     <custom>
       <value key="fs:kind">component</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.9.0/fs-starter-0.9.0-1.x86_64.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.10.0/fs-starter-0.10.0-1.x86_64.rpm.asc</value>
     </custom>
   </component>
   <component type="addon">
@@ -248,17 +248,17 @@
     <description xml:lang="en"><p>The catalog module: What catalog sources offer. Programs use it through the starter.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-catalog</url>
     <releases>
-      <release version="0.9.0" date="2026-12-16">
+      <release version="0.10.2" date="2026-12-16">
         <artifacts>
           <artifact type="binary" platform="x86_64-linux-gnu">
-            <location>https://github.com/FreeSynergy-Net/fs-module-catalog/releases/download/v0.9.0/fs-module-catalog-0.9.0-1.x86_64.rpm</location>
-            <checksum type="sha256">334ac08d1addc58131a4cc71a3deab1cb800270229be5a6d9f9c72b51b689390</checksum>
-            <size type="download">14115504</size>
+            <location>https://github.com/FreeSynergy-Net/fs-module-catalog/releases/download/v0.10.2/fs-module-catalog-0.10.2-1.x86_64.rpm</location>
+            <checksum type="sha256">0659c0b31d023ec656f709a35dee00bd68dd9e1e7c2abb4a3c05af9cc7393623</checksum>
+            <size type="download">14285944</size>
           </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-catalog/releases/download/v0.9.0/fs-module-catalog-0.9.0-1.aarch64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-module-catalog/releases/download/v0.9.0/fs-module-catalog-0.9.0-1.aarch64.rpm</location>
-            <checksum type="sha256">baabaf9a460673a7fb7343b987e5f66375d98b8543942c7f21e1298c6ab0eb9f</checksum>
-            <size type="download">13316811</size>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-catalog/releases/download/v0.10.2/fs-module-catalog-0.10.2-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-module-catalog/releases/download/v0.10.2/fs-module-catalog-0.10.2-1.aarch64.rpm</location>
+            <checksum type="sha256">71e52b6ff379625d420202f6d961e79657e10d53f0038854ad356ed14f06fa45</checksum>
+            <size type="download">13490632</size>
           </artifact>
         </artifacts>
       </release>
@@ -266,7 +266,7 @@
     <custom>
       <value key="fs:kind">component</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-catalog/releases/download/v0.9.0/fs-module-catalog-0.9.0-1.x86_64.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-catalog/releases/download/v0.10.2/fs-module-catalog-0.10.2-1.x86_64.rpm.asc</value>
     </custom>
   </component>
   <component type="addon">
@@ -276,17 +276,17 @@
     <description xml:lang="en"><p>The event module: Appointments and events. Programs use it through the starter.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-event</url>
     <releases>
-      <release version="0.5.0" date="2026-12-14">
+      <release version="0.5.1" date="2026-12-16">
         <artifacts>
           <artifact type="binary" platform="x86_64-linux-gnu">
-            <location>https://github.com/FreeSynergy-Net/fs-module-event/releases/download/v0.5.0/fs-module-event-0.5.0-1.x86_64.rpm</location>
-            <checksum type="sha256">80f028752f8c374ab5c380dafb67db3fab6f52ca550834596c0fea8475d738b4</checksum>
-            <size type="download">9377650</size>
+            <location>https://github.com/FreeSynergy-Net/fs-module-event/releases/download/v0.5.1/fs-module-event-0.5.1-1.x86_64.rpm</location>
+            <checksum type="sha256">acfc8cb6ac52706d6823b53c133a37945e7b2ec6f5dae7963146f6a857827a46</checksum>
+            <size type="download">9377438</size>
           </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-event/releases/download/v0.5.0/fs-module-event-0.5.0-1.aarch64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-module-event/releases/download/v0.5.0/fs-module-event-0.5.0-1.aarch64.rpm</location>
-            <checksum type="sha256">4f671ad7e51f025b893b0902331e814fdff61ce2ee04017d69eedafb47387754</checksum>
-            <size type="download">8819941</size>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-event/releases/download/v0.5.1/fs-module-event-0.5.1-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-module-event/releases/download/v0.5.1/fs-module-event-0.5.1-1.aarch64.rpm</location>
+            <checksum type="sha256">de9013568b23b0d1a72caaa64219b5716b1232138149b9c71df952550148112c</checksum>
+            <size type="download">8820579</size>
           </artifact>
         </artifacts>
       </release>
@@ -294,7 +294,7 @@
     <custom>
       <value key="fs:kind">component</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-event/releases/download/v0.5.0/fs-module-event-0.5.0-1.x86_64.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-event/releases/download/v0.5.1/fs-module-event-0.5.1-1.x86_64.rpm.asc</value>
     </custom>
   </component>
   <component type="addon">
@@ -304,17 +304,17 @@
     <description xml:lang="en"><p>The group module: Groups and their members. Programs use it through the starter.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-group</url>
     <releases>
-      <release version="0.4.0" date="2026-12-15">
+      <release version="0.4.1" date="2026-12-16">
         <artifacts>
           <artifact type="binary" platform="x86_64-linux-gnu">
-            <location>https://github.com/FreeSynergy-Net/fs-module-group/releases/download/v0.4.0/fs-module-group-0.4.0-1.x86_64.rpm</location>
-            <checksum type="sha256">45c1db233d35797e90a6ff5c0d2d96fe34923628f6da95018f79fc8bbeeae8de</checksum>
-            <size type="download">9742834</size>
+            <location>https://github.com/FreeSynergy-Net/fs-module-group/releases/download/v0.4.1/fs-module-group-0.4.1-1.x86_64.rpm</location>
+            <checksum type="sha256">affc6495054e8ce29df07fb667b703b3fdcfa0fa20db4e6cef20807411b5efd4</checksum>
+            <size type="download">9743067</size>
           </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-group/releases/download/v0.4.0/fs-module-group-0.4.0-1.aarch64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-module-group/releases/download/v0.4.0/fs-module-group-0.4.0-1.aarch64.rpm</location>
-            <checksum type="sha256">a078d7df8611252f3b5c8fea8d8858a94c440b86b0fa0b1a9bb4c5988e5c96b5</checksum>
-            <size type="download">9128525</size>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-group/releases/download/v0.4.1/fs-module-group-0.4.1-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-module-group/releases/download/v0.4.1/fs-module-group-0.4.1-1.aarch64.rpm</location>
+            <checksum type="sha256">bb651a19e26f7a4c06369dbd879ca73820a0cfd849b4671fcf87347896b6ff92</checksum>
+            <size type="download">9128497</size>
           </artifact>
         </artifacts>
       </release>
@@ -322,7 +322,7 @@
     <custom>
       <value key="fs:kind">component</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-group/releases/download/v0.4.0/fs-module-group-0.4.0-1.x86_64.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-group/releases/download/v0.4.1/fs-module-group-0.4.1-1.x86_64.rpm.asc</value>
     </custom>
   </component>
   <component type="addon">
@@ -416,17 +416,17 @@
     <description xml:lang="en"><p>The settings module: Settings and their rules. Programs use it through the starter.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-setting</url>
     <releases>
-      <release version="0.10.0" date="2026-12-16">
+      <release version="0.10.1" date="2026-12-16">
         <artifacts>
           <artifact type="binary" platform="x86_64-linux-gnu">
-            <location>https://github.com/FreeSynergy-Net/fs-module-setting/releases/download/v0.10.0/fs-module-settings-0.10.0-1.x86_64.rpm</location>
-            <checksum type="sha256">c48234f3ac4a03427054b0b35af39272c3e59bf45c2212125de36a9ef860b284</checksum>
-            <size type="download">9707697</size>
+            <location>https://github.com/FreeSynergy-Net/fs-module-setting/releases/download/v0.10.1/fs-module-settings-0.10.1-1.x86_64.rpm</location>
+            <checksum type="sha256">31a3cd2ff4772c6e7f094676509199f6841a2a11618df9b5a7fdd1b685e68c2b</checksum>
+            <size type="download">9707532</size>
           </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-setting/releases/download/v0.10.0/fs-module-settings-0.10.0-1.aarch64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-module-setting/releases/download/v0.10.0/fs-module-settings-0.10.0-1.aarch64.rpm</location>
-            <checksum type="sha256">60a1bffed9c7e657e960c2a729e7c2387d265090046592c56e5671eefd611712</checksum>
-            <size type="download">9106050</size>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-setting/releases/download/v0.10.1/fs-module-settings-0.10.1-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-module-setting/releases/download/v0.10.1/fs-module-settings-0.10.1-1.aarch64.rpm</location>
+            <checksum type="sha256">45c59421a1b0baba72105454f662e99d98bafb2df4e0aa5218dadee335302278</checksum>
+            <size type="download">9106320</size>
           </artifact>
         </artifacts>
       </release>
@@ -434,7 +434,7 @@
     <custom>
       <value key="fs:kind">component</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-setting/releases/download/v0.10.0/fs-module-settings-0.10.0-1.x86_64.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-setting/releases/download/v0.10.1/fs-module-settings-0.10.1-1.x86_64.rpm.asc</value>
     </custom>
   </component>
   <component type="addon">
@@ -513,12 +513,12 @@
     <description xml:lang="en"><p>Window of People to list and edit profiles.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-people</url>
     <releases>
-      <release version="0.0.19" date="2026-12-16">
+      <release version="0.0.20" date="2026-12-16">
         <artifacts>
           <artifact type="binary">
-            <location>https://github.com/FreeSynergy-Net/fs-people/releases/download/v0.0.19/fs-frontend-people-people-manager-0.0.19-1.noarch.rpm</location>
-            <checksum type="sha256">e4ef57c33f2e02f21b4ed64e2d8551af19ad88aff246b5f888d059267f96bc2e</checksum>
-            <size type="download">13292</size>
+            <location>https://github.com/FreeSynergy-Net/fs-people/releases/download/v0.0.20/fs-frontend-people-people-manager-0.0.20-1.noarch.rpm</location>
+            <checksum type="sha256">e1e245e858c1f9cf5ed33b38fd5a13bce92c4b556a8f12b9c43ef2841926fd15</checksum>
+            <size type="download">13293</size>
           </artifact>
         </artifacts>
       </release>
@@ -526,7 +526,7 @@
     <custom>
       <value key="fs:kind">component</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-people/releases/download/v0.0.19/fs-frontend-people-people-manager-0.0.19-1.noarch.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-people/releases/download/v0.0.20/fs-frontend-people-people-manager-0.0.20-1.noarch.rpm.asc</value>
     </custom>
   </component>
   <component type="addon">
@@ -536,12 +536,12 @@
     <description xml:lang="en"><p>Window of People that shows the profiles as cards.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-people</url>
     <releases>
-      <release version="0.0.19" date="2026-12-16">
+      <release version="0.0.20" date="2026-12-16">
         <artifacts>
           <artifact type="binary">
-            <location>https://github.com/FreeSynergy-Net/fs-people/releases/download/v0.0.19/fs-frontend-people-people-cards-0.0.19-1.noarch.rpm</location>
-            <checksum type="sha256">20f60b361305c3d27a4b041005514ae63b632eb1e6ff708c85ea1754a6e56711</checksum>
-            <size type="download">14198</size>
+            <location>https://github.com/FreeSynergy-Net/fs-people/releases/download/v0.0.20/fs-frontend-people-people-cards-0.0.20-1.noarch.rpm</location>
+            <checksum type="sha256">111bf54b3b14483562f039546c0e455d206a93d010be43ce0807ff454a03da4d</checksum>
+            <size type="download">14199</size>
           </artifact>
         </artifacts>
       </release>
@@ -549,7 +549,7 @@
     <custom>
       <value key="fs:kind">component</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-people/releases/download/v0.0.19/fs-frontend-people-people-cards-0.0.19-1.noarch.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-people/releases/download/v0.0.20/fs-frontend-people-people-cards-0.0.20-1.noarch.rpm.asc</value>
     </custom>
   </component>
   <component type="addon">
@@ -559,11 +559,11 @@
     <description xml:lang="en"><p>Window of Groups to manage groups and their members.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-groups</url>
     <releases>
-      <release version="0.0.6" date="2026-12-16">
+      <release version="0.0.7" date="2026-12-16">
         <artifacts>
           <artifact type="binary">
-            <location>https://github.com/FreeSynergy-Net/fs-groups/releases/download/v0.0.6/fs-frontend-groups-groups-manager-0.0.6-1.noarch.rpm</location>
-            <checksum type="sha256">74cfdaf9bcaa02a8ca64913aefe3d4eafd34df8684054ed76a985577ad236ac9</checksum>
+            <location>https://github.com/FreeSynergy-Net/fs-groups/releases/download/v0.0.7/fs-frontend-groups-groups-manager-0.0.7-1.noarch.rpm</location>
+            <checksum type="sha256">48df519d417572b78e58dc1900d773590aef7fd8b8932f2a5d42652b79e93b43</checksum>
             <size type="download">14981</size>
           </artifact>
         </artifacts>
@@ -572,7 +572,7 @@
     <custom>
       <value key="fs:kind">component</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-groups/releases/download/v0.0.6/fs-frontend-groups-groups-manager-0.0.6-1.noarch.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-groups/releases/download/v0.0.7/fs-frontend-groups-groups-manager-0.0.7-1.noarch.rpm.asc</value>
     </custom>
   </component>
   <component type="addon">
@@ -582,12 +582,12 @@
     <description xml:lang="en"><p>Window of Calendars with the appointments.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-calendars</url>
     <releases>
-      <release version="0.0.9" date="2026-12-16">
+      <release version="0.0.10" date="2026-12-16">
         <artifacts>
           <artifact type="binary">
-            <location>https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.9/fs-frontend-calendars-calendar-0.0.9-1.noarch.rpm</location>
-            <checksum type="sha256">224839fabfbac11178af21bc2c8a3dde66162d8a0a8255a55b5b32a42cec4689</checksum>
-            <size type="download">15494</size>
+            <location>https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.10/fs-frontend-calendars-calendar-0.0.10-1.noarch.rpm</location>
+            <checksum type="sha256">10e4e4a002c577453194169543f31b376c87c159af109b56709943de518243ff</checksum>
+            <size type="download">15496</size>
           </artifact>
         </artifacts>
       </release>
@@ -595,7 +595,7 @@
     <custom>
       <value key="fs:kind">component</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.9/fs-frontend-calendars-calendar-0.0.9-1.noarch.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-calendars/releases/download/v0.0.10/fs-frontend-calendars-calendar-0.0.10-1.noarch.rpm.asc</value>
     </custom>
   </component>
   <component type="addon">
@@ -605,11 +605,11 @@
     <description xml:lang="en"><p>Window of Tasks with the board.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-tasks</url>
     <releases>
-      <release version="0.0.21" date="2026-12-16">
+      <release version="0.0.22" date="2026-12-16">
         <artifacts>
           <artifact type="binary">
-            <location>https://github.com/FreeSynergy-Net/fs-tasks/releases/download/v0.0.21/fs-frontend-tasks-board-0.0.21-1.noarch.rpm</location>
-            <checksum type="sha256">dc39224573e694f143b676bf66384fc66fdb19d8d9597a362fbdfb30441e0979</checksum>
+            <location>https://github.com/FreeSynergy-Net/fs-tasks/releases/download/v0.0.22/fs-frontend-tasks-board-0.0.22-1.noarch.rpm</location>
+            <checksum type="sha256">3fd0e22c03950b21ad588dc64295fa5b6f51aa6f0e55ff0194243e9266d58e96</checksum>
             <size type="download">15702</size>
           </artifact>
         </artifacts>
@@ -618,7 +618,7 @@
     <custom>
       <value key="fs:kind">component</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-tasks/releases/download/v0.0.21/fs-frontend-tasks-board-0.0.21-1.noarch.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-tasks/releases/download/v0.0.22/fs-frontend-tasks-board-0.0.22-1.noarch.rpm.asc</value>
     </custom>
   </component>
   <component type="addon">
@@ -628,12 +628,12 @@
     <description xml:lang="en"><p>Window of Settings.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-settings</url>
     <releases>
-      <release version="0.0.4" date="2026-12-10">
+      <release version="0.0.5" date="2026-12-16">
         <artifacts>
           <artifact type="binary">
-            <location>https://github.com/FreeSynergy-Net/fs-settings/releases/download/v0.0.4/fs-frontend-settings-settings-0.0.4-1.noarch.rpm</location>
-            <checksum type="sha256">488192a020403759df9c86bb5c0a67f4765e46f7482197dfbc7b452971131ffb</checksum>
-            <size type="download">14022</size>
+            <location>https://github.com/FreeSynergy-Net/fs-settings/releases/download/v0.0.5/fs-frontend-settings-settings-0.0.5-1.noarch.rpm</location>
+            <checksum type="sha256">27e107cc078847b9b98cf760f6cf7fdd1feb0bef2c75e4b4dfd3adf0e184071c</checksum>
+            <size type="download">14476</size>
           </artifact>
         </artifacts>
       </release>
@@ -641,7 +641,7 @@
     <custom>
       <value key="fs:kind">component</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-settings/releases/download/v0.0.4/fs-frontend-settings-settings-0.0.4-1.noarch.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-settings/releases/download/v0.0.5/fs-frontend-settings-settings-0.0.5-1.noarch.rpm.asc</value>
     </custom>
   </component>
 </components>
