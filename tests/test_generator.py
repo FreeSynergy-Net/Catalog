@@ -271,6 +271,10 @@ class OwnTexts(unittest.TestCase):
         self.assertNotIn("<summary>S</summary>", xml)
         self.assertIn('<description xml:lang="de"><p>Vorschau: B</p></description>', xml)
 
+    def test_component_keeps_the_catalog_text(self):  # a frontend lives in its program's repo
+        xml = build(with_(kind="component", name="X: cards window"), repo_file=own_files(blueprint=BLUEPRINT))
+        self.assertIn("<name>X: cards window</name>\n    <summary>s</summary>", xml)
+
     def test_bad_stage_and_own_summary(self):
         self.assertIn("stage", messages(dict(GOOD, stage={"de": "Vorschau"})))
         self.assertIn("own_summary", messages(dict(GOOD, own_summary="no")))
