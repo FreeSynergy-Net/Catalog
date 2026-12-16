@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased (unreviewed/installer-s1-r1)
+
+- S1 (install with requirements): the retired legacy programs (fs-packages, fs-files, fs-texts, fs-maps, fs-draw, fs-messages, fs-forms, fs-activities, fs-resources, fs-broadcast) and all `-simple` parts are no longer offered. New: fs-installer, fs-settings and the nine frontends; fs-people, fs-groups, fs-calendars, fs-starter and the module entries at their rpm channel versions; `requires_offers` filled from the rpm Requires and Recommends (AI-assisted by Claude Sonnet 5.5).
+- A `component` entry keeps its own name and texts from packages.toml (its repo's `scaffold.toml` describes the program). `catalog.xml` is NOT changed here; the sign run does that.
+
 ## Unreleased (unreviewed/sign-purpose-r2)
 
 - SK-3: `sign.yml` signs `catalog.xml` through the ONE implementation, the fs-tool-release action `sign-files` (mode detached, purpose `catalog`: the hashed, non-critical notation `purpose@freesynergy.net=catalog`); no gpg lines in this workflow any more. The installer's catalog reader (fs-signing-openpgp 0.2.0) refuses a signature without the notation. Takes effect with the next run (`gh workflow run sign.yml -R FreeSynergy-Net/Catalog`). Prepared with the help of an AI assistant (Claude).
