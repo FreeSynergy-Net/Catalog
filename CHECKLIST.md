@@ -1,0 +1,1 @@
+- [ ] 16.12. (advisor gate K1) no `<requires>` in any entry before the installer window shows the full install set (packages row value `with`, forms host). With the next Catalog commit, add at packages.toml:5 the comment "no requires_offers before the forms row shows `with`".
