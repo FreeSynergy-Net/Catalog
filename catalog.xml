@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<components version="1.0" origin="freesynergy" fs-serial="1797459229" fs-expires="1800483229">
+<components version="1.0" origin="freesynergy" fs-serial="1797463414" fs-expires="1800487414">
   <component type="desktop-application">
     <id>fs-installer</id>
     <name>Installer</name>
@@ -173,6 +173,31 @@
       <value key="fs:kind">program</value>
       <value key="fs:format">rpm</value>
       <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-files/releases/download/v0.0.12/fs-files-0.0.12-1.noarch.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="desktop-application">
+    <id>fs-data</id>
+    <name>Data</name>
+    <summary>Working version: Tables of your own kinds</summary>
+    <summary xml:lang="de">Arbeitsversion: Tabellen eigener Arten</summary>
+    <description xml:lang="en"><p>Working version: Shows the records of a kind as a table. Today: the sample kind Books, read only.</p></description>
+    <description xml:lang="de"><p>Arbeitsversion: Zeigt die Datensätze einer Art als Tabelle. Heute: die Beispielart Books, nur lesen.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-data</url>
+    <releases>
+      <release version="0.0.5" date="2026-12-16">
+        <artifacts>
+          <artifact type="binary">
+            <location>https://github.com/FreeSynergy-Net/fs-data/releases/download/v0.0.5/fs-data-0.0.5-1.noarch.rpm</location>
+            <checksum type="sha256">d71d31c30cb8d6c49dc2c6aecb9f2e4a797aa32886a02d2b1abc35a2f2a2365b</checksum>
+            <size type="download">14916</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">program</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-data/releases/download/v0.0.5/fs-data-0.0.5-1.noarch.rpm.asc</value>
     </custom>
   </component>
   <component type="service">
@@ -491,6 +516,34 @@
     </custom>
   </component>
   <component type="addon">
+    <id>fs-module-table</id>
+    <name>Table module</name>
+    <summary>Records of your own kinds</summary>
+    <description xml:lang="en"><p>The table module: Records of your own kinds. Programs use it through the starter.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-table</url>
+    <releases>
+      <release version="0.0.4" date="2026-12-16">
+        <artifacts>
+          <artifact type="binary" platform="x86_64-linux-gnu">
+            <location>https://github.com/FreeSynergy-Net/fs-module-table/releases/download/v0.0.4/fs-module-table-0.0.4-1.x86_64.rpm</location>
+            <checksum type="sha256">b54b94c43ebf2c6c1641e44f7bb58f262c69c001ed7e6e2b59a8cb729e4d4091</checksum>
+            <size type="download">2579991</size>
+          </artifact>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-table/releases/download/v0.0.4/fs-module-table-0.0.4-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-module-table/releases/download/v0.0.4/fs-module-table-0.0.4-1.aarch64.rpm</location>
+            <checksum type="sha256">bd810fdeb0911a47f61534449d51675bca5d14af5556288faf76b2cc1c2054aa</checksum>
+            <size type="download">2123637</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-table/releases/download/v0.0.4/fs-module-table-0.0.4-1.x86_64.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="addon">
     <id>fs-frontend-installer-installer-catalog</id>
     <name>Installer: catalog view</name>
     <summary>Window of the installer that shows what is offered</summary>
@@ -718,6 +771,29 @@
       <value key="fs:kind">component</value>
       <value key="fs:format">rpm</value>
       <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-files/releases/download/v0.0.12/fs-frontend-files-files-manager-0.0.12-1.noarch.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="addon">
+    <id>fs-frontend-data-data-table</id>
+    <name>Data: table window</name>
+    <summary>Window of Data</summary>
+    <description xml:lang="en"><p>Window of Data.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-data</url>
+    <releases>
+      <release version="0.0.5" date="2026-12-16">
+        <artifacts>
+          <artifact type="binary">
+            <location>https://github.com/FreeSynergy-Net/fs-data/releases/download/v0.0.5/fs-frontend-data-data-table-0.0.5-1.noarch.rpm</location>
+            <checksum type="sha256">55b795189ecb4ff26494047cb6bda0e4fe9e2e53f456cf20ce9773f369f91ce9</checksum>
+            <size type="download">13153</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-data/releases/download/v0.0.5/fs-frontend-data-data-table-0.0.5-1.noarch.rpm.asc</value>
     </custom>
   </component>
 </components>
