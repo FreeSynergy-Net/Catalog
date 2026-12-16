@@ -1,1 +1,1 @@
-- [ ] 16.12. (advisor gate K1) no `<requires>` in any entry before the installer window shows the full install set (packages row value `with`, forms host).
+- [x] 16.12. (advisor gate K1) no `<requires>` in any entry before the installer window shows the full install set (packages row value `with`, forms host). (done 17.12., lifted by both advisors)
