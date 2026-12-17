@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<components version="1.0" origin="freesynergy" fs-serial="1797465601" fs-expires="1800489601">
+<components version="1.0" origin="freesynergy" fs-serial="1797465811" fs-expires="1800489811">
   <component type="desktop-application">
     <id>fs-installer</id>
     <name>Installer</name>
@@ -33,6 +33,10 @@
     <description xml:lang="en"><p>Working version: Keep the profiles of people as JSContact cards: list, show, add, change and delete.</p></description>
     <description xml:lang="de"><p>Arbeitsversion: Die Profile von Personen als JSContact-Karten führen: auflisten, ansehen, anlegen, ändern und löschen.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-people</url>
+    <requires>
+      <id>fs-module-person</id>
+      <id>fs-frontend-people-people-manager</id>
+    </requires>
     <releases>
       <release version="0.0.20" date="2026-12-16">
         <artifacts>
@@ -58,6 +62,11 @@
     <description xml:lang="en"><p>Working version: Keep groups and their members: list, show, add, change and delete.</p></description>
     <description xml:lang="de"><p>Arbeitsversion: Gruppen und ihre Mitglieder führen: auflisten, ansehen, anlegen, ändern und löschen.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-groups</url>
+    <requires>
+      <id>fs-module-group</id>
+      <id>fs-module-person</id>
+      <id>fs-frontend-groups-groups-manager</id>
+    </requires>
     <releases>
       <release version="0.0.7" date="2026-12-16">
         <artifacts>
@@ -83,6 +92,11 @@
     <description xml:lang="en"><p>Working version: Keep appointments as JSCalendar events and show them by month, week, agenda or timeline.</p></description>
     <description xml:lang="de"><p>Arbeitsversion: Termine als JSCalendar-Ereignisse führen und nach Monat, Woche, Agenda oder Zeitleiste anzeigen.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-calendars</url>
+    <requires>
+      <id>fs-module-event</id>
+      <id>fs-module-person</id>
+      <id>fs-frontend-calendars-calendar</id>
+    </requires>
     <releases>
       <release version="0.0.10" date="2026-12-16">
         <artifacts>
@@ -108,6 +122,10 @@
     <description xml:lang="en"><p>Working version: Plan and track tasks as JSCalendar tasks, with dependencies and boards.</p></description>
     <description xml:lang="de"><p>Arbeitsversion: Aufgaben als JSCalendar-Aufgaben planen und verfolgen, mit Abhängigkeiten und Boards.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-tasks</url>
+    <requires>
+      <id>fs-module-planning</id>
+      <id>fs-frontend-tasks-board</id>
+    </requires>
     <releases>
       <release version="0.0.22" date="2026-12-16">
         <artifacts>
@@ -133,6 +151,10 @@
     <description xml:lang="en"><p>Working version: See the settings declared on this computer and change those that have a list of choices, for example the style.</p></description>
     <description xml:lang="de"><p>Arbeitsversion: Die auf diesem Rechner angemeldeten Einstellungen sehen und die mit einer Auswahlliste ändern, zum Beispiel den Stil.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-settings</url>
+    <requires>
+      <id>fs-module-settings</id>
+      <id>fs-frontend-settings-settings</id>
+    </requires>
     <releases>
       <release version="0.0.5" date="2026-12-16">
         <artifacts>
@@ -158,6 +180,10 @@
     <description xml:lang="en"><p>Working version: See the files and folders of your FreeSynergy folder: make a folder, rename, move to the trash and restore.</p></description>
     <description xml:lang="de"><p>Arbeitsversion: Die Dateien und Ordner deines FreeSynergy-Ordners ansehen: Ordner anlegen, umbenennen, in den Papierkorb legen und zurückholen.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-files</url>
+    <requires>
+      <id>fs-module-files</id>
+      <id>fs-frontend-files-files-manager</id>
+    </requires>
     <releases>
       <release version="0.0.12" date="2026-12-16">
         <artifacts>
@@ -183,6 +209,10 @@
     <description xml:lang="en"><p>Working version: Shows the records of a kind as a table. Today: the sample kind Books, read only.</p></description>
     <description xml:lang="de"><p>Arbeitsversion: Zeigt die Datensätze einer Art als Tabelle. Heute: die Beispielart Books, nur lesen.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-data</url>
+    <requires>
+      <id>fs-module-table</id>
+      <id>fs-frontend-data-data-table</id>
+    </requires>
     <releases>
       <release version="0.0.5" date="2026-12-16">
         <artifacts>
@@ -253,6 +283,7 @@
     <name>Starter</name>
     <summary>Starts FreeSynergy programs and their modules</summary>
     <description xml:lang="en"><p>The starter: it starts FreeSynergy programs and the module services they use. Every new-style program needs it.</p></description>
+    <description xml:lang="de"><p>Der Starter: Er startet FreeSynergy-Programme und die Moduldienste, die sie nutzen. Jedes Programm der neuen Art braucht ihn.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-kernel-starter</url>
     <releases>
       <release version="0.11.0" date="2026-12-16">
@@ -296,6 +327,7 @@
     <name>Catalog module</name>
     <summary>What catalog sources offer</summary>
     <description xml:lang="en"><p>The catalog module: What catalog sources offer. Programs use it through the starter.</p></description>
+    <description xml:lang="de"><p>Das Modul catalog: Was Katalogquellen anbieten. Programme nutzen es über den Starter.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-catalog</url>
     <releases>
       <release version="0.10.2" date="2026-12-16">
@@ -324,7 +356,11 @@
     <name>Event module</name>
     <summary>Appointments and events</summary>
     <description xml:lang="en"><p>The event module: Appointments and events. Programs use it through the starter.</p></description>
+    <description xml:lang="de"><p>Das Modul event: Termine und Ereignisse. Programme nutzen es über den Starter.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-event</url>
+    <requires>
+      <id>fs-module-person</id>
+    </requires>
     <releases>
       <release version="0.5.1" date="2026-12-16">
         <artifacts>
@@ -352,7 +388,11 @@
     <name>Group module</name>
     <summary>Groups and their members</summary>
     <description xml:lang="en"><p>The group module: Groups and their members. Programs use it through the starter.</p></description>
+    <description xml:lang="de"><p>Das Modul group: Gruppen und ihre Mitglieder. Programme nutzen es über den Starter.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-group</url>
+    <requires>
+      <id>fs-module-person</id>
+    </requires>
     <releases>
       <release version="0.4.1" date="2026-12-16">
         <artifacts>
@@ -380,6 +420,7 @@
     <name>Packages module</name>
     <summary>Installing, updating and removing packages</summary>
     <description xml:lang="en"><p>The packages module: Installing, updating and removing packages. Programs use it through the starter.</p></description>
+    <description xml:lang="de"><p>Das Modul packages: Pakete installieren, aktualisieren und entfernen. Programme nutzen es über den Starter.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-packages</url>
     <releases>
       <release version="0.2.0" date="2026-12-16">
@@ -408,6 +449,7 @@
     <name>Person module</name>
     <summary>Profiles of people</summary>
     <description xml:lang="en"><p>The person module: Profiles of people. Programs use it through the starter.</p></description>
+    <description xml:lang="de"><p>Das Modul person: Profile von Personen. Programme nutzen es über den Starter.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-person</url>
     <releases>
       <release version="0.7.2" date="2026-12-15">
@@ -436,7 +478,11 @@
     <name>Planning module</name>
     <summary>Tasks and their dependencies</summary>
     <description xml:lang="en"><p>The planning module: Tasks and their dependencies. Programs use it through the starter.</p></description>
+    <description xml:lang="de"><p>Das Modul planning: Aufgaben und ihre Abhängigkeiten. Programme nutzen es über den Starter.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-planning</url>
+    <requires>
+      <id>fs-module-person</id>
+    </requires>
     <releases>
       <release version="0.7.2" date="2026-12-15">
         <artifacts>
@@ -464,7 +510,11 @@
     <name>Settings module</name>
     <summary>Settings and their rules</summary>
     <description xml:lang="en"><p>The settings module: Settings and their rules. Programs use it through the starter.</p></description>
+    <description xml:lang="de"><p>Das Modul settings: Einstellungen und ihre Regeln. Programme nutzen es über den Starter.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-setting</url>
+    <requires>
+      <id>fs-module-person</id>
+    </requires>
     <releases>
       <release version="0.11.0" date="2026-12-16">
         <artifacts>
@@ -492,7 +542,11 @@
     <name>Files module</name>
     <summary>Your files and folders</summary>
     <description xml:lang="en"><p>The files module: Your files and folders. Programs use it through the starter.</p></description>
+    <description xml:lang="de"><p>Das Modul files: Deine Dateien und Ordner. Programme nutzen es über den Starter.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-files</url>
+    <requires>
+      <id>fs-module-person</id>
+    </requires>
     <releases>
       <release version="0.2.0" date="2026-12-16">
         <artifacts>
@@ -520,7 +574,11 @@
     <name>Table module</name>
     <summary>Records of your own kinds</summary>
     <description xml:lang="en"><p>The table module: Records of your own kinds. Programs use it through the starter.</p></description>
+    <description xml:lang="de"><p>Das Modul table: Datensätze eigener Arten. Programme nutzen es über den Starter.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-table</url>
+    <requires>
+      <id>fs-module-person</id>
+    </requires>
     <releases>
       <release version="0.0.4" date="2026-12-16">
         <artifacts>
@@ -548,6 +606,7 @@
     <name>Installer: catalog view</name>
     <summary>Window of the installer that shows what is offered</summary>
     <description xml:lang="en"><p>Window of the installer that shows what is offered.</p></description>
+    <description xml:lang="de"><p>Fenster des Installers, das zeigt, was angeboten wird.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-installer</url>
     <releases>
       <release version="0.0.1" date="2026-12-16">
@@ -571,6 +630,7 @@
     <name>Installer: installed view</name>
     <summary>Window of the installer that shows what is installed</summary>
     <description xml:lang="en"><p>Window of the installer that shows what is installed.</p></description>
+    <description xml:lang="de"><p>Fenster des Installers, das zeigt, was installiert ist.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-installer</url>
     <releases>
       <release version="0.0.1" date="2026-12-16">
@@ -594,6 +654,7 @@
     <name>Installer: sources view</name>
     <summary>Window of the installer that shows the catalog sources</summary>
     <description xml:lang="en"><p>Window of the installer that shows the catalog sources.</p></description>
+    <description xml:lang="de"><p>Fenster des Installers, das zeigt, welche Katalogquellen es gibt.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-installer</url>
     <releases>
       <release version="0.0.1" date="2026-12-16">
@@ -617,6 +678,7 @@
     <name>People: manager window</name>
     <summary>Window of People to list and edit profiles</summary>
     <description xml:lang="en"><p>Window of People to list and edit profiles.</p></description>
+    <description xml:lang="de"><p>Fenster von People zum Auflisten und Bearbeiten von Profilen.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-people</url>
     <releases>
       <release version="0.0.20" date="2026-12-16">
@@ -640,6 +702,7 @@
     <name>People: cards window</name>
     <summary>Window of People that shows the profiles as cards</summary>
     <description xml:lang="en"><p>Window of People that shows the profiles as cards.</p></description>
+    <description xml:lang="de"><p>Fenster von People, das die Profile als Karten zeigt.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-people</url>
     <releases>
       <release version="0.0.20" date="2026-12-16">
@@ -663,6 +726,7 @@
     <name>Groups: manager window</name>
     <summary>Window of Groups to manage groups and their members</summary>
     <description xml:lang="en"><p>Window of Groups to manage groups and their members.</p></description>
+    <description xml:lang="de"><p>Fenster von Groups zum Verwalten von Gruppen und ihren Mitgliedern.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-groups</url>
     <releases>
       <release version="0.0.7" date="2026-12-16">
@@ -686,6 +750,7 @@
     <name>Calendars: calendar window</name>
     <summary>Window of Calendars with the appointments</summary>
     <description xml:lang="en"><p>Window of Calendars with the appointments.</p></description>
+    <description xml:lang="de"><p>Fenster von Calendars mit den Terminen.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-calendars</url>
     <releases>
       <release version="0.0.10" date="2026-12-16">
@@ -709,6 +774,7 @@
     <name>Tasks: board window</name>
     <summary>Window of Tasks with the board</summary>
     <description xml:lang="en"><p>Window of Tasks with the board.</p></description>
+    <description xml:lang="de"><p>Fenster von Tasks mit dem Board.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-tasks</url>
     <releases>
       <release version="0.0.22" date="2026-12-16">
@@ -732,6 +798,7 @@
     <name>Settings: settings window</name>
     <summary>Window of Settings</summary>
     <description xml:lang="en"><p>Window of Settings.</p></description>
+    <description xml:lang="de"><p>Fenster von Settings.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-settings</url>
     <releases>
       <release version="0.0.5" date="2026-12-16">
@@ -755,6 +822,7 @@
     <name>Files: manager window</name>
     <summary>Window of Files</summary>
     <description xml:lang="en"><p>Window of Files.</p></description>
+    <description xml:lang="de"><p>Fenster von Files.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-files</url>
     <releases>
       <release version="0.0.12" date="2026-12-16">
@@ -778,6 +846,7 @@
     <name>Data: table window</name>
     <summary>Window of Data</summary>
     <description xml:lang="en"><p>Window of Data.</p></description>
+    <description xml:lang="de"><p>Fenster von Data.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-data</url>
     <releases>
       <release version="0.0.5" date="2026-12-16">
