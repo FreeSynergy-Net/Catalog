@@ -14,7 +14,7 @@ name = "FreeSynergy.Installer"
 summary = "Install, update and remove programs"
 description = { en = "Programs from signed catalog sources: see what is offered, what this installer put on the computer, and which sources it reads.", de = "Programme aus signierten Katalogquellen: sehen, was angeboten wird, was dieser Installer auf dem Rechner eingerichtet hat und welche Quellen er liest." }
 repo = "FreeSynergy-Net/fs-installer"
-tag = "v0.0.1"
+tag = "v0.0.2"
 asset = "fs-installer-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "program"
@@ -265,35 +265,13 @@ kind = "component"
 requires_offers = ["fs-module-person"]
 
 [[package]]
-id = "fs-frontend-installer-installer-catalog"
-name = "FreeSynergy.Installer: catalog view"
-summary = "Window of the installer that shows what is offered"
-description = { en = "Window of the installer that shows what is offered.", de = "Fenster des Installers, das zeigt, was angeboten wird." }
+id = "fs-frontend-installer-installer-manager"
+name = "FreeSynergy.Installer: main window"
+summary = "Window of the installer: offered, installed and sources"
+description = { en = "Window of the installer with the offered programs, the installed ones and the sources.", de = "Fenster des Installers mit den angebotenen Programmen, den installierten und den Quellen." }
 repo = "FreeSynergy-Net/fs-installer"
-tag = "v0.0.1"
-asset = "fs-frontend-installer-installer-catalog-{version}-1.noarch.rpm"
-format = "rpm"
-kind = "component"
-
-[[package]]
-id = "fs-frontend-installer-installer-installed"
-name = "FreeSynergy.Installer: installed view"
-summary = "Window of the installer that shows what is installed"
-description = { en = "Window of the installer that shows what is installed.", de = "Fenster des Installers, das zeigt, was installiert ist." }
-repo = "FreeSynergy-Net/fs-installer"
-tag = "v0.0.1"
-asset = "fs-frontend-installer-installer-installed-{version}-1.noarch.rpm"
-format = "rpm"
-kind = "component"
-
-[[package]]
-id = "fs-frontend-installer-installer-sources"
-name = "FreeSynergy.Installer: sources view"
-summary = "Window of the installer that shows the catalog sources"
-description = { en = "Window of the installer that shows the catalog sources.", de = "Fenster des Installers, das zeigt, welche Katalogquellen es gibt." }
-repo = "FreeSynergy-Net/fs-installer"
-tag = "v0.0.1"
-asset = "fs-frontend-installer-installer-sources-{version}-1.noarch.rpm"
+tag = "v0.0.2"
+asset = "fs-frontend-installer-installer-manager-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "component"
 
