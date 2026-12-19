@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<components version="1.0" origin="freesynergy" fs-serial="1797657229" fs-expires="1800681229">
+<components version="1.0" origin="freesynergy" fs-serial="1797657898" fs-expires="1800681898">
   <component type="desktop-application">
     <id>fs-installer</id>
     <name>Installer</name>
@@ -773,6 +773,113 @@
       <value key="fs:kind">component</value>
       <value key="fs:format">rpm</value>
       <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-drawing/releases/download/v0.0.2/fs-module-drawing-0.0.2-1.x86_64.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="desktop-application">
+    <id>fs-writers</id>
+    <name>Writers</name>
+    <summary>Working version: Write documents</summary>
+    <summary xml:lang="de">Arbeitsversion: Dokumente schreiben</summary>
+    <description xml:lang="en"><p>Working version: A list of your documents; the editor does not open yet (working version).</p></description>
+    <description xml:lang="de"><p>Arbeitsversion: Eine Liste deiner Dokumente; der Editor öffnet noch nicht (Arbeitsversion).</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-writers</url>
+    <requires>
+      <id>fs-module-document</id>
+      <id>fs-frontend-writers-documents-list</id>
+      <id>fs-frontend-writers-documents-edit</id>
+    </requires>
+    <releases>
+      <release version="0.0.2" date="2026-12-19">
+        <artifacts>
+          <artifact type="binary">
+            <location>https://github.com/FreeSynergy-Net/fs-writers/releases/download/v0.0.2/fs-writers-0.0.2-1.noarch.rpm</location>
+            <checksum type="sha256">3ea3d4930540f22325e584764ed233a92c67b9eafd4a1fc6f73c9fa1df960e00</checksum>
+            <size type="download">15072</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">program</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-writers/releases/download/v0.0.2/fs-writers-0.0.2-1.noarch.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="addon">
+    <id>fs-module-document</id>
+    <name>Document module</name>
+    <summary>Documents as CommonMark text</summary>
+    <description xml:lang="en"><p>The document module: documents as CommonMark text. Working version, not tried. Programs use it through the starter.</p></description>
+    <description xml:lang="de"><p>Das Dokumentmodul: Dokumente als CommonMark-Text. Arbeitsversion, nicht ausprobiert. Programme nutzen es über den Starter.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-document</url>
+    <releases>
+      <release version="0.0.1" date="2026-12-16">
+        <artifacts>
+          <artifact type="binary" platform="x86_64-linux-gnu">
+            <location>https://github.com/FreeSynergy-Net/fs-module-document/releases/download/v0.0.1/fs-module-document-0.0.1-1.x86_64.rpm</location>
+            <checksum type="sha256">f9ad323f72471dfd812375fcb17dcf6aee50e24767995b8855f92ef5831aa5bf</checksum>
+            <size type="download">8866809</size>
+          </artifact>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-document/releases/download/v0.0.1/fs-module-document-0.0.1-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-module-document/releases/download/v0.0.1/fs-module-document-0.0.1-1.aarch64.rpm</location>
+            <checksum type="sha256">630d8b4296966f4ed3532f967bc511258fc1fb55e3ee74e5b4bf3987e36a2353</checksum>
+            <size type="download">8322352</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-document/releases/download/v0.0.1/fs-module-document-0.0.1-1.x86_64.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="addon">
+    <id>fs-frontend-writers-documents-list</id>
+    <name>Writers: list window</name>
+    <summary>List of documents</summary>
+    <description xml:lang="en"><p>Window of Writers: the list of documents.</p></description>
+    <description xml:lang="de"><p>Fenster von Writers: die Liste der Dokumente.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-writers</url>
+    <releases>
+      <release version="0.0.2" date="2026-12-19">
+        <artifacts>
+          <artifact type="binary">
+            <location>https://github.com/FreeSynergy-Net/fs-writers/releases/download/v0.0.2/fs-frontend-writers-documents-list-0.0.2-1.noarch.rpm</location>
+            <checksum type="sha256">988c26fc9b558f633e463f354fe3162f06e5345078fe7d7c6a8f261f7afef848</checksum>
+            <size type="download">13268</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-writers/releases/download/v0.0.2/fs-frontend-writers-documents-list-0.0.2-1.noarch.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="addon">
+    <id>fs-frontend-writers-documents-edit</id>
+    <name>Writers: editor window</name>
+    <summary>Editor of a document</summary>
+    <description xml:lang="en"><p>Window of Writers: the editor of one document. It does not open yet.</p></description>
+    <description xml:lang="de"><p>Fenster von Writers: der Editor eines Dokuments. Er öffnet noch nicht.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-writers</url>
+    <releases>
+      <release version="0.0.2" date="2026-12-19">
+        <artifacts>
+          <artifact type="binary">
+            <location>https://github.com/FreeSynergy-Net/fs-writers/releases/download/v0.0.2/fs-frontend-writers-documents-edit-0.0.2-1.noarch.rpm</location>
+            <checksum type="sha256">9062a5f1412fd1134c1cdcc10477ca8659ded601c2547b68118688b9040a07af</checksum>
+            <size type="download">13066</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-writers/releases/download/v0.0.2/fs-frontend-writers-documents-edit-0.0.2-1.noarch.rpm.asc</value>
     </custom>
   </component>
   <component type="addon">
