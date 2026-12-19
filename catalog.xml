@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<components version="1.0" origin="freesynergy" fs-serial="1797525009" fs-expires="1800549009">
+<components version="1.0" origin="freesynergy" fs-serial="1797651902" fs-expires="1800675902">
   <component type="desktop-application">
     <id>fs-installer</id>
     <name>Installer</name>
@@ -228,6 +228,35 @@
       <value key="fs:kind">program</value>
       <value key="fs:format">rpm</value>
       <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-data/releases/download/v0.0.6/fs-data-0.0.6-1.noarch.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="desktop-application">
+    <id>fs-capture</id>
+    <name>Capture</name>
+    <summary>Working version: Screenshots of windows</summary>
+    <summary xml:lang="de">Arbeitsversion: Fensteraufnahmen</summary>
+    <description xml:lang="en"><p>Working version: Take screenshots of single windows and look through them as tiles. A whole screen only with explicit consent.</p></description>
+    <description xml:lang="de"><p>Arbeitsversion: Einzelne Fenster aufnehmen und die Aufnahmen als Kacheln durchsehen. Ein ganzer Bildschirm nur mit ausdrücklicher Zustimmung.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-capture</url>
+    <requires>
+      <id>fs-module-capture</id>
+      <id>fs-frontend-capture-capture-tiles</id>
+    </requires>
+    <releases>
+      <release version="0.0.5" date="2026-12-16">
+        <artifacts>
+          <artifact type="binary">
+            <location>https://github.com/FreeSynergy-Net/fs-capture/releases/download/v0.0.5/fs-capture-0.0.5-1.noarch.rpm</location>
+            <checksum type="sha256">ceb2ec8fe1b8851583a213f95a4460840f118f9444682fa115ee400583125378</checksum>
+            <size type="download">15119</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">program</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-capture/releases/download/v0.0.5/fs-capture-0.0.5-1.noarch.rpm.asc</value>
     </custom>
   </component>
   <component type="service">
@@ -602,6 +631,35 @@
     </custom>
   </component>
   <component type="addon">
+    <id>fs-module-capture</id>
+    <name>Capture module</name>
+    <summary>Screenshots of windows</summary>
+    <description xml:lang="en"><p>The capture module: screenshots of windows. Working version, not tried: it may serve no data yet. Programs use it through the starter.</p></description>
+    <description xml:lang="de"><p>Das Modul capture: Bildschirmfotos von Fenstern. Arbeitsversion, nicht ausprobiert: liefert eventuell noch keine Daten. Programme nutzen es über den Starter.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-capture</url>
+    <releases>
+      <release version="0.0.7" date="2026-12-19">
+        <artifacts>
+          <artifact type="binary" platform="x86_64-linux-gnu">
+            <location>https://github.com/FreeSynergy-Net/fs-module-capture/releases/download/v0.0.7/fs-module-capture-0.0.7-1.x86_64.rpm</location>
+            <checksum type="sha256">f079b64916572752a9ab8609fb6cebb62119c4bd51d0ad16c5eeef72baa7608d</checksum>
+            <size type="download">1105242</size>
+          </artifact>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-capture/releases/download/v0.0.7/fs-module-capture-0.0.7-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-module-capture/releases/download/v0.0.7/fs-module-capture-0.0.7-1.aarch64.rpm</location>
+            <checksum type="sha256">c691e7e854ee9bb196ba66a767801e93ada454e5dc3b7da13620852e1a7cee97</checksum>
+            <size type="download">739691</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-capture/releases/download/v0.0.7/fs-module-capture-0.0.7-1.x86_64.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="addon">
     <id>fs-frontend-installer-installer-manager</id>
     <name>Installer: main window</name>
     <summary>Window of the installer: offered, installed and sources</summary>
@@ -815,6 +873,30 @@
       <value key="fs:kind">component</value>
       <value key="fs:format">rpm</value>
       <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-data/releases/download/v0.0.6/fs-frontend-data-data-table-0.0.6-1.noarch.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="addon">
+    <id>fs-frontend-capture-capture-tiles</id>
+    <name>Capture: tiles window</name>
+    <summary>Window of Capture</summary>
+    <description xml:lang="en"><p>Window of Capture.</p></description>
+    <description xml:lang="de"><p>Fenster von Capture.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-capture</url>
+    <releases>
+      <release version="0.0.5" date="2026-12-16">
+        <artifacts>
+          <artifact type="binary">
+            <location>https://github.com/FreeSynergy-Net/fs-capture/releases/download/v0.0.5/fs-frontend-capture-capture-tiles-0.0.5-1.noarch.rpm</location>
+            <checksum type="sha256">f04519646225adc58e53ace90304a08dcb8fde9dd2197de6c1b234f3465fba9b</checksum>
+            <size type="download">13229</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-capture/releases/download/v0.0.5/fs-frontend-capture-capture-tiles-0.0.5-1.noarch.rpm.asc</value>
     </custom>
   </component>
 </components>
