@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased (unreviewed/catalog-recipes-r1)
+## Unreleased (unreviewed/catalog-draw-r1)
 
-- New entries: fs-recipes, its window frontend and the recipe module (working version, not tried; AI-assisted by Claude Sonnet 5.5). `catalog.xml` is NOT changed here; the sign run does that.
+- New entries: fs-draw, its window frontend and the drawing module; fs-recipes, its window frontend and the recipe module (working version, not tried; AI-assisted by Claude Sonnet 5.5). `catalog.xml` is NOT changed here; the sign run does that.
 
 ## Unreleased (unreviewed/catalog-capture-r1)
 

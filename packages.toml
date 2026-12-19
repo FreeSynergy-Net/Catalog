@@ -136,6 +136,19 @@ format = "rpm"
 kind = "program"
 requires_offers = ["fs-module-recipe", "fs-frontend-recipes-recipes"]
 
+[[package]]
+id = "fs-draw"
+stage = { en = "Working version", de = "Arbeitsversion" }
+name = "FreeSynergy.Draw"
+summary = "Vector drawings"
+description = { en = "Working version, not tried: a list of your drawings and one drawing shown. The canvas and editing are not ready.", de = "Arbeitsversion, nicht ausprobiert: eine Liste eigener Zeichnungen und eine Zeichnung angezeigt. Zeichenfläche und Bearbeiten sind noch nicht fertig." }
+repo = "FreeSynergy-Net/fs-draw"
+tag = "v0.0.4"
+asset = "fs-draw-{version}-1.noarch.rpm"
+format = "rpm"
+kind = "program"
+requires_offers = ["fs-module-drawing", "fs-frontend-draw-draw-canvas"]
+
 # A mirrored server (ADR 0077): the upstream version is the tag (`v26.11_2` = upstream 26.11_2, our build 1; a later build of it would be
 # `v26.11_2-fs2`), the package is held to format 2
 # on its own (`schema = 2`) while the other entries stay on format 1. Needs a store from 0.0.13 on (older ones skip it).
@@ -313,6 +326,17 @@ format = "rpm"
 kind = "component"
 
 [[package]]
+id = "fs-module-drawing"
+name = "FreeSynergy.Drawing module"
+summary = "Vector drawings"
+description = { en = "The drawing module: drawings made of shapes. Programs use it through the starter.", de = "Das Modul drawing: Zeichnungen aus Formen. Programme nutzen es über den Starter." }
+repo = "FreeSynergy-Net/fs-module-drawing"
+tag = "v0.0.2"
+asset = "fs-module-drawing-{version}-1.x86_64.rpm"
+format = "rpm"
+kind = "component"
+
+[[package]]
 id = "fs-frontend-installer-installer-manager"
 name = "FreeSynergy.Installer: main window"
 summary = "Window of the installer: offered, installed and sources"
@@ -430,6 +454,17 @@ description = { en = "Window of Recipes.", de = "Fenster von Recipes." }
 repo = "FreeSynergy-Net/fs-recipes"
 tag = "v0.0.1"
 asset = "fs-frontend-recipes-recipes-{version}-1.noarch.rpm"
+format = "rpm"
+kind = "component"
+
+[[package]]
+id = "fs-frontend-draw-draw-canvas"
+name = "FreeSynergy.Draw: window"
+summary = "Window of Draw"
+description = { en = "Window of Draw.", de = "Fenster von Draw." }
+repo = "FreeSynergy-Net/fs-draw"
+tag = "v0.0.4"
+asset = "fs-frontend-draw-draw-canvas-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "component"
 
