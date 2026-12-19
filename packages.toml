@@ -123,6 +123,19 @@ format = "rpm"
 kind = "program"
 requires_offers = ["fs-module-capture", "fs-frontend-capture-capture-tiles"]
 
+[[package]]
+id = "fs-recipes"
+stage = { en = "Working version", de = "Arbeitsversion" }
+name = "FreeSynergy.Recipes"
+summary = "Recipes"
+description = { en = "Working version, not tried: a list of recipes and the page of the chosen recipe, read only. Servings are shown as written.", de = "Arbeitsversion, nicht ausprobiert: eine Liste von Rezepten und die Seite des gewählten Rezepts, nur lesen. Portionen stehen wie geschrieben da." }
+repo = "FreeSynergy-Net/fs-recipes"
+tag = "v0.0.1"
+asset = "fs-recipes-{version}-1.noarch.rpm"
+format = "rpm"
+kind = "program"
+requires_offers = ["fs-module-recipe", "fs-frontend-recipes-recipes"]
+
 # A mirrored server (ADR 0077): the upstream version is the tag (`v26.11_2` = upstream 26.11_2, our build 1; a later build of it would be
 # `v26.11_2-fs2`), the package is held to format 2
 # on its own (`schema = 2`) while the other entries stay on format 1. Needs a store from 0.0.13 on (older ones skip it).
@@ -289,6 +302,17 @@ format = "rpm"
 kind = "component"
 
 [[package]]
+id = "fs-module-recipe"
+name = "FreeSynergy.Recipe module"
+summary = "Recipes"
+description = { en = "The recipe module: recipes with their ingredient lines. Programs use it through the starter.", de = "Das Modul recipe: Rezepte mit ihren Zutaten. Programme nutzen es über den Starter." }
+repo = "FreeSynergy-Net/fs-module-recipe"
+tag = "v0.0.1"
+asset = "fs-module-recipe-{version}-1.x86_64.rpm"
+format = "rpm"
+kind = "component"
+
+[[package]]
 id = "fs-frontend-installer-installer-manager"
 name = "FreeSynergy.Installer: main window"
 summary = "Window of the installer: offered, installed and sources"
@@ -395,6 +419,17 @@ description = { en = "Window of Capture.", de = "Fenster von Capture." }
 repo = "FreeSynergy-Net/fs-capture"
 tag = "v0.0.5"
 asset = "fs-frontend-capture-capture-tiles-{version}-1.noarch.rpm"
+format = "rpm"
+kind = "component"
+
+[[package]]
+id = "fs-frontend-recipes-recipes"
+name = "FreeSynergy.Recipes: window"
+summary = "Window of Recipes"
+description = { en = "Window of Recipes.", de = "Fenster von Recipes." }
+repo = "FreeSynergy-Net/fs-recipes"
+tag = "v0.0.1"
+asset = "fs-frontend-recipes-recipes-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "component"
 
