@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<components version="1.0" origin="freesynergy" fs-serial="1797652822" fs-expires="1800676822">
+<components version="1.0" origin="freesynergy" fs-serial="1797657229" fs-expires="1800681229">
   <component type="desktop-application">
     <id>fs-installer</id>
     <name>Installer</name>
@@ -257,6 +257,64 @@
       <value key="fs:kind">program</value>
       <value key="fs:format">rpm</value>
       <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-capture/releases/download/v0.0.5/fs-capture-0.0.5-1.noarch.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="desktop-application">
+    <id>fs-recipes</id>
+    <name>Recipes</name>
+    <summary>Working version: Recipes</summary>
+    <summary xml:lang="de">Arbeitsversion: Rezepte</summary>
+    <description xml:lang="en"><p>Working version: Browse recipes: a list, a recipe page with its ingredient lines, and servings as written; scaling comes with the module (CHECKLIST.md). Read only.</p></description>
+    <description xml:lang="de"><p>Arbeitsversion: Rezepte durchsehen: eine Liste, eine Rezeptseite mit den Zutaten und Portionen wie geschrieben; das Skalieren kommt mit dem Modul (CHECKLIST.md). Nur lesen.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-recipes</url>
+    <requires>
+      <id>fs-module-recipe</id>
+      <id>fs-frontend-recipes-recipes</id>
+    </requires>
+    <releases>
+      <release version="0.0.1" date="2026-12-19">
+        <artifacts>
+          <artifact type="binary">
+            <location>https://github.com/FreeSynergy-Net/fs-recipes/releases/download/v0.0.1/fs-recipes-0.0.1-1.noarch.rpm</location>
+            <checksum type="sha256">d0a512832b842e870c35944435b768db3eba8c8c837f2f4faccd61c794aedf07</checksum>
+            <size type="download">16161</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">program</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-recipes/releases/download/v0.0.1/fs-recipes-0.0.1-1.noarch.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="desktop-application">
+    <id>fs-draw</id>
+    <name>Draw</name>
+    <summary>Working version: Vector drawings</summary>
+    <summary xml:lang="de">Arbeitsversion: Vektorzeichnungen</summary>
+    <description xml:lang="en"><p>Working version: A list of your drawings (early working version; the canvas and editing are not ready).</p></description>
+    <description xml:lang="de"><p>Arbeitsversion: Eine Liste eigener Zeichnungen (früher Arbeitsstand; Zeichenfläche und Bearbeiten sind noch nicht fertig).</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-draw</url>
+    <requires>
+      <id>fs-module-drawing</id>
+      <id>fs-frontend-draw-draw-canvas</id>
+    </requires>
+    <releases>
+      <release version="0.0.4" date="2026-12-19">
+        <artifacts>
+          <artifact type="binary">
+            <location>https://github.com/FreeSynergy-Net/fs-draw/releases/download/v0.0.4/fs-draw-0.0.4-1.noarch.rpm</location>
+            <checksum type="sha256">54bcceaca64f9a100ffa87a194b77a8385f5b4cd7b9e00045a3fd350a031685b</checksum>
+            <size type="download">15715</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">program</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-draw/releases/download/v0.0.4/fs-draw-0.0.4-1.noarch.rpm.asc</value>
     </custom>
   </component>
   <component type="service">
@@ -660,6 +718,64 @@
     </custom>
   </component>
   <component type="addon">
+    <id>fs-module-recipe</id>
+    <name>Recipe module</name>
+    <summary>Recipes</summary>
+    <description xml:lang="en"><p>The recipe module: recipes with their ingredient lines. Programs use it through the starter.</p></description>
+    <description xml:lang="de"><p>Das Modul recipe: Rezepte mit ihren Zutaten. Programme nutzen es über den Starter.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-recipe</url>
+    <releases>
+      <release version="0.0.1" date="2026-12-16">
+        <artifacts>
+          <artifact type="binary" platform="x86_64-linux-gnu">
+            <location>https://github.com/FreeSynergy-Net/fs-module-recipe/releases/download/v0.0.1/fs-module-recipe-0.0.1-1.x86_64.rpm</location>
+            <checksum type="sha256">0170347f5c415753641c96bee9d9cfdfcc0224ef5ae8dec67184aaebee599185</checksum>
+            <size type="download">2234375</size>
+          </artifact>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-recipe/releases/download/v0.0.1/fs-module-recipe-0.0.1-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-module-recipe/releases/download/v0.0.1/fs-module-recipe-0.0.1-1.aarch64.rpm</location>
+            <checksum type="sha256">5bee4507ed6c2ed14f9ac7f7941680a352508d7380d1a6e9fffe667c76e3b65a</checksum>
+            <size type="download">1793598</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-recipe/releases/download/v0.0.1/fs-module-recipe-0.0.1-1.x86_64.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="addon">
+    <id>fs-module-drawing</id>
+    <name>Drawing module</name>
+    <summary>Vector drawings</summary>
+    <description xml:lang="en"><p>The drawing module: drawings made of shapes. Programs use it through the starter.</p></description>
+    <description xml:lang="de"><p>Das Modul drawing: Zeichnungen aus Formen. Programme nutzen es über den Starter.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-drawing</url>
+    <releases>
+      <release version="0.0.2" date="2026-12-16">
+        <artifacts>
+          <artifact type="binary" platform="x86_64-linux-gnu">
+            <location>https://github.com/FreeSynergy-Net/fs-module-drawing/releases/download/v0.0.2/fs-module-drawing-0.0.2-1.x86_64.rpm</location>
+            <checksum type="sha256">74ebf8fb9759e8ce1561c816b6129f0e5ec4da6eb82e5ff63a304acdb6321c55</checksum>
+            <size type="download">9378214</size>
+          </artifact>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-drawing/releases/download/v0.0.2/fs-module-drawing-0.0.2-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-module-drawing/releases/download/v0.0.2/fs-module-drawing-0.0.2-1.aarch64.rpm</location>
+            <checksum type="sha256">032ed06da89b71a00654f7da38e7e67ae3fdabb46b5b393548ee962d72311ee5</checksum>
+            <size type="download">8794342</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-drawing/releases/download/v0.0.2/fs-module-drawing-0.0.2-1.x86_64.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="addon">
     <id>fs-frontend-installer-installer-manager</id>
     <name>Installer: main window</name>
     <summary>Window of the installer: offered, installed and sources</summary>
@@ -897,6 +1013,54 @@
       <value key="fs:kind">component</value>
       <value key="fs:format">rpm</value>
       <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-capture/releases/download/v0.0.5/fs-frontend-capture-capture-tiles-0.0.5-1.noarch.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="addon">
+    <id>fs-frontend-recipes-recipes</id>
+    <name>Recipes: window</name>
+    <summary>Window of Recipes</summary>
+    <description xml:lang="en"><p>Window of Recipes.</p></description>
+    <description xml:lang="de"><p>Fenster von Recipes.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-recipes</url>
+    <releases>
+      <release version="0.0.1" date="2026-12-19">
+        <artifacts>
+          <artifact type="binary">
+            <location>https://github.com/FreeSynergy-Net/fs-recipes/releases/download/v0.0.1/fs-frontend-recipes-recipes-0.0.1-1.noarch.rpm</location>
+            <checksum type="sha256">f8aeddef67abad23b4fbddac3a81f24e16c173c38a5ff2fb021c4bae5261e71b</checksum>
+            <size type="download">13926</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-recipes/releases/download/v0.0.1/fs-frontend-recipes-recipes-0.0.1-1.noarch.rpm.asc</value>
+    </custom>
+  </component>
+  <component type="addon">
+    <id>fs-frontend-draw-draw-canvas</id>
+    <name>Draw: window</name>
+    <summary>Window of Draw</summary>
+    <description xml:lang="en"><p>Window of Draw.</p></description>
+    <description xml:lang="de"><p>Fenster von Draw.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-draw</url>
+    <releases>
+      <release version="0.0.4" date="2026-12-19">
+        <artifacts>
+          <artifact type="binary">
+            <location>https://github.com/FreeSynergy-Net/fs-draw/releases/download/v0.0.4/fs-frontend-draw-draw-canvas-0.0.4-1.noarch.rpm</location>
+            <checksum type="sha256">95d805af4ca6695a66ea895396d01a8abf690c55f028f01cafaf45d5a2bfc06c</checksum>
+            <size type="download">13781</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-draw/releases/download/v0.0.4/fs-frontend-draw-draw-canvas-0.0.4-1.noarch.rpm.asc</value>
     </custom>
   </component>
 </components>
