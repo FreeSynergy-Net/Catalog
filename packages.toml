@@ -281,9 +281,9 @@ requires_offers = ["fs-module-person"]
 id = "fs-module-capture"
 name = "FreeSynergy.Capture module"
 summary = "Screenshots of windows"
-description = { en = "The capture module: screenshots of windows. Programs use it through the starter.", de = "Das Modul capture: Bildschirmfotos von Fenstern. Programme nutzen es über den Starter." }
+description = { en = "The capture module: screenshots of windows. Working version, not tried: it may serve no data yet. Programs use it through the starter.", de = "Das Modul capture: Bildschirmfotos von Fenstern. Arbeitsversion, nicht ausprobiert: liefert eventuell noch keine Daten. Programme nutzen es über den Starter." }
 repo = "FreeSynergy-Net/fs-module-capture"
-tag = "v0.0.6"
+tag = "v0.0.7"
 asset = "fs-module-capture-{version}-1.x86_64.rpm"
 format = "rpm"
 kind = "component"
