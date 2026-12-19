@@ -337,6 +337,52 @@ format = "rpm"
 kind = "component"
 
 [[package]]
+id = "fs-writers"
+stage = { en = "Working version", de = "Arbeitsversion" }
+name = "FreeSynergy.Writers"
+summary = "Write documents"
+description = { en = "A list of your documents; the editor does not open yet (working version, not tried).", de = "Eine Liste deiner Dokumente; der Editor öffnet noch nicht (Arbeitsversion, nicht ausprobiert)." }
+repo = "FreeSynergy-Net/fs-writers"
+tag = "v0.0.2"
+asset = "fs-writers-{version}-1.noarch.rpm"
+format = "rpm"
+kind = "program"
+requires_offers = ["fs-module-document", "fs-frontend-writers-documents-list", "fs-frontend-writers-documents-edit"]
+
+[[package]]
+id = "fs-module-document"
+name = "FreeSynergy.Document module"
+summary = "Documents as CommonMark text"
+description = { en = "The document module: documents as CommonMark text. Working version, not tried. Programs use it through the starter.", de = "Das Dokumentmodul: Dokumente als CommonMark-Text. Arbeitsversion, nicht ausprobiert. Programme nutzen es über den Starter." }
+repo = "FreeSynergy-Net/fs-module-document"
+tag = "v0.0.1"
+asset = "fs-module-document-{version}-1.x86_64.rpm"
+format = "rpm"
+kind = "component"
+
+[[package]]
+id = "fs-frontend-writers-documents-list"
+name = "FreeSynergy.Writers: list window"
+summary = "List of documents"
+description = { en = "Window of Writers: the list of documents.", de = "Fenster von Writers: die Liste der Dokumente." }
+repo = "FreeSynergy-Net/fs-writers"
+tag = "v0.0.2"
+asset = "fs-frontend-writers-documents-list-{version}-1.noarch.rpm"
+format = "rpm"
+kind = "component"
+
+[[package]]
+id = "fs-frontend-writers-documents-edit"
+name = "FreeSynergy.Writers: editor window"
+summary = "Editor of a document"
+description = { en = "Window of Writers: the editor of one document. It does not open yet.", de = "Fenster von Writers: der Editor eines Dokuments. Er öffnet noch nicht." }
+repo = "FreeSynergy-Net/fs-writers"
+tag = "v0.0.2"
+asset = "fs-frontend-writers-documents-edit-{version}-1.noarch.rpm"
+format = "rpm"
+kind = "component"
+
+[[package]]
 id = "fs-frontend-installer-installer-manager"
 name = "FreeSynergy.Installer: main window"
 summary = "Window of the installer: offered, installed and sources"
