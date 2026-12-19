@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (unreviewed/catalog-installer-004)
+
+- fs-installer and its installer-manager window to v0.0.4; new entry fs-module-workflow v0.0.1 (working version, not tried; AI-assisted by Claude Sonnet 5.5). `catalog.xml` is NOT changed here; the sign run does that.
+
 ## Unreleased (unreviewed/catalog-draw-r1)
 
 - New entries: fs-draw, its window frontend and the drawing module; fs-recipes, its window frontend and the recipe module (working version, not tried; AI-assisted by Claude Sonnet 5.5). `catalog.xml` is NOT changed here; the sign run does that.

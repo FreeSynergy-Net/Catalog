@@ -14,7 +14,7 @@ name = "FreeSynergy.Installer"
 summary = "Install, update and remove programs"
 description = { en = "Programs from signed catalog sources: see what is offered, what this installer put on the computer, and which sources it reads.", de = "Programme aus signierten Katalogquellen: sehen, was angeboten wird, was dieser Installer auf dem Rechner eingerichtet hat und welche Quellen er liest." }
 repo = "FreeSynergy-Net/fs-installer"
-tag = "v0.0.3"
+tag = "v0.0.4"
 asset = "fs-installer-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "program"
@@ -383,12 +383,23 @@ format = "rpm"
 kind = "component"
 
 [[package]]
+id = "fs-module-workflow"
+name = "FreeSynergy.Workflow module"
+summary = "Workflows"
+description = { en = "The workflow module: workflows as data, steps are module commands. Working version, not tried. Programs use it through the starter.", de = "Das Modul workflow: Workflows als Daten, die Schritte sind Modulbefehle. Arbeitsversion, nicht ausprobiert. Programme nutzen es über den Starter." }
+repo = "FreeSynergy-Net/fs-module-workflow"
+tag = "v0.0.1"
+asset = "fs-module-workflow-{version}-1.x86_64.rpm"
+format = "rpm"
+kind = "component"
+
+[[package]]
 id = "fs-frontend-installer-installer-manager"
 name = "FreeSynergy.Installer: main window"
 summary = "Window of the installer: offered, installed and sources"
 description = { en = "Window of the installer with the offered programs, the installed ones and the sources.", de = "Fenster des Installers mit den angebotenen Programmen, den installierten und den Quellen." }
 repo = "FreeSynergy-Net/fs-installer"
-tag = "v0.0.3"
+tag = "v0.0.4"
 asset = "fs-frontend-installer-installer-manager-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "component"
