@@ -110,6 +110,19 @@ format = "rpm"
 kind = "program"
 requires_offers = ["fs-module-table", "fs-frontend-data-data-table"]
 
+[[package]]
+id = "fs-capture"
+stage = { en = "Working version", de = "Arbeitsversion" }
+name = "FreeSynergy.Capture"
+summary = "Screenshots of windows"
+description = { en = "Working version, not tried: screenshots of single windows, looked through as tiles. Starts only by a person, never sent anywhere by itself.", de = "Arbeitsversion, nicht ausprobiert: Bildschirmfotos einzelner Fenster, als Kacheln durchsehen. Startet nur durch einen Menschen, wird nie selbst verschickt." }
+repo = "FreeSynergy-Net/fs-capture"
+tag = "v0.0.5"
+asset = "fs-capture-{version}-1.noarch.rpm"
+format = "rpm"
+kind = "program"
+requires_offers = ["fs-module-capture", "fs-frontend-capture-capture-tiles"]
+
 # A mirrored server (ADR 0077): the upstream version is the tag (`v26.11_2` = upstream 26.11_2, our build 1; a later build of it would be
 # `v26.11_2-fs2`), the package is held to format 2
 # on its own (`schema = 2`) while the other entries stay on format 1. Needs a store from 0.0.13 on (older ones skip it).
@@ -265,6 +278,17 @@ kind = "component"
 requires_offers = ["fs-module-person"]
 
 [[package]]
+id = "fs-module-capture"
+name = "FreeSynergy.Capture module"
+summary = "Screenshots of windows"
+description = { en = "The capture module: screenshots of windows. Programs use it through the starter.", de = "Das Modul capture: Bildschirmfotos von Fenstern. Programme nutzen es über den Starter." }
+repo = "FreeSynergy-Net/fs-module-capture"
+tag = "v0.0.6"
+asset = "fs-module-capture-{version}-1.x86_64.rpm"
+format = "rpm"
+kind = "component"
+
+[[package]]
 id = "fs-frontend-installer-installer-manager"
 name = "FreeSynergy.Installer: main window"
 summary = "Window of the installer: offered, installed and sources"
@@ -360,6 +384,17 @@ description = { en = "Window of Data.", de = "Fenster von Data." }
 repo = "FreeSynergy-Net/fs-data"
 tag = "v0.0.6"
 asset = "fs-frontend-data-data-table-{version}-1.noarch.rpm"
+format = "rpm"
+kind = "component"
+
+[[package]]
+id = "fs-frontend-capture-capture-tiles"
+name = "FreeSynergy.Capture: tiles window"
+summary = "Window of Capture"
+description = { en = "Window of Capture.", de = "Fenster von Capture." }
+repo = "FreeSynergy-Net/fs-capture"
+tag = "v0.0.5"
+asset = "fs-frontend-capture-capture-tiles-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "component"
 

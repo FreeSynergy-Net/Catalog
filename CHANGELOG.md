@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (unreviewed/catalog-capture-r1)
+
+- New entries: fs-capture, its tiles frontend and the capture module (working version, not tried; AI-assisted by Claude Sonnet 5.5). `catalog.xml` is NOT changed here; the sign run does that.
+
 ## Unreleased (unreviewed/installer-002)
 
 - fs-installer 0.0.2: the three old installer window entries are removed, `fs-frontend-installer-installer-manager` is added (AI-assisted by Claude Sonnet 5.5). `catalog.xml` is NOT changed here; the sign run does that.
