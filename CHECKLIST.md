@@ -1,1 +1,3 @@
 - [x] 16.12. (advisor gate K1) no `<requires>` in any entry before the installer window shows the full install set (packages row value `with`, forms host). (done 17.12., lifted by both advisors)
+- [ ] 21.12. Catalog packages 0.3.0 check by hand · After packages 0.3.0 is released, run the bump workflow by hand, check the signature, then install fs-people in a fresh container
+- [ ] 21.12. Catalog S1b · The second catalog step S1b is planned (requirements file) and waits
