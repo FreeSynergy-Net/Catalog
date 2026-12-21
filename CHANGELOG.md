@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (vault-facts generator)
+
+- Working version, only lightly tested, may change (AI-written, Claude Sonnet 5.5, c3). `gen_catalog.py` derives the declared fields of a component from the package's own `catalog/types.bin` at its tag (the canonical TypeRegistry file, read by `fs-blueprint types-fields`, command named by `FS_BLUEPRINT`; `declared_fields`) and writes them as `fs:fields.<KindName>` = `name:basic,...` (the kind is the name of the type description, e.g. `Mail`); a `uses` table in the packages file writes `fs:uses.<module>`. Entries without the file are unchanged ("not declared").
+
 ## Unreleased (unreviewed/catalog-draw-r1)
 
 - New entries: fs-draw, its window frontend and the drawing module; fs-recipes, its window frontend and the recipe module (working version, not tried; AI-assisted by Claude Sonnet 5.5). `catalog.xml` is NOT changed here; the sign run does that.

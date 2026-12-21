@@ -63,6 +63,12 @@ def custom_values(p, kind, format_, signature_url):
             vals.append(("fs:description-wiki-lang", w["lang"]))
     if p.get("min_store"):
         vals.append(("fs:min-store", p["min_store"]))
+    # what the package declares (derived by the generator from the package's own catalog/types.bin through `fs-blueprint types-fields`, never typed by hand):
+    # `fs:fields.<kind>` = `name:basic,name:basic`; `uses` (a table of the packages file) = `fs:uses.<module>` = `kind,kind`
+    for kind_name, fields in sorted(p.get("declared_fields", {}).items()):
+        vals.append((f"fs:fields.{kind_name}", ",".join(f"{name}:{basic}" for name, basic in fields)))
+    for module, kinds in sorted(p.get("uses", {}).items()):
+        vals.append((f"fs:uses.{module}", ",".join(kinds)))
     return "".join(f"\n      <value key={quoteattr(k)}>{escape(str(v))}</value>" for k, v in vals)
 
 
