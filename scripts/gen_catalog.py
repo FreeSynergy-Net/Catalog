@@ -64,6 +64,27 @@ def repo_file(repo, ref, path):
     raise Transient(f"{repo} {ref}: {path} could not be read: {done.stderr.strip()}")
 
 
+def declared_fields(p):
+    """`{kind: [(name, basic)]}` from the package's own `catalog/commands.json` at its tag: every parameter of every command, by the kind
+    of the command (`board.create` -> `board`) and the basic type word of the parameter. `{}` when the tag has no such file (not declared)."""
+    text = repo_file(p["repo"], p["tag"], "catalog/commands.json")
+    if text is None:
+        return {}
+    try:
+        commands = json.loads(text)["commands"]
+    except (json.JSONDecodeError, KeyError, TypeError) as why:
+        print(f"::warning title=catalog: {p['id']}::commands.json not readable: {why}")
+        return {}
+    out = {}
+    for command in commands:
+        kind = str(command.get("capability", "")).split(".")[0]
+        for param in command.get("params", []):
+            name, basic = param.get("path"), param.get("type")
+            if kind and name and basic and (name, basic) not in out.setdefault(kind, []):
+                out[kind].append((name, basic))
+    return {k: v for k, v in out.items() if v}
+
+
 def _pascal(word):
     return "".join(w[:1].upper() + w[1:] for w in word.split("-"))
 
@@ -234,7 +255,7 @@ def entry(p):
         </artifacts>
       </release>{older}
     </releases>
-    <custom>{schema.custom_values(p, kind, main_format, sig['browser_download_url'])}
+    <custom>{schema.custom_values(dict(p, declared_fields=declared_fields(p)) if kind == 'component' else p, kind, main_format, sig['browser_download_url'])}
     </custom>
   </component>"""
     try:

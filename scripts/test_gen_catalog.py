@@ -11,3 +11,13 @@ x = g.entry({"repo": "FreeSynergy-Net/fs-store", "tag": "v0.0.9", "asset": "fs-s
 import re
 assert sorted(re.findall(r'platform="([^"]+)" fs-format="([^"]+)"', x)) == sorted([("aarch64-linux-gnu","rpm"),("x86_64-linux-gnu","rpm"),("x86_64-windows-msvc","exe"),("x86_64-linux-gnu","deb"),("aarch64-linux-gnu","deb")])
 print("ok")
+
+# declared fields: derived from the package's own commands.json, written as fs:fields.<kind> (components only); `uses` as fs:uses.<module>
+commands = '{"commands": [{"capability": "mail.create", "params": [{"path": "address", "type": "text"}, {"path": "password", "type": "secret"}]}, {"capability": "mail.send", "params": [{"path": "password", "type": "secret"}]}]}'
+g.repo_file = lambda repo, ref, path: commands if path == "catalog/commands.json" else None
+assert g.declared_fields({"id": "m", "repo": "r", "tag": "v1"}) == {"mail": [("address", "text"), ("password", "secret")]}
+y = g.entry({"repo": "FreeSynergy-Net/fs-store", "tag": "v0.0.9", "asset": "fs-store-{version}-linux-x86_64.tar.gz", "id": "fs-store", "name": "S", "summary": "s", "kind": "component", "uses": {"vault": ["mail"]}})
+assert '<value key="fs:fields.mail">address:text,password:secret</value>' in y and '<value key="fs:uses.vault">mail</value>' in y
+z = g.entry({"repo": "FreeSynergy-Net/fs-store", "tag": "v0.0.9", "asset": "fs-store-{version}-linux-x86_64.tar.gz", "id": "fs-store", "name": "S", "summary": "s"})
+assert "fs:fields." not in z
+print("declared ok")
