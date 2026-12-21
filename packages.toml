@@ -353,6 +353,18 @@ kind = "component"
 maker = "FreeSynergy"
 
 [[package]]
+id = "fs-tool-capture"
+name = "FreeSynergy.Capture tool"
+summary = "Screenshots of single windows (Linux only for now)"
+description = { en = "Command-line tool that takes screenshots of single windows into a folder the capture program shows. Working version, only lightly tested; Linux only for now (Windows follows); a whole screen only with --full-screen; started by a person, never by an AI process.", de = "Kommandozeilenwerkzeug, das Bildschirmfotos einzelner Fenster in einen Ordner legt, den das Programm capture zeigt. Arbeitsversion, nur leicht getestet; vorerst nur für Linux (Windows folgt); ein ganzer Bildschirm nur mit --full-screen; wird von einem Menschen gestartet, nie von einem KI-Prozess." }
+repo = "FreeSynergy-Net/fs-tool-capture"
+tag = "v0.0.6"
+asset = "fs-tool-capture-{version}-1.x86_64.rpm"
+format = "rpm"
+kind = "component"
+maker = "FreeSynergy"
+
+[[package]]
 id = "fs-module-recipe"
 name = "FreeSynergy.Recipe module"
 summary = "Recipes"
