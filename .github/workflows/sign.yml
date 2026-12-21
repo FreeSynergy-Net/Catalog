@@ -39,8 +39,10 @@ jobs:
       - uses: FreeSynergy-Net/fs-tool-release/actions/setup-rust@99dc853c94d5c0392ea18e8859e66edda59503bb
         with:
           working-directory: tool
+          cache: "false"
       - name: Build fs-blueprint
-        run: cargo build --release --locked -p fs-blueprint --manifest-path tool/Cargo.toml
+        working-directory: tool
+        run: cargo build --release --locked -p fs-blueprint
       - name: Generate
         env:
           GH_TOKEN: ${{ github.token }}

@@ -4,3 +4,6 @@
 - [ ] 21.12. `uses` (which kinds of another module a package works with, for example the vault) is a hand-written table in the packages file; derive it from the package's own description once that declares it (define once)
 - [ ] 21.12. `gen_catalog.py` reads only `catalog/types.bin`; a package whose types live elsewhere is "not declared" until its file moves or the path becomes data
 - [x] 22.12. the Catalog workflow must provide the fs-blueprint binary before gen_catalog runs (job `generate` builds it from a pinned fs-tool-release commit, no secret there; bump the pin by a reviewed PR; the first real run is the proof)
+- [ ] 22.12. The sign job checks the shape of the downloaded files before signing: the XML parses, only catalog.xml and catalog.drafts/ regular files, no symlinks (re-check with the Python schema checker, no Rust build)
+- [ ] 22.12. The hash of the generate job covers the drafts too, and the workflow comment says "transport check" (the hash is written by the same job as the file, so it is not a trust boundary)
+- [ ] 22.12. The release note says what the catalog signature means: made by our pipeline from packages.toml at commit X; it does not mean a person checked the content
