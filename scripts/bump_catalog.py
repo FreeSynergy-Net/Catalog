@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Raises `tag` in packages.toml to the newest PUBLISHED, COMPLETE release of each program (pull, no cross-repo token).
 
-Complete = SHA256SUMS.txt (+ .asc, cryptographically verified against the pinned project key; only repos under FreeSynergy-Net/), every file it lists and the `.asc` of each, and the package's own asset.
+Complete = SHA256SUMS.txt (+ .asc, cryptographically verified against the pinned project key; only repos under FreeSynergy-Net/), every file it lists and the `.asc` of each, every file of the package's `required_assets` (the other platforms' legs), and the package's own asset.
 Drafts (invisible to the API without write rights anyway), incomplete releases and API trouble are skipped with a
 ::warning:: - this script never fails a run for them. Never lowers a tag; unchanged state writes nothing.
 Exit 0 always; prints `changed` when packages.toml was edited. Read only, via `gh api` (token only lifts the rate limit).
@@ -92,6 +92,15 @@ def complete(p, release):
     wanted = p["asset"].format(version=release["tag_name"].lstrip("v"))
     if wanted not in listed:
         return f"{wanted} not in SHA256SUMS.txt"
+    version = release["tag_name"].lstrip("v")
+    # The legs of the other platforms (`required_assets` of the package, data of packages.toml): a release whose Windows files are missing is
+    # not complete, however clean its list of the files it has (starter 0.15.0 came out without them and was named the newest).
+    for pattern in p.get("required_assets", []):
+        need = pattern.format(version=version)
+        if need not in listed:
+            return f"{need} (a required platform file) is not in SHA256SUMS.txt"
+        if need not in names or need + ".asc" not in names:
+            return f"{need} (a required platform file) or its .asc is not attached"
     for f in listed:
         if f not in names:
             return f"{f} is listed but not attached"

@@ -93,6 +93,9 @@ def validate(p, caps=None, schema=1):
         c.err("format", "must be `tar.gz` (default) or `rpm`")
     elif fmt == "rpm" and not (is_str(p.get("asset")) and p["asset"].endswith((".noarch.rpm", ".x86_64.rpm"))):
         c.err("format", "`rpm` as main file needs `asset` ending in `.noarch.rpm` or `.x86_64.rpm` (the other machines' rpm of the SAME package come by themselves)")
+    required = p.get("required_assets", [])
+    if not (isinstance(required, list) and all(is_str(a) and "{version}" in a and "/" not in a and not CONTROL.search(a) for a in required)):
+        c.err("required_assets", "must be a list of file names, each with `{version}` and no `/` (the files of the other platforms a release must hold to count as complete)")
     offers = p.get("requires_offers", [])
     if not (isinstance(offers, list) and all(is_str(o) and re.match(r"^[a-z0-9][a-z0-9-]*$", o) and o != p.get("id") for o in offers)):
         c.err("requires_offers", "must be a list of other offer ids (lower-case letters, digits, `-`)")

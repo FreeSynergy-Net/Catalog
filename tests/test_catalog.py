@@ -85,6 +85,26 @@ class BumpTest(unittest.TestCase):
                 mock.patch.object(bump, "signed_by_project", lambda *_: True):
             self.assertIn(".asc is missing", bump.complete(PKG, rel))
 
+    def test_a_release_without_a_required_platform_file_is_not_complete(self):
+        pkg = {**PKG, "required_assets": ["fs-x-{version}-windows-x86_64.zip"]}
+        win = "fs-x-0.0.4-windows-x86_64.zip"
+        listing = lambda url: (sums("v0.0.4") + f"{'b' * 64}  {win}\n".encode()) if url.endswith("SHA256SUMS.txt") else b"sig"
+        without = release("v0.0.4")
+        with_zip = release("v0.0.4", extra=[win, win + ".asc"])
+        with mock.patch.object(bump, "fetch", listing), mock.patch.object(bump, "signed_by_project", lambda *_: True):
+            self.assertIn("required platform file", bump.complete(pkg, without))
+            self.assertIsNone(bump.complete(pkg, with_zip))
+            listed_not_attached = release("v0.0.4", extra=[win])
+            self.assertIn(".asc is not attached", bump.complete(pkg, listed_not_attached))
+        # the list of the release does not name it: not complete either, even if attached
+        with mock.patch.object(bump, "fetch", lambda url: sums("v0.0.4") if url.endswith("SHA256SUMS.txt") else b"sig"), \
+                mock.patch.object(bump, "signed_by_project", lambda *_: True):
+            self.assertIn("not in SHA256SUMS.txt", bump.complete(pkg, with_zip))
+        # a package without the key counts as before
+        with mock.patch.object(bump, "fetch", lambda url: sums("v0.0.4") if url.endswith("SHA256SUMS.txt") else b"sig"), \
+                mock.patch.object(bump, "signed_by_project", lambda *_: True):
+            self.assertIsNone(bump.complete(PKG, without))
+
     def test_bad_signature_not_taken(self):
         text, _ = self.run_bump([release("v0.0.3")], sig_ok=False)
         self.assertEqual(text, TOML)

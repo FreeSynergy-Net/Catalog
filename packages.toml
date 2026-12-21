@@ -221,6 +221,8 @@ description = { en = "The starter: it starts FreeSynergy programs and the module
 repo = "FreeSynergy-Net/fs-kernel-starter"
 tag = "v0.15.0"
 asset = "fs-starter-{version}-1.x86_64.rpm"
+# the Windows legs of the release: a starter release without them is not complete (22.12.: 0.15.0 came out without and was named the newest)
+required_assets = ["fs-starter-{version}-windows-x86_64-setup.exe", "fs-starter-{version}-windows-x86_64.msi", "fs-starter-{version}-windows-x86_64.zip"]
 format = "rpm"
 kind = "component"
 maker = "FreeSynergy"

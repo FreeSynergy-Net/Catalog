@@ -2,6 +2,7 @@
 
 ## Unreleased (vault-facts generator)
 
+- Added (additive, working version, only lightly tested, may change): `required_assets` per package in packages.toml (optional list of file names with `{version}`): the bump takes a release only when SHA256SUMS.txt lists each of them and each is attached with its `.asc` (the files of the other platforms; starter 0.15.0 came out without its Windows files and was named the newest). The starter row names its three Windows files. Written with AI help, Claude Sonnet 5.5 (c7).
 - `sign.yml`: new job `generate` (no secret, contents: read) builds `fs-blueprint` from a PINNED commit of fs-tool-release (9e7de9d0), runs the generator with `FS_BLUEPRINT` and hands `catalog.xml` (+ drafts) with a SHA-256 to the job `sign` as an artifact; `sign` checks the hash, signs and commits as before. Foreign code never runs in the job that holds the signing secrets.
 - Test fix: `tests/support.py` `build` now mocks `repo_binary` (no types.bin) so the unit tests never call `gh`.
 - Working version, only lightly tested, may change (AI-written, Claude Sonnet 5.5, c3). `gen_catalog.py` derives the declared fields of a component from the package's own `catalog/types.bin` at its tag (the canonical TypeRegistry file, read by `fs-blueprint types-fields`, command named by `FS_BLUEPRINT`; `declared_fields`) and writes them as `fs:fields.<KindName>` = `name:basic,...` (the kind is the name of the type description, e.g. `Mail`); a `uses` table in the packages file writes `fs:uses.<module>`. Entries without the file are unchanged ("not declared").
