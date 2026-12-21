@@ -7,3 +7,5 @@
 - [ ] 22.12. The sign job checks the shape of the downloaded files before signing: the XML parses, only catalog.xml and catalog.drafts/ regular files, no symlinks (re-check with the Python schema checker, no Rust build)
 - [ ] 22.12. The hash of the generate job covers the drafts too, and the workflow comment says "transport check" (the hash is written by the same job as the file, so it is not a trust boundary)
 - [ ] 22.12. The release note says what the catalog signature means: made by our pipeline from packages.toml at commit X; it does not mean a person checked the content
+- [ ] 21.12. Catalog package reference for the module catalog · The module catalog should offer package references; the work is finished on a branch and waits for the module catalog to land.
+- [ ] 21.12. Catalog requires list r2 waits for starter 0.11.0 · The requires-list change lands only after starter 0.11.0 is released, served and listed. (started)
