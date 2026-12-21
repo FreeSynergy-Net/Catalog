@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<components version="1.0" origin="freesynergy" fs-serial="1797859869" fs-expires="1800883869">
+<components version="1.0" origin="freesynergy" fs-serial="1797861850" fs-expires="1800885850">
   <component type="desktop-application">
     <id>fs-installer</id>
     <name>Installer</name>
@@ -762,6 +762,36 @@
       <value key="fs:kind">component</value>
       <value key="fs:format">rpm</value>
       <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-capture/releases/download/v0.0.9/fs-module-capture-0.0.9-1.x86_64.rpm.asc</value>
+      <value key="fs:maker">FreeSynergy</value>
+    </custom>
+  </component>
+  <component type="addon">
+    <id>fs-tool-capture</id>
+    <name>Capture tool</name>
+    <summary>Screenshots of single windows (Linux only for now)</summary>
+    <description xml:lang="en"><p>Command-line tool that takes screenshots of single windows into a folder the capture program shows. Working version, only lightly tested; Linux only for now (Windows follows); a whole screen only with --full-screen; started by a person, never by an AI process.</p></description>
+    <description xml:lang="de"><p>Kommandozeilenwerkzeug, das Bildschirmfotos einzelner Fenster in einen Ordner legt, den das Programm capture zeigt. Arbeitsversion, nur leicht getestet; vorerst nur für Linux (Windows folgt); ein ganzer Bildschirm nur mit --full-screen; wird von einem Menschen gestartet, nie von einem KI-Prozess.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-tool-capture</url>
+    <releases>
+      <release version="0.0.6" date="2026-12-21">
+        <artifacts>
+          <artifact type="binary" platform="x86_64-linux-gnu">
+            <location>https://github.com/FreeSynergy-Net/fs-tool-capture/releases/download/v0.0.6/fs-tool-capture-0.0.6-1.x86_64.rpm</location>
+            <checksum type="sha256">e552e4a79e309e870987b65766985e5caa2c2a516d27d1205a1ef8bbedc847e3</checksum>
+            <size type="download">1356860</size>
+          </artifact>
+          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-tool-capture/releases/download/v0.0.6/fs-tool-capture_0.0.6-1_amd64.deb.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-tool-capture/releases/download/v0.0.6/fs-tool-capture_0.0.6-1_amd64.deb</location>
+            <checksum type="sha256">009e636429781f81af920366a35a6d6296633a53d5e1cb6b2f8bca872cc8bdeb</checksum>
+            <size type="download">1247292</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-tool-capture/releases/download/v0.0.6/fs-tool-capture-0.0.6-1.x86_64.rpm.asc</value>
       <value key="fs:maker">FreeSynergy</value>
     </custom>
   </component>
