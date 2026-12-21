@@ -270,7 +270,7 @@ name = "FreeSynergy.Packages module"
 summary = "Installing, updating and removing packages"
 description = { en = "The packages module: Installing, updating and removing packages. Programs use it through the starter.", de = "Das Modul packages: Pakete installieren, aktualisieren und entfernen. Programme nutzen es über den Starter." }
 repo = "FreeSynergy-Net/fs-module-packages"
-tag = "v0.4.0"
+tag = "v0.4.1"
 asset = "fs-module-packages-{version}-1.x86_64.rpm"
 format = "rpm"
 kind = "component"
