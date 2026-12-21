@@ -64,6 +64,56 @@ def repo_file(repo, ref, path):
     raise Transient(f"{repo} {ref}: {path} could not be read: {done.stderr.strip()}")
 
 
+def repo_binary(repo, ref, path, target):
+    """Write the bytes of one file of a public repository at a tag to `target` (a file under the working folder, never /tmp). True when written,
+    False when the tag has no such file. Any other failure is `Transient`."""
+    with open(target, "wb") as handle:
+        done = subprocess.run(["gh", "api", "-H", "Accept: application/vnd.github.raw", f"repos/{repo}/contents/{path}?ref={ref}"], stdout=handle, stderr=subprocess.PIPE)
+    message = done.stderr.decode(errors="replace")
+    if done.returncode == 0:
+        return True
+    os.remove(target)
+    if "404" in message or "Not Found" in message:
+        return False
+    raise Transient(f"{repo} {ref}: {path} could not be read: {message.strip()}")
+
+
+def types_fields_lines(file):
+    """The lines `<KindName>TAB<field>:<basic word>` of `fs-blueprint types-fields FILE` (the command is named by FS_BLUEPRINT, default
+    `fs-blueprint`); None when the command is not available or refuses the file."""
+    command = os.environ.get("FS_BLUEPRINT", "fs-blueprint")
+    try:
+        done = subprocess.run([command, "types-fields", file], capture_output=True, text=True)
+    except OSError as why:
+        print(f"::warning title=catalog::{command} is not available: {why}")
+        return None
+    if done.returncode != 0:
+        print(f"::warning title=catalog::{command} types-fields {file} failed: {done.stderr.strip()}")
+        return None
+    return done.stdout.splitlines()
+
+
+def declared_fields(p):
+    """`{KindName: [(name, basic)]}` from the package's own `catalog/types.bin` at its tag (the canonical TypeRegistry file), read by
+    `fs-blueprint types-fields`: the fields of the kinds the package brings, in declared order. `{}` when the tag has no such file or the
+    command is not available (not declared)."""
+    target = f"types-{p['id']}.bin"
+    if not repo_binary(p["repo"], p["tag"], "catalog/types.bin", target):
+        return {}
+    try:
+        lines = types_fields_lines(target)
+    finally:
+        if os.path.exists(target):
+            os.remove(target)
+    out = {}
+    for line in lines or []:
+        kind, _, field = line.partition("\t")
+        name, _, basic = field.partition(":")
+        if kind and name and basic and (name, basic) not in out.setdefault(kind, []):
+            out[kind].append((name, basic))
+    return {k: v for k, v in out.items() if v}
+
+
 def _pascal(word):
     return "".join(w[:1].upper() + w[1:] for w in word.split("-"))
 
@@ -234,7 +284,7 @@ def entry(p):
         </artifacts>
       </release>{older}
     </releases>
-    <custom>{schema.custom_values(p, kind, main_format, sig['browser_download_url'])}
+    <custom>{schema.custom_values(dict(p, declared_fields=declared_fields(p)) if kind == 'component' else p, kind, main_format, sig['browser_download_url'])}
     </custom>
   </component>"""
     try:
