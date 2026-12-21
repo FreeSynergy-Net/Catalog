@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<components version="1.0" origin="freesynergy" fs-serial="1797830599" fs-expires="1800854599">
+<components version="1.0" origin="freesynergy" fs-serial="1797844275" fs-expires="1800868275">
   <component type="desktop-application">
     <id>fs-installer</id>
     <name>Installer</name>
@@ -457,6 +457,10 @@
       <value key="fs:format">rpm</value>
       <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-catalog/releases/download/v0.10.2/fs-module-catalog-0.10.2-1.x86_64.rpm.asc</value>
       <value key="fs:maker">FreeSynergy</value>
+      <value key="fs:fields.CatalogEntry">label:text,summary:text,description:multilineText,version:text,source:text,package:reference</value>
+      <value key="fs:fields.CatalogSchedule">state:choice,frequency:choice,interval:integer,next:dateTime</value>
+      <value key="fs:fields.CatalogSource">label:text,url:text,state:flag,reference:flag,reading:choice,why:choice,reader:choice,next:dateTime</value>
+      <value key="fs:fields.SoftwareOffer">parent:reference,part:text,name:text,title:text,order:text,source:text,serial:integer,catalog:text,vouched:text,version:text,date:text,development:text,target:text,digest:text,size:integer,installedSize:integer,signatureKind:text,signatureUrl:text,destination:text,url:text,compare:text,value:text,package:reference</value>
     </custom>
   </component>
   <component type="addon">
@@ -490,6 +494,7 @@
       <value key="fs:format">rpm</value>
       <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-event/releases/download/v0.5.1/fs-module-event-0.5.1-1.x86_64.rpm.asc</value>
       <value key="fs:maker">FreeSynergy</value>
+      <value key="fs:fields.Event">title:text,start:dateTime,end:dateTime,allDay:flag,zone:text,location:text,note:multilineText,calendar:text</value>
     </custom>
   </component>
   <component type="addon">
@@ -523,6 +528,12 @@
       <value key="fs:format">rpm</value>
       <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-group/releases/download/v0.4.1/fs-module-group-0.4.1-1.x86_64.rpm.asc</value>
       <value key="fs:maker">FreeSynergy</value>
+      <value key="fs:fields.EffectiveMember">person:text,who:reference,origin:choice,direct:reference,from:reference,inherited:integer</value>
+      <value key="fs:fields.Group">name:text,kind:text,description:multilineText,created:dateTime,members:integer,state:choice</value>
+      <value key="fs:fields.Invitation">group:reference,who:reference,role:choice,state:choice,revision:integer,expires:dateTime,invitedBy:reference,sent:dateTime,answered:dateTime</value>
+      <value key="fs:fields.Membership">person:text,who:reference,role:choice,since:dateTime,until:dateTime</value>
+      <value key="fs:fields.Nesting">child:reference,parent:reference,mode:text,revision:integer,linked:dateTime,linkedBy:reference,approvedBy:reference</value>
+      <value key="fs:fields.NestingRequest">child:reference,parent:reference,kind:choice,mode:text,from:text,asked:choice,state:choice,revision:integer,requestedBy:reference,requested:dateTime,answeredBy:reference,answered:dateTime</value>
     </custom>
   </component>
   <component type="addon">
@@ -553,6 +564,8 @@
       <value key="fs:format">rpm</value>
       <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-packages/releases/download/v0.3.0/fs-module-packages-0.3.0-1.x86_64.rpm.asc</value>
       <value key="fs:maker">FreeSynergy</value>
+      <value key="fs:fields.Package">label:text,version:text,state:text,system:text,with:text,reason:text</value>
+      <value key="fs:fields.PackageJob">label:text,command:text,state:text,reason:text,with:text</value>
     </custom>
   </component>
   <component type="addon">
@@ -583,6 +596,8 @@
       <value key="fs:format">rpm</value>
       <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-person/releases/download/v0.7.2/fs-module-person-0.7.2-1.x86_64.rpm.asc</value>
       <value key="fs:maker">FreeSynergy</value>
+      <value key="fs:fields.Person">name:name</value>
+      <value key="fs:fields.Profile">uid:text,kind:choice,language:language,prodId:text,created:dateTime,updated:dateTime,members:reference,relatedTo:reference,name:name,nicknames:text,organizations:text,titles:text,grammaticalGender:choice,pronouns:text,emails:email,onlineServices:link,phones:phone,preferredLanguages:language,calendars:link,schedulingAddresses:link,addresses:address,cryptoKeys:link,directories:link,links:link,media:image,anniversaries:date,keywords:keywords,notes:multilineText,personalInfo:text,describes:reference</value>
     </custom>
   </component>
   <component type="addon">
@@ -616,6 +631,7 @@
       <value key="fs:format">rpm</value>
       <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-planning/releases/download/v0.7.2/fs-module-planning-0.7.2-1.x86_64.rpm.asc</value>
       <value key="fs:maker">FreeSynergy</value>
+      <value key="fs:fields.Task">title:text,description:multilineText,due:dateTime,priority:integer,percentComplete:integer,estimatedDuration:duration,progress:choice,keywords:keywords,color:color,timeZone:text,assignee:reference</value>
     </custom>
   </component>
   <component type="addon">
@@ -682,6 +698,7 @@
       <value key="fs:format">rpm</value>
       <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-files/releases/download/v0.2.0/fs-module-files-0.2.0-1.x86_64.rpm.asc</value>
       <value key="fs:maker">FreeSynergy</value>
+      <value key="fs:fields.Entry">name:text,kind:choice,size:integer,modified:dateTime,type:text,id:text,state:choice</value>
     </custom>
   </component>
   <component type="addon">
@@ -1331,6 +1348,8 @@
       <value key="fs:format">rpm</value>
       <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-workflow/releases/download/v0.0.3/fs-module-workflow-0.0.3-1.x86_64.rpm.asc</value>
       <value key="fs:maker">FreeSynergy</value>
+      <value key="fs:fields.Step">step:text,position:integer,kindWord:key,column:choice,actorType:key,gate:key,botSeat:key,description:multilineText,call:text</value>
+      <value key="fs:fields.Workflow">name:key,title:text,summary:multilineText,aliases:key,stepCount:integer,foreignCount:integer</value>
     </custom>
   </component>
   <component type="addon">
