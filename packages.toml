@@ -18,6 +18,9 @@ tag = "v0.0.4"
 asset = "fs-installer-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "program"
+maker = "FreeSynergy"
+icon = "https://raw.githubusercontent.com/FreeSynergy-Net/Catalog/main/icons/fs-packages.png"
+icon_sha256 = "e0b6d62a073bd802b7636d20d508f3c81ef13ce6638f16fbfef253553aa25071"
 
 [[package]]
 id = "fs-people"
@@ -30,6 +33,9 @@ tag = "v0.0.20"
 asset = "fs-people-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "program"
+maker = "FreeSynergy"
+icon = "https://raw.githubusercontent.com/FreeSynergy-Net/Catalog/main/icons/fs-people.png"
+icon_sha256 = "fffdb907f0d04b5f8aa80e702c3171418ff31113e215af1b9e44054a76a3422c"
 requires_offers = ["fs-module-person", "fs-frontend-people-people-manager"]
 
 [[package]]
@@ -43,6 +49,9 @@ tag = "v0.0.7"
 asset = "fs-groups-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "program"
+maker = "FreeSynergy"
+icon = "https://raw.githubusercontent.com/FreeSynergy-Net/Catalog/main/icons/fs-groups.png"
+icon_sha256 = "d897dbdc12dbde6571c632089aacbf532760fda6ff50adc4b957921910e53b61"
 requires_offers = ["fs-module-group", "fs-module-person", "fs-frontend-groups-groups-manager"]
 
 [[package]]
@@ -56,6 +65,9 @@ tag = "v0.0.10"
 asset = "fs-calendars-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "program"
+maker = "FreeSynergy"
+icon = "https://raw.githubusercontent.com/FreeSynergy-Net/Catalog/main/icons/fs-calendars.png"
+icon_sha256 = "6ab1dd34d9ddf9cf6e32066645221d070662f8e1e16ceecf3aa8384e6166445f"
 requires_offers = ["fs-module-event", "fs-module-person", "fs-frontend-calendars-calendar"]
 
 [[package]]
@@ -69,6 +81,9 @@ tag = "v0.0.22"
 asset = "fs-tasks-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "program"
+maker = "FreeSynergy"
+icon = "https://raw.githubusercontent.com/FreeSynergy-Net/Catalog/main/icons/fs-tasks.png"
+icon_sha256 = "c49b372c7916ffbf5193e0ed6f2fc3117263ba377f63d17d45b6a85fb28c6327"
 requires_offers = ["fs-module-planning", "fs-frontend-tasks-board"]
 
 [[package]]
@@ -82,6 +97,7 @@ tag = "v0.0.5"
 asset = "fs-settings-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "program"
+maker = "FreeSynergy"
 requires_offers = ["fs-module-settings", "fs-frontend-settings-settings"]
 
 [[package]]
@@ -95,6 +111,9 @@ tag = "v0.0.13"
 asset = "fs-files-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "program"
+maker = "FreeSynergy"
+icon = "https://raw.githubusercontent.com/FreeSynergy-Net/Catalog/main/icons/fs-files.png"
+icon_sha256 = "ad9d1e4f1e76b95d5e7ecab645d48132ed86a90481d6f3dafcfc7200eda75583"
 requires_offers = ["fs-module-files", "fs-frontend-files-files-manager"]
 
 [[package]]
@@ -108,6 +127,9 @@ tag = "v0.0.7"
 asset = "fs-data-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "program"
+maker = "FreeSynergy"
+icon = "https://raw.githubusercontent.com/FreeSynergy-Net/Catalog/main/icons/fs-data.png"
+icon_sha256 = "b9a8968c0b763a3ed130b1becc188f0fc4a681c9faeb540f4df26be0c2201e6e"
 requires_offers = ["fs-module-table", "fs-frontend-data-data-table"]
 
 [[package]]
@@ -121,6 +143,7 @@ tag = "v0.0.5"
 asset = "fs-capture-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "program"
+maker = "FreeSynergy"
 requires_offers = ["fs-module-capture", "fs-frontend-capture-capture-tiles"]
 
 [[package]]
@@ -134,6 +157,7 @@ tag = "v0.0.1"
 asset = "fs-recipes-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "program"
+maker = "FreeSynergy"
 requires_offers = ["fs-module-recipe", "fs-frontend-recipes-recipes"]
 
 [[package]]
@@ -147,6 +171,9 @@ tag = "v0.0.4"
 asset = "fs-draw-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "program"
+maker = "FreeSynergy"
+icon = "https://raw.githubusercontent.com/FreeSynergy-Net/Catalog/main/icons/fs-draw.png"
+icon_sha256 = "7b0567e261d5b38025d73eaaa1475a7039044bc22bd9325fee46780bb7fae6b4"
 requires_offers = ["fs-module-drawing", "fs-frontend-draw-draw-canvas"]
 
 # A mirrored server (ADR 0077): the upstream version is the tag (`v26.11_2` = upstream 26.11_2, our build 1; a later build of it would be
@@ -196,6 +223,7 @@ tag = "v0.14.0"
 asset = "fs-starter-{version}-1.x86_64.rpm"
 format = "rpm"
 kind = "component"
+maker = "FreeSynergy"
 
 [[package]]
 id = "fs-module-catalog"
@@ -207,6 +235,7 @@ tag = "v0.10.2"
 asset = "fs-module-catalog-{version}-1.x86_64.rpm"
 format = "rpm"
 kind = "component"
+maker = "FreeSynergy"
 
 [[package]]
 id = "fs-module-event"
@@ -218,6 +247,7 @@ tag = "v0.5.1"
 asset = "fs-module-event-{version}-1.x86_64.rpm"
 format = "rpm"
 kind = "component"
+maker = "FreeSynergy"
 requires_offers = ["fs-module-person"]
 
 [[package]]
@@ -230,6 +260,7 @@ tag = "v0.4.1"
 asset = "fs-module-group-{version}-1.x86_64.rpm"
 format = "rpm"
 kind = "component"
+maker = "FreeSynergy"
 requires_offers = ["fs-module-person"]
 
 [[package]]
@@ -243,6 +274,7 @@ tag = "v0.3.0"
 asset = "fs-module-packages-{version}-1.x86_64.rpm"
 format = "rpm"
 kind = "component"
+maker = "FreeSynergy"
 
 [[package]]
 id = "fs-module-person"
@@ -254,6 +286,7 @@ tag = "v0.7.2"
 asset = "fs-module-person-{version}-1.x86_64.rpm"
 format = "rpm"
 kind = "component"
+maker = "FreeSynergy"
 
 [[package]]
 id = "fs-module-planning"
@@ -265,6 +298,7 @@ tag = "v0.7.2"
 asset = "fs-module-planning-{version}-1.x86_64.rpm"
 format = "rpm"
 kind = "component"
+maker = "FreeSynergy"
 requires_offers = ["fs-module-person"]
 
 [[package]]
@@ -277,6 +311,7 @@ tag = "v0.11.0"
 asset = "fs-module-settings-{version}-1.x86_64.rpm"
 format = "rpm"
 kind = "component"
+maker = "FreeSynergy"
 requires_offers = ["fs-module-person"]
 
 [[package]]
@@ -289,6 +324,7 @@ tag = "v0.2.0"
 asset = "fs-module-files-{version}-1.x86_64.rpm"
 format = "rpm"
 kind = "component"
+maker = "FreeSynergy"
 requires_offers = ["fs-module-person"]
 
 [[package]]
@@ -301,6 +337,7 @@ tag = "v0.0.4"
 asset = "fs-module-table-{version}-1.x86_64.rpm"
 format = "rpm"
 kind = "component"
+maker = "FreeSynergy"
 requires_offers = ["fs-module-person"]
 
 [[package]]
@@ -313,6 +350,7 @@ tag = "v0.0.7"
 asset = "fs-module-capture-{version}-1.x86_64.rpm"
 format = "rpm"
 kind = "component"
+maker = "FreeSynergy"
 
 [[package]]
 id = "fs-module-recipe"
@@ -324,6 +362,7 @@ tag = "v0.0.1"
 asset = "fs-module-recipe-{version}-1.x86_64.rpm"
 format = "rpm"
 kind = "component"
+maker = "FreeSynergy"
 
 [[package]]
 id = "fs-module-drawing"
@@ -335,6 +374,7 @@ tag = "v0.0.2"
 asset = "fs-module-drawing-{version}-1.x86_64.rpm"
 format = "rpm"
 kind = "component"
+maker = "FreeSynergy"
 
 [[package]]
 id = "fs-writers"
@@ -347,6 +387,7 @@ tag = "v0.0.2"
 asset = "fs-writers-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "program"
+maker = "FreeSynergy"
 requires_offers = ["fs-module-document", "fs-frontend-writers-documents-list", "fs-frontend-writers-documents-edit"]
 
 [[package]]
@@ -359,6 +400,7 @@ tag = "v0.0.1"
 asset = "fs-module-document-{version}-1.x86_64.rpm"
 format = "rpm"
 kind = "component"
+maker = "FreeSynergy"
 
 [[package]]
 id = "fs-frontend-writers-documents-list"
@@ -370,6 +412,7 @@ tag = "v0.0.2"
 asset = "fs-frontend-writers-documents-list-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "component"
+maker = "FreeSynergy"
 
 [[package]]
 id = "fs-frontend-writers-documents-edit"
@@ -381,6 +424,7 @@ tag = "v0.0.2"
 asset = "fs-frontend-writers-documents-edit-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "component"
+maker = "FreeSynergy"
 
 [[package]]
 id = "fs-frontend-installer-installer-manager"
@@ -392,6 +436,7 @@ tag = "v0.0.4"
 asset = "fs-frontend-installer-installer-manager-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "component"
+maker = "FreeSynergy"
 
 [[package]]
 id = "fs-frontend-people-people-manager"
@@ -403,6 +448,7 @@ tag = "v0.0.20"
 asset = "fs-frontend-people-people-manager-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "component"
+maker = "FreeSynergy"
 
 [[package]]
 id = "fs-frontend-people-people-cards"
@@ -414,6 +460,7 @@ tag = "v0.0.20"
 asset = "fs-frontend-people-people-cards-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "component"
+maker = "FreeSynergy"
 
 [[package]]
 id = "fs-frontend-groups-groups-manager"
@@ -425,6 +472,7 @@ tag = "v0.0.7"
 asset = "fs-frontend-groups-groups-manager-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "component"
+maker = "FreeSynergy"
 
 [[package]]
 id = "fs-frontend-calendars-calendar"
@@ -436,6 +484,7 @@ tag = "v0.0.10"
 asset = "fs-frontend-calendars-calendar-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "component"
+maker = "FreeSynergy"
 
 [[package]]
 id = "fs-frontend-tasks-board"
@@ -447,6 +496,7 @@ tag = "v0.0.22"
 asset = "fs-frontend-tasks-board-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "component"
+maker = "FreeSynergy"
 
 [[package]]
 id = "fs-frontend-settings-settings"
@@ -458,6 +508,7 @@ tag = "v0.0.5"
 asset = "fs-frontend-settings-settings-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "component"
+maker = "FreeSynergy"
 
 [[package]]
 id = "fs-frontend-files-files-manager"
@@ -469,6 +520,7 @@ tag = "v0.0.13"
 asset = "fs-frontend-files-files-manager-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "component"
+maker = "FreeSynergy"
 
 [[package]]
 id = "fs-frontend-data-data-table"
@@ -480,6 +532,7 @@ tag = "v0.0.7"
 asset = "fs-frontend-data-data-table-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "component"
+maker = "FreeSynergy"
 
 [[package]]
 id = "fs-frontend-capture-capture-tiles"
@@ -491,6 +544,7 @@ tag = "v0.0.5"
 asset = "fs-frontend-capture-capture-tiles-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "component"
+maker = "FreeSynergy"
 
 [[package]]
 id = "fs-frontend-recipes-recipes"
@@ -502,6 +556,7 @@ tag = "v0.0.1"
 asset = "fs-frontend-recipes-recipes-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "component"
+maker = "FreeSynergy"
 
 [[package]]
 id = "fs-frontend-draw-draw-canvas"
@@ -513,6 +568,7 @@ tag = "v0.0.4"
 asset = "fs-frontend-draw-draw-canvas-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "component"
+maker = "FreeSynergy"
 
 # NOT offered yet: `freesynergy-filesystem` (every rpm requires it; it is only in the rpm channel, with no GitHub release with a `.asc` and a
 # SHA256SUMS line, so the generator cannot list it). Retired legacy programs and their `-simple` parts are not listed.
