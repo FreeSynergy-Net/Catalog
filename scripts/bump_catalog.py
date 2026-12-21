@@ -96,7 +96,7 @@ def complete(p, release):
     # The legs of the other platforms (`required_assets` of the package, data of packages.toml): a release whose Windows files are missing is
     # not complete, however clean its list of the files it has (starter 0.15.0 came out without them and was named the newest).
     for pattern in p.get("required_assets", []):
-        need = pattern.format(version=version)
+        need = pattern.replace("{version}", version)
         if need not in listed:
             return f"{need} (a required platform file) is not in SHA256SUMS.txt"
         if need not in names or need + ".asc" not in names:
