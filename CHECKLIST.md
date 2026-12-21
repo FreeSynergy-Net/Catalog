@@ -3,4 +3,4 @@
 - [ ] 21.12. Catalog S1b · The second catalog step S1b is planned (requirements file) and waits
 - [ ] 21.12. `uses` (which kinds of another module a package works with, for example the vault) is a hand-written table in the packages file; derive it from the package's own description once that declares it (define once)
 - [ ] 21.12. `gen_catalog.py` reads only `catalog/types.bin`; a package whose types live elsewhere is "not declared" until its file moves or the path becomes data
-- [ ] 21.12. the Catalog workflow must provide the fs-blueprint binary (fetch the released tool) before gen_catalog runs
+- [x] 22.12. the Catalog workflow must provide the fs-blueprint binary before gen_catalog runs (job `generate` builds it from a pinned fs-tool-release commit, no secret there; bump the pin by a reviewed PR; the first real run is the proof)

@@ -17,14 +17,63 @@ permissions:
   issues: write
 concurrency: sign
 jobs:
-  sign:
+  # The generator needs the tool `fs-blueprint` (it reads catalog/types.bin of every package: `fs-blueprint types-fields`). Foreign
+  # code is built ONLY in this job, which holds no secret and no write right; the job `sign` takes the finished files from the artifact,
+  # checks them against the hash this job wrote, and signs them. The tool is built from a PINNED commit of fs-tool-release (change the
+  # pin only by a reviewed pull request); without the tool the generator declares nothing (fail closed, warning).
+  generate:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fetch the tool at its pinned commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: FreeSynergy-Net/fs-tool-release
+          ref: 9e7de9d0e8cd34fcb124b46abe01730bc14bf72d # fs-tool-release main with `fs-blueprint types-fields`
+          path: tool
+          persist-credentials: false
+      - uses: FreeSynergy-Net/fs-tool-release/actions/setup-rust@99dc853c94d5c0392ea18e8859e66edda59503bb
+        with:
+          working-directory: tool
+      - name: Build fs-blueprint
+        run: cargo build --release --locked -p fs-blueprint --manifest-path tool/Cargo.toml
       - name: Generate
         env:
           GH_TOKEN: ${{ github.token }}
+          FS_BLUEPRINT: ${{ github.workspace }}/tool/target/release/fs-blueprint
         run: python3 scripts/gen_catalog.py
+      - name: Hash and upload the generated files
+        run: |
+          set -euo pipefail
+          mkdir generated
+          cp catalog.xml generated/
+          if [ -e catalog.drafts ]; then cp -r catalog.drafts generated/; fi
+          (cd generated && sha256sum catalog.xml > catalog.xml.sha256)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: generated-catalog
+          path: generated
+          if-no-files-found: error
+  sign:
+    needs: generate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: generated-catalog
+          path: generated
+      - name: Take the generated files (checked against their hash)
+        run: |
+          set -euo pipefail
+          (cd generated && sha256sum -c catalog.xml.sha256)
+          cp generated/catalog.xml catalog.xml
+          if [ -e generated/catalog.drafts ]; then rm -rf catalog.drafts; cp -r generated/catalog.drafts catalog.drafts; fi
+          rm -rf generated
       # SK-3: ONE signing implementation, the fs-tool-release action sign-files (purpose `catalog`, written as the hashed non-critical
       # notation purpose@freesynergy.net=catalog). The action signs every file of a directory: catalog.xml is staged alone.
       - name: Stage catalog.xml for signing
