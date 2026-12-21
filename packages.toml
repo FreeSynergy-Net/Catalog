@@ -570,5 +570,67 @@ format = "rpm"
 kind = "component"
 maker = "FreeSynergy"
 
+[[package]]
+id = "fs-surveys"
+stage = { en = "Working version", de = "Arbeitsversion" }
+name = "FreeSynergy.Surveys"
+summary = "Surveys"
+description = { en = "Surveys: list and look at surveys.", de = "Umfragen: Umfragen auflisten und ansehen." }
+repo = "FreeSynergy-Net/fs-surveys"
+tag = "v0.0.4"
+asset = "fs-surveys-{version}-1.noarch.rpm"
+format = "rpm"
+kind = "program"
+maker = "FreeSynergy"
+requires_offers = ["fs-module-survey", "fs-frontend-surveys-surveys-list"]
+
+[[package]]
+id = "fs-frontend-surveys-surveys-list"
+name = "FreeSynergy.Surveys: list window"
+summary = "Window of Surveys that lists the surveys"
+description = { en = "Window of Surveys that lists the surveys.", de = "Fenster von Surveys, das die Umfragen auflistet." }
+repo = "FreeSynergy-Net/fs-surveys"
+tag = "v0.0.4"
+asset = "fs-frontend-surveys-surveys-list-{version}-1.noarch.rpm"
+format = "rpm"
+kind = "component"
+maker = "FreeSynergy"
+
+[[package]]
+id = "fs-module-survey"
+name = "FreeSynergy.Survey module"
+summary = "Surveys and their answers"
+description = { en = "The survey module: surveys and their answers. Programs use it through the starter.", de = "Das Modul survey: Umfragen und ihre Antworten. Programme nutzen es über den Starter." }
+repo = "FreeSynergy-Net/fs-module-survey"
+tag = "v0.0.2"
+asset = "fs-module-survey-{version}-1.x86_64.rpm"
+format = "rpm"
+kind = "component"
+maker = "FreeSynergy"
+
+[[package]]
+id = "fs-module-workflow"
+name = "FreeSynergy.Workflow module"
+summary = "Workflows as data"
+description = { en = "The workflow module: workflows as data, with their steps. Programs use it through the starter.", de = "Das Modul workflow: Arbeitsabläufe als Daten, mit ihren Schritten. Programme nutzen es über den Starter." }
+repo = "FreeSynergy-Net/fs-module-workflow"
+tag = "v0.0.3"
+asset = "fs-module-workflow-{version}-1.x86_64.rpm"
+format = "rpm"
+kind = "component"
+maker = "FreeSynergy"
+
+[[package]]
+id = "fs-frontend-installer-installer-simple"
+name = "FreeSynergy.Installer: simple window"
+summary = "Simple window of the installer: offers by name"
+description = { en = "Simple window of the installer: the offers by name with the chosen one beside it.", de = "Einfaches Fenster des Installers: die Angebote nach Namen, daneben das gewählte." }
+repo = "FreeSynergy-Net/fs-installer"
+tag = "v0.0.4"
+asset = "fs-frontend-installer-installer-simple-{version}-1.noarch.rpm"
+format = "rpm"
+kind = "component"
+maker = "FreeSynergy"
+
 # NOT offered yet: `freesynergy-filesystem` (every rpm requires it; it is only in the rpm channel, with no GitHub release with a `.asc` and a
 # SHA256SUMS line, so the generator cannot list it). Retired legacy programs and their `-simple` parts are not listed.
