@@ -113,7 +113,9 @@ jobs:
           git config user.name "FreeSynergy Release"
           git config user.email "support@freesynergy.net"
           git add catalog.xml catalog.xml.asc catalog.drafts
-          git commit -m "chore: refresh and sign catalog.xml"
+          # The release note of this signature (the commit message): what the signature means and what it does not.
+          src=$(git rev-parse HEAD)
+          git commit -m "chore: refresh and sign catalog.xml" -m "Made by the FreeSynergy sign pipeline from packages.toml at commit ${src}. The signature says the catalog came from this pipeline; it does NOT say that a person checked the content of the listed packages."
           # bump may have pushed packages.toml meanwhile: rebase onto it and try again; still failing = red run
           for i in 1 2 3; do
             git push && exit 0

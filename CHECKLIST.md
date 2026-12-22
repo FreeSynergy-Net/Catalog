@@ -6,4 +6,4 @@
 - [x] 22.12. the Catalog workflow must provide the fs-blueprint binary before gen_catalog runs (job `generate` builds it from a pinned fs-tool-release commit, no secret there; bump the pin by a reviewed PR; the first real run is the proof)
 - [x] 22.12. The sign job checks the shape of the downloaded files before signing: the XML parses, only catalog.xml and catalog.drafts/ regular files, no symlinks (re-check with the Python schema checker, no Rust build)
 - [x] 22.12. The hash of the generate job covers the drafts too, and the workflow comment says "transport check" (the hash is written by the same job as the file, so it is not a trust boundary)
-- [ ] 22.12. The release note says what the catalog signature means: made by our pipeline from packages.toml at commit X; it does not mean a person checked the content
+- [x] 22.12. The release note says what the catalog signature means: made by our pipeline from packages.toml at commit X; it does not mean a person checked the content
