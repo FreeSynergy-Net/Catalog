@@ -3,6 +3,7 @@
 ## Unreleased (unreviewed/catalog-sign-shape)
 
 - `sign.yml`, job `sign`: before the hash check, `scripts/check_generated_shape.py` (new, tested in `tests/test_shape.py`) checks the downloaded artifact: only `catalog.xml`, `catalog.xml.sha256` and `catalog.drafts`; regular files only, no symlink or special file; `catalog.xml` has no DOCTYPE/ENTITY and parses. Any problem fails the job before anything is copied or signed. The script is also in the `paths` trigger of `sign.yml` and the `py_compile` list of `test.yml` (AI-written, Claude Sonnet 5.5, c3).
+- `sign.yml`: the hash of the job `generate` now covers `catalog.drafts` too (every regular file of the artifact), and the workflow says plainly that it is a "transport check", not a trust boundary (the same job writes file and hash). The job `sign` also checks that the hash lists exactly the files that are present.
 
 ## Unreleased (vault-facts generator)
 

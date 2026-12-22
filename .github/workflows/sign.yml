@@ -48,13 +48,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           FS_BLUEPRINT: ${{ github.workspace }}/tool/target/release/fs-blueprint
         run: python3 scripts/gen_catalog.py
-      - name: Hash and upload the generated files
+      # TRANSPORT CHECK only: this hash is written by the same job that made the files, so it is NOT a trust boundary (whoever
+      # controls this job controls file and hash). It catches damage on the way to the job `sign`; the shape check there and
+      # the reviewed pins are what limit this job. It covers catalog.xml AND every file of catalog.drafts.
+      - name: Hash (transport check) and upload the generated files
         run: |
           set -euo pipefail
           mkdir generated
           cp catalog.xml generated/
           if [ -e catalog.drafts ]; then cp -r catalog.drafts generated/; fi
-          (cd generated && sha256sum catalog.xml > catalog.xml.sha256)
+          (cd generated && find . -type f ! -name catalog.xml.sha256 -print0 | sort -z | xargs -0 sha256sum > catalog.xml.sha256)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: generated-catalog
@@ -77,6 +80,10 @@ jobs:
           # read from the checked-out repository of this run, never from the artifact.
           python3 -I scripts/check_generated_shape.py generated
           (cd generated && sha256sum -c catalog.xml.sha256)
+          # the hash must list exactly the files that are there (catalog.xml, the drafts, nothing else)
+          (cd generated && find . -type f ! -name catalog.xml.sha256 | sort) > listed-files.txt
+          sed 's/^[0-9a-f]*[ *]*//' generated/catalog.xml.sha256 | sort | diff - listed-files.txt
+          rm listed-files.txt
           cp generated/catalog.xml catalog.xml
           if [ -e generated/catalog.drafts ]; then rm -rf catalog.drafts; cp -r generated/catalog.drafts catalog.drafts; fi
           rm -rf generated
