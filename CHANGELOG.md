@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (fs-workflows offers)
+
+- `packages.toml`: the offers `fs-workflows` (program, working version) and `fs-frontend-workflows-workflows` (its window) at tag v0.0.2 of fs-workflows; `requires_offers` = the module `fs-module-workflow` (its rpm needs `fs-module-workflow >= 0.3.0`) and the window. No icon yet (card). AI-assisted by Claude Sonnet 5.5.
+
 ## Unreleased (unreviewed/catalog-sign-shape)
 
 - `sign.yml`, job `sign`: before the hash check, `scripts/check_generated_shape.py` (new, tested in `tests/test_shape.py`) checks the downloaded artifact: only `catalog.xml`, `catalog.xml.sha256` and `catalog.drafts`; regular files only, no symlink or special file; `catalog.xml` has no DOCTYPE/ENTITY and parses. Any problem fails the job before anything is copied or signed. The script is also in the `paths` trigger of `sign.yml` and the `py_compile` list of `test.yml` (AI-written, Claude Sonnet 5.5, c3).
