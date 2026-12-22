@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (unreviewed/catalog-sign-shape)
+
+- `sign.yml`, job `sign`: before the hash check, `scripts/check_generated_shape.py` (new, tested in `tests/test_shape.py`) checks the downloaded artifact: only `catalog.xml`, `catalog.xml.sha256` and `catalog.drafts`; regular files only, no symlink or special file; `catalog.xml` has no DOCTYPE/ENTITY and parses. Any problem fails the job before anything is copied or signed. The script is also in the `paths` trigger of `sign.yml` and the `py_compile` list of `test.yml` (AI-written, Claude Sonnet 5.5, c3).
+
 ## Unreleased (vault-facts generator)
 
 - `sign.yml`: new job `generate` (no secret, contents: read) builds `fs-blueprint` from a PINNED commit of fs-tool-release (9e7de9d0), runs the generator with `FS_BLUEPRINT` and hands `catalog.xml` (+ drafts) with a SHA-256 to the job `sign` as an artifact; `sign` checks the hash, signs and commits as before. Foreign code never runs in the job that holds the signing secrets.

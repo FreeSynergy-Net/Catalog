@@ -8,7 +8,7 @@ name: sign
 on:
   push:
     branches: [main]
-    paths: [packages.toml, scripts/gen_catalog.py, scripts/catalog_schema.py, scripts/schema_base.py, scripts/schema_rules.py, scripts/schema_rules_content.py, scripts/schema_xml.py, scripts/catalog_net.py, scripts/catalog_check.py]
+    paths: [packages.toml, scripts/gen_catalog.py, scripts/catalog_schema.py, scripts/schema_base.py, scripts/schema_rules.py, scripts/schema_rules_content.py, scripts/schema_xml.py, scripts/catalog_net.py, scripts/catalog_check.py, scripts/check_generated_shape.py]
   schedule:
     - cron: "17 4 * * 1,4"
   workflow_dispatch:
@@ -69,9 +69,13 @@ jobs:
         with:
           name: generated-catalog
           path: generated
-      - name: Take the generated files (checked against their hash)
+      - name: Take the generated files (shape first, then the hash)
         run: |
           set -euo pipefail
+          # The artifact comes from the job that built foreign code: check its SHAPE before anything else touches it
+          # (only catalog.xml, its hash file and catalog.drafts; regular files, no symlink; the XML parses). The script is
+          # read from the checked-out repository of this run, never from the artifact.
+          python3 -I scripts/check_generated_shape.py generated
           (cd generated && sha256sum -c catalog.xml.sha256)
           cp generated/catalog.xml catalog.xml
           if [ -e generated/catalog.drafts ]; then rm -rf catalog.drafts; cp -r generated/catalog.drafts catalog.drafts; fi
