@@ -226,6 +226,18 @@ kind = "component"
 maker = "FreeSynergy"
 
 [[package]]
+id = "fs-object-host"
+name = "FreeSynergy.Object host"
+summary = "Serves the sheet modules (modules that are data, not code)"
+description = { en = "The object host: it serves the modules that are described as data (a sheet) instead of own code, such as the task module. The starter starts it for each such module.", de = "Der Objekt-Host: Er bedient die Module, die als Daten (Blatt) statt als eigener Code beschrieben sind, zum Beispiel das Modul task. Der Starter startet ihn für jedes solche Modul." }
+repo = "FreeSynergy-Net/fs-kernel-object-host"
+tag = "v0.4.4"
+asset = "fs-object-host-{version}-1.x86_64.rpm"
+format = "rpm"
+kind = "component"
+maker = "FreeSynergy"
+
+[[package]]
 id = "fs-module-catalog"
 name = "FreeSynergy.Catalog module"
 summary = "What catalog sources offer"

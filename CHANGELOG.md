@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (fs-object-host entry)
+
+- `packages.toml`: the offer `fs-object-host` (repo fs-kernel-object-host, tag v0.4.4, asset `fs-object-host-{version}-1.x86_64.rpm`, kind component): the host that serves sheet modules; `fs-module-task` needs it (`Requires: fs-object-host >= 0.4`). The bump raises the tag to the newest complete release. AI-assisted by Claude Sonnet 5.5.
+
 ## Unreleased (unreviewed/catalog-sign-shape)
 
 - `sign.yml`, job `sign`: before the hash check, `scripts/check_generated_shape.py` (new, tested in `tests/test_shape.py`) checks the downloaded artifact: only `catalog.xml`, `catalog.xml.sha256` and `catalog.drafts`; regular files only, no symlink or special file; `catalog.xml` has no DOCTYPE/ENTITY and parses. Any problem fails the job before anything is copied or signed. The script is also in the `paths` trigger of `sign.yml` and the `py_compile` list of `test.yml` (AI-written, Claude Sonnet 5.5, c3).
