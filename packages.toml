@@ -39,6 +39,20 @@ icon_sha256 = "fffdb907f0d04b5f8aa80e702c3171418ff31113e215af1b9e44054a76a3422c"
 requires_offers = ["fs-module-person", "fs-frontend-people-people-manager"]
 
 [[package]]
+id = "fs-workflows"
+stage = { en = "Working version", de = "Arbeitsversion" }
+name = "FreeSynergy.Workflows"
+summary = "Workflows and their steps"
+description = { en = "Show the workflows of the workflow module and the steps of each one in columns: person, AI, machine, other. Read only.", de = "Die Workflows des Moduls workflow und die Schritte jedes Workflows in Spalten zeigen: Person, KI, Maschine, andere. Nur lesen." }
+repo = "FreeSynergy-Net/fs-workflows"
+tag = "v0.0.2"
+asset = "fs-workflows-{version}-1.noarch.rpm"
+format = "rpm"
+kind = "program"
+maker = "FreeSynergy"
+requires_offers = ["fs-module-workflow", "fs-frontend-workflows-workflows"]
+
+[[package]]
 id = "fs-groups"
 stage = { en = "Working version", de = "Arbeitsversion" }
 name = "FreeSynergy.Groups"
@@ -446,6 +460,18 @@ description = { en = "Window of the installer with the offered programs, the ins
 repo = "FreeSynergy-Net/fs-installer"
 tag = "v0.0.6"
 asset = "fs-frontend-installer-installer-manager-{version}-1.noarch.rpm"
+format = "rpm"
+kind = "component"
+maker = "FreeSynergy"
+
+[[package]]
+id = "fs-frontend-workflows-workflows"
+name = "FreeSynergy.Workflows: list and steps"
+summary = "Window of Workflows: the list and the steps of one workflow"
+description = { en = "Window of Workflows: the list of the workflows and the steps of the chosen one as cards in columns.", de = "Fenster von Workflows: die Liste der Workflows und die Schritte des gewählten als Karten in Spalten." }
+repo = "FreeSynergy-Net/fs-workflows"
+tag = "v0.0.2"
+asset = "fs-frontend-workflows-workflows-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "component"
 maker = "FreeSynergy"
