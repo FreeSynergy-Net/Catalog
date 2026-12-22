@@ -1,11 +1,11 @@
 # Module names a sheet-only package (`module-kind = sheet`) may take ONLY as their owner (CUT-installer-catalog section 10, D3).
 # Format: `module-name = "owning package id"`. A name here is OWNED, not forbidden: only the package named on the right may be
 # granted it; any other package that claims it is refused. A native module keeps the owner of its native package; a module that is
-# converting to a sheet (SORT-modules-sheet-native-2026-12-23) keeps the same package id, so its own sheet package can take the name.
+# converting to a sheet (the module sort of 23.12.2026) keeps the same package id, so its own sheet package can take the name.
 # SECURITY: every change of this list is a security change (adding a name protects it; changing an owner or removing a name lets
 # another package speak for that module). It needs the same review as a change of the signing path.
 # Read by scripts/catalog_check.py; if it cannot be read, every sheet package is refused (fail closed).
-# Source: ideas/SORT-modules-sheet-native-2026-12-23.md (class NATIVE, SHEET + NATIVES) and the fs-module-* entries of packages.toml.
+# Source: the module sort of 23.12.2026 (class NATIVE, SHEET + NATIVES) and the fs-module-* entries of packages.toml.
 [owners]
 # security-relevant names, whether or not a package is in the catalog yet
 vault = "fs-module-vault"
@@ -45,3 +45,11 @@ broadcast = "fs-module-broadcast"
 # the programs that serve sheets
 starter = "fs-starter"
 object-host = "fs-object-host"
+
+# The class of each owned module, as data (the human source is the module sort of 23.12.2026). A name in `native` stays a native service
+# for good; a name in `sheet-native` converts to a sheet and keeps small natives. Every name in either list needs an owner line above,
+# and every owner line of a module (not of the starter and the object host) is in one of the lists; tests/test_sheet.py checks both ways.
+[classes]
+native = ["group", "settings", "setting", "vault", "guard", "message", "connection", "packages", "catalog", "capture", "build", "access"]
+sheet-native = ["person", "recipe", "survey", "table", "planning", "event", "document", "drawing", "files", "workflow", "decision", "board",
+                "picture", "sound", "resource", "place", "map", "broadcast", "donation"]

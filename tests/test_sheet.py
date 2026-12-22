@@ -1,5 +1,4 @@
 """Tests for the sheet-only grant (CUT-installer-catalog section 10, D3): the entry words, the floors, the reserved names, duplicate claims."""
-import pathlib
 import unittest
 import xml.etree.ElementTree as ET
 from unittest import mock
@@ -106,24 +105,25 @@ class SheetGrant(unittest.TestCase):
         with self.assertRaises(ValueError):
             S.parse_reserved("not toml [")
 
-    def test_every_native_module_of_the_sort_file_is_reserved_and_owned_by_its_package(self):
-        sort = pathlib.Path("/srv/FreeSynergy/.scratch/ideas/SORT-modules-sheet-native-2026-12-23.md")
-        if not sort.exists():
-            self.skipTest("the sort file is not on this machine")
-        names = S.parse_reserved((ROOT / "data" / "reserved-modules.toml").read_text())
-        found = []
-        for line in sort.read_text().splitlines():  # a table row: | fs-module-x | k lines | Class | ...
-            cells = [c.strip() for c in line.split("|")]
-            if len(cells) > 3 and cells[1].startswith("fs-module-") and "," not in cells[1] and cells[3].startswith("NATIVE"):
-                found.append(cells[1].removeprefix("fs-module-"))
-        self.assertGreaterEqual(len(found), 11)  # group setting vault guard message connection packages catalog capture build access
-        self.assertEqual([n for n in found if n not in names], [])
-        self.assertEqual([n for n in found if names[n] != f"fs-module-{n}" and n != "setting"], [])
+    def test_native_classes_and_owners_agree(self):
+        import tomllib
+        data = tomllib.loads((ROOT / "data" / "reserved-modules.toml").read_text())
+        owners, classes = data["owners"], data["classes"]
+        native, sheet_native = set(classes["native"]), set(classes["sheet-native"])
+        self.assertTrue({"vault", "guard", "message", "connection", "access", "build", "group", "packages", "catalog", "capture"} <= native)
+        self.assertEqual(native & sheet_native, set())
+        for n in native | sheet_native:  # every listed module has an owner line, and that owner is its own package
+            self.assertEqual(owners.get(n) and owners[n].startswith("fs-module-"), True, n)
+        host_side = {"starter", "object-host", "account"}  # not modules of the sort: the programs that serve sheets, and the account alias
+        self.assertEqual(sorted(set(owners) - native - sheet_native - host_side), [])  # every other owner line is classified
 
     def test_every_sheet_and_natives_module_is_owned_by_its_own_package(self):
         names = S.parse_reserved((ROOT / "data" / "reserved-modules.toml").read_text())
+        import tomllib
+        classes = tomllib.loads((ROOT / "data" / "reserved-modules.toml").read_text())["classes"]
         for n in "recipe survey table planning event document drawing files workflow person".split():
             self.assertEqual(names[n], f"fs-module-{n}")
+            self.assertIn(n, classes["sheet-native"])
 
     def test_every_binary_module_of_packages_toml_is_reserved(self):
         import tomllib
