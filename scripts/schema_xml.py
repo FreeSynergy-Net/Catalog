@@ -1,4 +1,5 @@
 """Format 2, part 3: the XML pieces (Builder). Only called for packages without errors, but never trusting more than needed."""
+from schema_sheet import module_names
 from schema_base import escape, format_capabilities, lang_attr, paragraphs, quoteattr, texts
 
 
@@ -63,6 +64,8 @@ def custom_values(p, kind, format_, signature_url):
             vals.append(("fs:description-wiki-lang", w["lang"]))
     if p.get("min_store"):
         vals.append(("fs:min-store", p["min_store"]))
+    if p.get("module-kind") == "sheet":  # the grant (CUT-installer-catalog section 10, D3): only written for an entry that passed the sheet checks
+        vals += [("fs:module-kind", "sheet"), ("fs:served-by", p["served-by"]), ("fs:module", ",".join(module_names(p)))]
     # what the package declares (derived by the generator from the package's own catalog/types.bin through `fs-blueprint types-fields`, never typed by hand):
     # `fs:fields.<kind>` = `name:basic,name:basic`; `uses` (a table of the packages file) = `fs:uses.<module>` = `kind,kind`
     for kind_name, fields in sorted(p.get("declared_fields", {}).items()):

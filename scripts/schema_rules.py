@@ -3,6 +3,7 @@ import re
 from difflib import get_close_matches
 
 from schema_base import CONTROL, FEATURE_KEY, KINDS, MEDIATYPE, NEW_KINDS, SEMVER, TAG, WRAPPER_TAG, Ctx, Issue, is_str, parse_capability
+from schema_sheet import claim_problems, sheet_problems
 from schema_rules_content import (check_history, check_icon, check_origin, check_screenshots, check_text, check_wiki)
 
 
@@ -114,6 +115,8 @@ def validate(p, caps=None, schema=1):
     check_history(c, p)
     check_kind(c, p, kind, named)
     check_replaces(c, p)
+    for field, why in sheet_problems(p):
+        c.refuse(field, why)
     return c.issues
 
 
@@ -168,12 +171,15 @@ def parse_retired(text):
     return names
 
 
-def check_catalog(packages, retired=None):
+def check_catalog(packages, retired=None, reserved=None, check_names=False):
     """Findings across the entries. A name in `replaces` is an id the catalog gave up: it must not also be an entry of its own, and
     only one entry may take it over. With the retired list (`retired` = set from parse_retired): an entry's id must not be a retired
     name (a retired name is never given out again), and a replaced name that is not on the list is a warning (not an error: the list
     belongs to fs-tool-release and may lag)."""
     issues = []
+    if check_names:  # sheet grants: `reserved` is the set of reserved names, None = the list could not be read
+        for pid, found in claim_problems(packages, reserved).items():
+            issues += [Issue(False, pid, field, "refused, the entry is skipped and the last signed entry kept: " + why, refused=True) for field, why in found]
     ids = [p["id"] for p in packages if isinstance(p, dict) and is_str(p.get("id"))]
     for i in sorted({x for x in ids if ids.count(x) > 1}):
         issues.append(Issue(True, i, "id", "is the id of more than one entry"))

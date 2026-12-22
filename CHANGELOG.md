@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (unreviewed/catalog-sheet-grant)
+
+- Sheet-only modules: `module`, `served-by = "fs-object-host"` and `module-kind = sheet` in `packages.toml` become `fs:module`, `fs:served-by`, `fs:module-kind` in the signed entry (the entry grants the names). New `scripts/schema_sheet.py`, `data/reserved-modules.toml` (reserved names, security data), tests in `tests/test_sheet.py`. Refusals (reserved name, duplicate claim, code in a sheet package, served-by not the object host) are warnings that skip the entry and keep the last signed one. A package without these words is unchanged.
+
 ## Unreleased (unreviewed/catalog-sign-shape)
 
 - `sign.yml`, job `sign`: before the hash check, `scripts/check_generated_shape.py` (new, tested in `tests/test_shape.py`) checks the downloaded artifact: only `catalog.xml`, `catalog.xml.sha256` and `catalog.drafts`; regular files only, no symlink or special file; `catalog.xml` has no DOCTYPE/ENTITY and parses. Any problem fails the job before anything is copied or signed. The script is also in the `paths` trigger of `sign.yml` and the `py_compile` list of `test.yml` (AI-written, Claude Sonnet 5.5, c3).

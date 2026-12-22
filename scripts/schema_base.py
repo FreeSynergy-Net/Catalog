@@ -44,10 +44,11 @@ NOT_A_LICENSE = ("unknown", "none", "proprietary", "all rights reserved")
 
 
 class Issue:
-    """One finding. `error` stops the run; a warning is printed."""
+    """One finding. `error` stops the run; a warning is printed. `refused` is a warning that also SKIPS the entry (fail closed:
+    the last signed entry is kept), used for the sheet grant."""
 
-    def __init__(self, error, package, field, message):
-        self.error, self.package, self.field, self.message = error, package, field, message
+    def __init__(self, error, package, field, message, refused=False):
+        self.error, self.package, self.field, self.message, self.refused = error, package, field, message, refused
 
     def __str__(self):
         return f"{self.package}: {self.field}: {self.message}"
@@ -185,6 +186,9 @@ class Ctx:
 
     def warn(self, field, msg):
         self.issues.append(Issue(False, self.package, field, msg))
+
+    def refuse(self, field, msg):
+        self.issues.append(Issue(False, self.package, field, "refused, the entry is skipped and the last signed entry kept: " + msg, refused=True))
 
 
 def _upstream_key(text):

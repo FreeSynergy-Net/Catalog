@@ -37,6 +37,10 @@ Skip, Draft, Transient, fetch = net.Skip, net.Draft, net.Transient, net.fetch
 VALID_DAYS = 35
 
 
+class Refused(Exception):
+    """A sheet entry the grant rules refuse: skipped, the last signed entry is kept (fail closed)."""
+
+
 def gh(path):
     done = subprocess.run(["gh", "api", path], capture_output=True, text=True)
     if done.returncode != 0:
@@ -207,10 +211,14 @@ NATIVE = [
 def entry(p):
     if not CTX.get("checked"):  # main has already checked (and warned) for every package
         check([p])
+    if p["id"] in CTX.get("refused", ()):
+        raise Refused(f"{p['id']}: the sheet grant is refused (see the warnings above)")
     release = gh(f"repos/{p['repo']}/releases/tags/{p['tag']}")
     if release.get("draft"):
         raise Draft(f"{p['repo']} {p['tag']} is still a draft; publish it first (drafts are not downloadable)")
     version = p["tag"].lstrip("v")
+    if schema.is_sheet(p) and schema.code_assets(a["name"] for a in release["assets"]):  # floor: a sheet package carries no code
+        raise Refused(f"{p['repo']} {p['tag']}: a sheet package carries no code, but the release has: {', '.join(schema.code_assets(a['name'] for a in release['assets']))}")
     wanted = p["asset"].format(version=version)
     asset = next((a for a in release["assets"] if a["name"] == wanted), None)
     if asset is None:
@@ -353,6 +361,12 @@ def main():
             if old:
                 blocks.append(old)
             print(f"::warning title=catalog: {p['id']} download failed::{why}; " + ("kept the entry of the last signed catalog" if old else "no earlier entry, package left out this time"))
+        except Refused as why:
+            old = previous(p["id"])  # the last signed entry stays: a refusal never removes what was signed under earlier rules
+            skipped += 1
+            if old:
+                blocks.append(old)
+            print(f"::warning title=catalog: {p['id']} refused::{why}; " + ("kept the entry of the last signed catalog" if old else "no earlier entry, package left out"))
         except Skip as why:
             # A NEW tag that is not available yet (still a draft, files missing) is skipped. A tag the last signed catalog
             # already offered that has now vanished (release deleted or withdrawn) is an error: stay red, look at it.

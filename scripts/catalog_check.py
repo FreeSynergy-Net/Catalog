@@ -37,6 +37,17 @@ def capabilities():
     return CTX["caps"]
 
 
+def reserved_names():
+    """The reserved module names (data/reserved-modules.toml), or None when the file cannot be read or is not valid: the caller then refuses every sheet (fail closed)."""
+    path = CTX.get("reserved_file") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "reserved-modules.toml")
+    try:
+        with open(path, encoding="utf-8") as f:
+            return schema.parse_reserved(f.read())
+    except (OSError, ValueError) as why:
+        print(f"::warning title=catalog: reserved names::{why}")
+        return None
+
+
 def check(packages):
     """Validates every package, reports ALL findings at once, stops on errors. Warnings go out as workflow warnings."""
     issues = []
@@ -51,7 +62,8 @@ def check(packages):
                     sys.exit(str(why))
                 print(f"::warning title=catalog: capability names not checked::{why}")
         issues += schema.validate(p, caps, CTX["schema"])
-    issues += schema.check_catalog(packages, CTX.get("retired"))
+    issues += schema.check_catalog(packages, CTX.get("retired"), reserved_names() if any(schema.is_sheet(p) for p in packages) else set(), check_names=True)
+    CTX["refused"] = {i.package for i in issues if i.refused}
     for i in issues:
         if not i.error:
             print(f"::warning title=catalog: {i.package}::{i.field}: {i.message}")

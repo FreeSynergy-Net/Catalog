@@ -1,0 +1,16 @@
+# Module names a sheet-only package (`module-kind = sheet`) may NEVER take (CUT-installer-catalog section 10, D3).
+# SECURITY: every change of this list is a security change (a reserved name cannot be granted to a sheet; removing a name here
+# lets a sheet speak for that module). It needs the same review as a change of the signing path.
+# Read by scripts/catalog_check.py; if it cannot be read, every sheet package is refused (fail closed).
+# Source of the native names: the `fs-module-*` entries of packages.toml that ship a service binary (a `.x86_64.rpm` asset), id without `fs-module-`.
+names = [
+  # the security-relevant names, whether or not a binary is in the catalog yet
+  "vault", "account", "person",
+  # native modules with their own binary (packages.toml, 22.12.2026)
+  "capture", "catalog", "document", "drawing", "event", "files", "group", "packages", "planning", "recipe",
+  "survey", "table", "workflow",
+  # the settings module is named `settings` in the catalog and `setting` in its repo: both are reserved
+  "settings", "setting",
+  # the starter and the object host themselves
+  "starter", "object-host",
+]
