@@ -626,7 +626,7 @@ name = "FreeSynergy.Workflow module"
 summary = "Workflows as data"
 description = { en = "The workflow module: workflows as data, with their steps. Programs use it through the starter.", de = "Das Modul workflow: Arbeitsabläufe als Daten, mit ihren Schritten. Programme nutzen es über den Starter." }
 repo = "FreeSynergy-Net/fs-module-workflow"
-tag = "v0.0.3"
+tag = "v0.3.0"
 asset = "fs-module-workflow-{version}-1.x86_64.rpm"
 format = "rpm"
 kind = "component"
