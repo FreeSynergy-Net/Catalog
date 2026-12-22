@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<components version="1.0" origin="freesynergy" fs-serial="1797906778" fs-expires="1800930778">
+<components version="1.0" origin="freesynergy" fs-serial="1797910292" fs-expires="1800934292">
   <component type="desktop-application">
     <id>fs-installer</id>
     <name>Installer</name>
@@ -470,17 +470,17 @@
       <id>fs-module-person</id>
     </requires>
     <releases>
-      <release version="0.5.1" date="2026-12-16">
+      <release version="0.5.2" date="2026-12-22">
         <artifacts>
           <artifact type="binary" platform="x86_64-linux-gnu">
-            <location>https://github.com/FreeSynergy-Net/fs-module-event/releases/download/v0.5.1/fs-module-event-0.5.1-1.x86_64.rpm</location>
-            <checksum type="sha256">acfc8cb6ac52706d6823b53c133a37945e7b2ec6f5dae7963146f6a857827a46</checksum>
-            <size type="download">9377438</size>
+            <location>https://github.com/FreeSynergy-Net/fs-module-event/releases/download/v0.5.2/fs-module-event-0.5.2-1.x86_64.rpm</location>
+            <checksum type="sha256">738ef8919fa6dc2d310a89874561dfb88e30889a53fcd121997a904d1be2a49c</checksum>
+            <size type="download">9374097</size>
           </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-event/releases/download/v0.5.1/fs-module-event-0.5.1-1.aarch64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-module-event/releases/download/v0.5.1/fs-module-event-0.5.1-1.aarch64.rpm</location>
-            <checksum type="sha256">de9013568b23b0d1a72caaa64219b5716b1232138149b9c71df952550148112c</checksum>
-            <size type="download">8820579</size>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-event/releases/download/v0.5.2/fs-module-event-0.5.2-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-module-event/releases/download/v0.5.2/fs-module-event-0.5.2-1.aarch64.rpm</location>
+            <checksum type="sha256">0b7822b1a718600b3d905e050e8e571b2f9f33a685ac80ab07624ae9e885a4f6</checksum>
+            <size type="download">8818405</size>
           </artifact>
         </artifacts>
       </release>
@@ -488,7 +488,7 @@
     <custom>
       <value key="fs:kind">component</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-event/releases/download/v0.5.1/fs-module-event-0.5.1-1.x86_64.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-event/releases/download/v0.5.2/fs-module-event-0.5.2-1.x86_64.rpm.asc</value>
       <value key="fs:maker">FreeSynergy</value>
       <value key="fs:fields.Event">title:text,start:dateTime,end:dateTime,allDay:flag,zone:text,location:text,note:multilineText,calendar:text</value>
     </custom>
