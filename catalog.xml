@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<components version="1.0" origin="freesynergy" fs-serial="1797978967" fs-expires="1801002967">
+<components version="1.0" origin="freesynergy" fs-serial="1797979858" fs-expires="1801003858">
   <component type="desktop-application">
     <id>fs-installer</id>
     <name>Installer</name>
@@ -55,6 +55,36 @@
       <value key="fs:kind">program</value>
       <value key="fs:format">rpm</value>
       <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-people/releases/download/v0.0.20/fs-people-0.0.20-1.noarch.rpm.asc</value>
+      <value key="fs:maker">FreeSynergy</value>
+    </custom>
+  </component>
+  <component type="desktop-application">
+    <id>fs-workflows</id>
+    <name>Workflows</name>
+    <summary>Working version: Workflows</summary>
+    <summary xml:lang="de">Arbeitsversion: Workflows</summary>
+    <description xml:lang="en"><p>Working version: Show the workflows of the module workflow and the steps of each one in columns: person, AI, machine, other. Read only.</p></description>
+    <description xml:lang="de"><p>Arbeitsversion: Die Workflows des Moduls workflow und die Schritte jedes Workflows in Spalten zeigen: Person, KI, Maschine, andere. Nur lesen.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-workflows</url>
+    <requires>
+      <id>fs-module-workflow</id>
+      <id>fs-frontend-workflows-workflows</id>
+    </requires>
+    <releases>
+      <release version="0.0.2" date="2026-12-22">
+        <artifacts>
+          <artifact type="binary">
+            <location>https://github.com/FreeSynergy-Net/fs-workflows/releases/download/v0.0.2/fs-workflows-0.0.2-1.noarch.rpm</location>
+            <checksum type="sha256">c4cf8bef1fa83a378dfe3711ae5f176e91ebce33fa77f8aa79828d99840d822b</checksum>
+            <size type="download">16150</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">program</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-workflows/releases/download/v0.0.2/fs-workflows-0.0.2-1.noarch.rpm.asc</value>
       <value key="fs:maker">FreeSynergy</value>
     </custom>
   </component>
@@ -983,6 +1013,31 @@
       <value key="fs:kind">component</value>
       <value key="fs:format">rpm</value>
       <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-installer/releases/download/v0.0.6/fs-frontend-installer-installer-manager-0.0.6-1.noarch.rpm.asc</value>
+      <value key="fs:maker">FreeSynergy</value>
+    </custom>
+  </component>
+  <component type="addon">
+    <id>fs-frontend-workflows-workflows</id>
+    <name>Workflows: list and steps</name>
+    <summary>Window of Workflows: the list and the steps of one workflow</summary>
+    <description xml:lang="en"><p>Window of Workflows: the list of the workflows and the steps of the chosen one as cards in columns.</p></description>
+    <description xml:lang="de"><p>Fenster von Workflows: die Liste der Workflows und die Schritte des gewählten als Karten in Spalten.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-workflows</url>
+    <releases>
+      <release version="0.0.2" date="2026-12-22">
+        <artifacts>
+          <artifact type="binary">
+            <location>https://github.com/FreeSynergy-Net/fs-workflows/releases/download/v0.0.2/fs-frontend-workflows-workflows-0.0.2-1.noarch.rpm</location>
+            <checksum type="sha256">7e6249ae0da1e762885e78219552112ef1a60ad801e6d37bb27ea60777a456c5</checksum>
+            <size type="download">13804</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-workflows/releases/download/v0.0.2/fs-frontend-workflows-workflows-0.0.2-1.noarch.rpm.asc</value>
       <value key="fs:maker">FreeSynergy</value>
     </custom>
   </component>
