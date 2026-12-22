@@ -1,16 +1,47 @@
-# Module names a sheet-only package (`module-kind = sheet`) may NEVER take (CUT-installer-catalog section 10, D3).
-# SECURITY: every change of this list is a security change (a reserved name cannot be granted to a sheet; removing a name here
-# lets a sheet speak for that module). It needs the same review as a change of the signing path.
+# Module names a sheet-only package (`module-kind = sheet`) may take ONLY as their owner (CUT-installer-catalog section 10, D3).
+# Format: `module-name = "owning package id"`. A name here is OWNED, not forbidden: only the package named on the right may be
+# granted it; any other package that claims it is refused. A native module keeps the owner of its native package; a module that is
+# converting to a sheet (SORT-modules-sheet-native-2026-12-23) keeps the same package id, so its own sheet package can take the name.
+# SECURITY: every change of this list is a security change (adding a name protects it; changing an owner or removing a name lets
+# another package speak for that module). It needs the same review as a change of the signing path.
 # Read by scripts/catalog_check.py; if it cannot be read, every sheet package is refused (fail closed).
-# Source of the native names: the `fs-module-*` entries of packages.toml that ship a service binary (a `.x86_64.rpm` asset), id without `fs-module-`.
-names = [
-  # the security-relevant names, whether or not a binary is in the catalog yet
-  "vault", "account", "person",
-  # native modules with their own binary (packages.toml, 22.12.2026)
-  "capture", "catalog", "document", "drawing", "event", "files", "group", "packages", "planning", "recipe",
-  "survey", "table", "workflow",
-  # the settings module is named `settings` in the catalog and `setting` in its repo: both are reserved
-  "settings", "setting",
-  # the starter and the object host themselves
-  "starter", "object-host",
-]
+# Source: ideas/SORT-modules-sheet-native-2026-12-23.md (class NATIVE, SHEET + NATIVES) and the fs-module-* entries of packages.toml.
+[owners]
+# security-relevant names, whether or not a package is in the catalog yet
+vault = "fs-module-vault"
+account = "fs-module-access"   # the account service is the access module (policy, SCIM, OAuth); no package of its own
+guard = "fs-module-guard"
+message = "fs-module-message"
+connection = "fs-module-connection"
+access = "fs-module-access"
+build = "fs-module-build"
+donation = "fs-module-donation"
+# NATIVE modules (class NATIVE of the sort)
+group = "fs-module-group"
+settings = "fs-module-settings"   # named `settings` in the catalog ...
+setting = "fs-module-settings"    # ... and `setting` in its repo: both are the one module
+packages = "fs-module-packages"
+catalog = "fs-module-catalog"
+capture = "fs-module-capture"
+# SHEET + NATIVES modules (convert to sheets; the owning package may take the name as a sheet)
+person = "fs-module-person"
+recipe = "fs-module-recipe"
+survey = "fs-module-survey"
+table = "fs-module-table"
+planning = "fs-module-planning"
+event = "fs-module-event"
+document = "fs-module-document"
+drawing = "fs-module-drawing"
+files = "fs-module-files"
+workflow = "fs-module-workflow"
+decision = "fs-module-decision"
+board = "fs-module-board"
+picture = "fs-module-picture"
+sound = "fs-module-sound"
+resource = "fs-module-resource"
+place = "fs-module-place"
+map = "fs-module-map"
+broadcast = "fs-module-broadcast"
+# the programs that serve sheets
+starter = "fs-starter"
+object-host = "fs-object-host"

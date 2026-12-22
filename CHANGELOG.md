@@ -2,7 +2,7 @@
 
 ## Unreleased (unreviewed/catalog-sheet-grant)
 
-- Sheet-only modules: `module`, `served-by = "fs-object-host"` and `module-kind = sheet` in `packages.toml` become `fs:module`, `fs:served-by`, `fs:module-kind` in the signed entry (the entry grants the names). New `scripts/schema_sheet.py`, `data/reserved-modules.toml` (reserved names, security data), tests in `tests/test_sheet.py`. Refusals (reserved name, duplicate claim, code in a sheet package, served-by not the object host) are warnings that skip the entry and keep the last signed one. A package without these words is unchanged.
+- Sheet-only modules: `module`, `served-by = "fs-object-host"` and `module-kind = sheet` in `packages.toml` become `fs:module`, `fs:served-by`, `fs:module-kind` in the signed entry (the entry grants the names). New `scripts/schema_sheet.py`, `data/reserved-modules.toml` (reserved names, security data), tests in `tests/test_sheet.py`. Refusals (reserved name, duplicate claim, code in a sheet package, served-by not the object host) are warnings that skip the entry and keep the last signed one. A package without these words is unchanged. Reserved names are OWNED (`name = owning package id`): only the owner may take the name. A last signed entry whose grant now collides with the list is dropped, not kept.
 
 ## Unreleased (unreviewed/catalog-sign-shape)
 

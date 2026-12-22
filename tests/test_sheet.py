@@ -1,4 +1,5 @@
 """Tests for the sheet-only grant (CUT-installer-catalog section 10, D3): the entry words, the floors, the reserved names, duplicate claims."""
+import pathlib
 import unittest
 import xml.etree.ElementTree as ET
 from unittest import mock
@@ -6,7 +7,7 @@ from unittest import mock
 from support import GOOD, ROOT, S, build, gen, release_for, with_
 
 SHEET = {"asset": "fs-sheet-x-{version}-1.noarch.rpm", "format": "rpm", "kind": "component", "module": "notes", "served-by": "fs-object-host", "module-kind": "sheet"}
-RESERVED = {"vault", "person"}
+RESERVED = {"vault": "fs-module-vault", "person": "fs-module-person"}
 
 
 def refused(p):
@@ -35,8 +36,23 @@ class SheetGrant(unittest.TestCase):
         self.assertEqual(claims([GOOD]), [])
         self.assertNotIn("fs:module", build(GOOD))
 
+    def test_owner_may_take_its_name_a_stranger_may_not(self):
+        self.assertEqual(claims([with_(**{**SHEET, "id": "fs-module-person", "module": "person"})]), [])
+        stranger = claims([with_(**{**SHEET, "module": "person"})])
+        self.assertIn("owned by `fs-module-person`", str(stranger[0]))
+
+    def test_old_grant_that_collides_with_the_owned_list_is_not_kept(self):
+        old = '<component><id>fs-x</id><value key="fs:module">notes,vault</value></component>'
+        gen.CTX["reserved"] = RESERVED
+        self.assertFalse(gen.still_allowed(old, "fs-x"))
+        self.assertTrue(gen.still_allowed(old.replace(",vault", ""), "fs-x"))
+        self.assertTrue(gen.still_allowed("<component><id>fs-x</id></component>", "fs-x"))  # an entry without a grant is untouched
+        gen.CTX["reserved"] = None
+        self.assertFalse(gen.still_allowed(old, "fs-x"))  # unreadable list: nothing is kept
+        gen.CTX["reserved"] = {}
+
     def test_reserved_name_is_refused(self):
-        self.assertIn("reserved module name", " ".join(str(i) for i in claims([with_(**{**SHEET, "module": "vault"})])))
+        self.assertIn("owned by", " ".join(str(i) for i in claims([with_(**{**SHEET, "module": "vault"})])))
         self.assertEqual(len(claims([with_(**{**SHEET, "module": ["notes", "person"]})])), 1)  # only the reserved one counts
 
     def test_unreadable_reserved_list_refuses_every_sheet(self):
@@ -84,11 +100,30 @@ class SheetGrant(unittest.TestCase):
 
     def test_the_real_reserved_list_parses_and_names_the_floor(self):
         names = S.parse_reserved((ROOT / "data" / "reserved-modules.toml").read_text())
-        self.assertTrue({"vault", "account", "person"} <= names)
+        self.assertTrue({"vault", "account", "person", "guard", "message", "connection", "access", "build", "donation"} <= set(names))
         with self.assertRaises(ValueError):
-            S.parse_reserved("names = []")
+            S.parse_reserved("[owners]")
         with self.assertRaises(ValueError):
             S.parse_reserved("not toml [")
+
+    def test_every_native_module_of_the_sort_file_is_reserved_and_owned_by_its_package(self):
+        sort = pathlib.Path("/srv/FreeSynergy/.scratch/ideas/SORT-modules-sheet-native-2026-12-23.md")
+        if not sort.exists():
+            self.skipTest("the sort file is not on this machine")
+        names = S.parse_reserved((ROOT / "data" / "reserved-modules.toml").read_text())
+        found = []
+        for line in sort.read_text().splitlines():  # a table row: | fs-module-x | k lines | Class | ...
+            cells = [c.strip() for c in line.split("|")]
+            if len(cells) > 3 and cells[1].startswith("fs-module-") and "," not in cells[1] and cells[3].startswith("NATIVE"):
+                found.append(cells[1].removeprefix("fs-module-"))
+        self.assertGreaterEqual(len(found), 11)  # group setting vault guard message connection packages catalog capture build access
+        self.assertEqual([n for n in found if n not in names], [])
+        self.assertEqual([n for n in found if names[n] != f"fs-module-{n}" and n != "setting"], [])
+
+    def test_every_sheet_and_natives_module_is_owned_by_its_own_package(self):
+        names = S.parse_reserved((ROOT / "data" / "reserved-modules.toml").read_text())
+        for n in "recipe survey table planning event document drawing files workflow person".split():
+            self.assertEqual(names[n], f"fs-module-{n}")
 
     def test_every_binary_module_of_packages_toml_is_reserved(self):
         import tomllib
@@ -96,6 +131,7 @@ class SheetGrant(unittest.TestCase):
         packages = tomllib.loads((ROOT / "packages.toml").read_text())["package"]
         own = [p["id"].removeprefix("fs-module-") for p in packages if p["id"].startswith("fs-module-") and p["asset"].endswith(".x86_64.rpm")]
         self.assertEqual([n for n in own if n not in names], [])
+        self.assertEqual([n for n in own if names[n] != f"fs-module-{n}" and n != "settings"], [])
 
     def test_catalog_check_wires_it_end_to_end(self):
         sheet, other = with_(**SHEET), with_(**{**SHEET, "id": "fs-y", "repo": "FreeSynergy-Net/fs-y"})

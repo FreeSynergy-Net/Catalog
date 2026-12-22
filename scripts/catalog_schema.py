@@ -19,5 +19,5 @@ from schema_base import *  # noqa: E402,F401,F403
 from schema_base import (CONTROL, DATE, FEATURE_KEY, ICON_LIMIT, KINDS, NEW_KINDS, PNG_MAGIC, SCREENSHOT_LIMIT, SHA256, UUID7, VERSION,  # noqa: E402,F401
                          Issue, clear_license, format_capabilities, icon_ok, image_ok, parse_capabilities, parse_capability, uses_capabilities)
 from schema_rules import check_catalog, parse_retired, validate  # noqa: E402,F401
-from schema_sheet import OBJECT_HOST, claim_problems, code_assets, is_sheet, module_names, parse_reserved, sheet_problems  # noqa: E402,F401
+from schema_sheet import OBJECT_HOST, claim_problems, code_assets, foreign_names, is_sheet, module_names, parse_reserved, sheet_problems  # noqa: E402,F401
 from schema_xml import custom_values, replaces_xml, requires_xml, description_xml, release_description_xml, screenshots_xml, translated_xml  # noqa: E402,F401

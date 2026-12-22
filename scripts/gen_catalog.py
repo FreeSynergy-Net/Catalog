@@ -316,6 +316,15 @@ def picture(pid, field, url, declared, icon=False):
     return data
 
 
+def still_allowed(old_block, package_id):
+    """May the last signed entry stay? Not when it grants a module name the owned-name list now gives to another package, or the list is unreadable."""
+    m = re.search(r'<value key="fs:module">([^<]*)</value>', old_block)
+    if not m:
+        return True
+    reserved = CTX.get("reserved")
+    return reserved is not None and not schema.foreign_names(m.group(1).split(","), package_id, reserved)
+
+
 def previous(component_id):
     """The component block of this id from the catalog.xml that is already signed, or None."""
     try:
@@ -362,7 +371,10 @@ def main():
                 blocks.append(old)
             print(f"::warning title=catalog: {p['id']} download failed::{why}; " + ("kept the entry of the last signed catalog" if old else "no earlier entry, package left out this time"))
         except Refused as why:
-            old = previous(p["id"])  # the last signed entry stays: a refusal never removes what was signed under earlier rules
+            old = previous(p["id"])  # the last signed entry stays ...
+            if old and not still_allowed(old, p["id"]):  # ... unless its grant now collides with the owned-name list (K2): then it goes
+                print(f"::warning title=catalog: {p['id']} grant withdrawn::the last signed entry grants a name owned by another package (or the list is unreadable); it is not kept")
+                old = None
             skipped += 1
             if old:
                 blocks.append(old)

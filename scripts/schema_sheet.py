@@ -71,19 +71,25 @@ def sheet_problems(p):
 
 
 def parse_reserved(text):
-    """The reserved module names from the text of data/reserved-modules.toml. Raises ValueError when the file is not a list of names."""
+    """The owned module names from the text of data/reserved-modules.toml: {module name: owning package id}.
+    Raises ValueError when the file is not a table `[owners]` of name = "package id"."""
     try:
-        names = tomllib.loads(text).get("names")
+        owners = tomllib.loads(text).get("owners")
     except tomllib.TOMLDecodeError as why:
         raise ValueError(f"reserved-modules.toml is not valid TOML: {why}") from why
-    if not (isinstance(names, list) and names and all(is_str(n) and NAME.match(n) for n in names)):
-        raise ValueError("reserved-modules.toml: `names` must be a non-empty list of module names")
-    return set(names)
+    if not (isinstance(owners, dict) and owners and all(is_str(n) and NAME.match(n) and is_str(o) and NAME.match(o) for n, o in owners.items())):
+        raise ValueError("reserved-modules.toml: `[owners]` must be a non-empty table of module name = owning package id")
+    return dict(owners)
+
+
+def foreign_names(names, package_id, reserved):
+    """The names among `names` that are owned by a package other than `package_id` (`reserved` is the {name: owner} table)."""
+    return [n for n in names if n in reserved and reserved[n] != package_id]
 
 
 def claim_problems(packages, reserved):
     """{package id: [(field, reason)]} across entries: a reserved name, or a name two packages both claim (NEITHER gets it: no first-wins).
-    `reserved` is a set of names, or None when the list could not be read (every sheet package is then refused)."""
+    `reserved` is the {name: owner} table, or None when the list could not be read (every sheet package is then refused)."""
     sheets = [p for p in packages if is_sheet(p) and is_str(p.get("id"))]
     out, claimants = {}, {}
     for p in sheets:
@@ -95,8 +101,8 @@ def claim_problems(packages, reserved):
             found.append(("module", "the reserved-name list could not be read: no sheet is granted a name"))
             continue
         for n in module_names(p):
-            if n in reserved:
-                found.append(("module", f"`{n}` is a reserved module name (data/reserved-modules.toml): a sheet cannot take it"))
+            if n in foreign_names([n], p["id"], reserved):
+                found.append(("module", f"`{n}` is owned by `{reserved[n]}` (data/reserved-modules.toml): only that package may be granted it"))
             others = sorted(set(claimants[n]) - {p["id"]})
             if others:
                 found.append(("module", f"`{n}` is also claimed by {', '.join(others)}: no package is granted it until one claim is withdrawn"))
