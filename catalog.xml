@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<components version="1.0" origin="freesynergy" fs-serial="1797923723" fs-expires="1800947723">
+<components version="1.0" origin="freesynergy" fs-serial="1797950817" fs-expires="1800974817">
   <component type="desktop-application">
     <id>fs-installer</id>
     <name>Installer</name>
     <summary>Working version: Install, update and remove programs</summary>
     <summary xml:lang="de">Arbeitsversion: Programme installieren, aktualisieren und entfernen</summary>
-    <description xml:lang="en"><p>Working version: Programs from signed catalog sources: see what is offered, what this installer put on the computer, and which sources it reads.</p></description>
-    <description xml:lang="de"><p>Arbeitsversion: Programme aus signierten Katalogquellen: sehen, was angeboten wird, was dieser Installer auf dem Rechner eingerichtet hat und welche Quellen er liest.</p></description>
+    <description xml:lang="en"><p>Working version: Look at the programs offered by signed catalog sources, at what this installer has put on your computer, and at the sources it reads. On the installed page you can update or remove a program (it asks first); on the sources page you can add, read again or remove a source. Installing straight from an offer does not work yet. Working version, only lightly tested, may change.</p></description>
+    <description xml:lang="de"><p>Arbeitsversion: Sieh dir an, welche Programme signierte Katalogquellen anbieten, was dieser Installer auf deinem Rechner eingerichtet hat und welche Quellen er liest. Bei den installierten Programmen kannst du aktualisieren oder entfernen (er fragt vorher nach), bei den Quellen kannst du welche hinzufügen, neu einlesen oder entfernen. Direkt aus einem Angebot zu installieren geht noch nicht. Arbeitsversion, nur leicht getestet, kann sich ändern.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-installer</url>
     <icon type="remote" fs-sha256="e0b6d62a073bd802b7636d20d508f3c81ef13ce6638f16fbfef253553aa25071">https://raw.githubusercontent.com/FreeSynergy-Net/Catalog/main/icons/fs-packages.png</icon>
     <releases>
-      <release version="0.0.4" date="2026-12-19">
+      <release version="0.0.5" date="2026-12-22">
         <artifacts>
           <artifact type="binary">
-            <location>https://github.com/FreeSynergy-Net/fs-installer/releases/download/v0.0.4/fs-installer-0.0.4-1.noarch.rpm</location>
-            <checksum type="sha256">6c6460d356c71b38a6b72f9e61da080924566161dd640f3881821a65bfdc8466</checksum>
-            <size type="download">17169</size>
+            <location>https://github.com/FreeSynergy-Net/fs-installer/releases/download/v0.0.5/fs-installer-0.0.5-1.noarch.rpm</location>
+            <checksum type="sha256">ae2d6eed3aeb03387b1ecb272a49ae31516b89806b5b1e00a5df15286035e617</checksum>
+            <size type="download">18287</size>
           </artifact>
         </artifacts>
       </release>
@@ -23,7 +23,7 @@
     <custom>
       <value key="fs:kind">program</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-installer/releases/download/v0.0.4/fs-installer-0.0.4-1.noarch.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-installer/releases/download/v0.0.5/fs-installer-0.0.5-1.noarch.rpm.asc</value>
       <value key="fs:maker">FreeSynergy</value>
     </custom>
   </component>
@@ -969,12 +969,12 @@
     <description xml:lang="de"><p>Fenster des Installers mit den angebotenen Programmen, den installierten und den Quellen.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-installer</url>
     <releases>
-      <release version="0.0.4" date="2026-12-19">
+      <release version="0.0.5" date="2026-12-22">
         <artifacts>
           <artifact type="binary">
-            <location>https://github.com/FreeSynergy-Net/fs-installer/releases/download/v0.0.4/fs-frontend-installer-installer-manager-0.0.4-1.noarch.rpm</location>
-            <checksum type="sha256">dd7419cfb54c3fd70039cb61254e01dfb75d43e05e8edbdf53f4e9ace0896e38</checksum>
-            <size type="download">14117</size>
+            <location>https://github.com/FreeSynergy-Net/fs-installer/releases/download/v0.0.5/fs-frontend-installer-installer-manager-0.0.5-1.noarch.rpm</location>
+            <checksum type="sha256">b58407d2cd5103237414655f8070e520cf5937112a8796097c4aef30fba5f656</checksum>
+            <size type="download">14607</size>
           </artifact>
         </artifacts>
       </release>
@@ -982,7 +982,7 @@
     <custom>
       <value key="fs:kind">component</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-installer/releases/download/v0.0.4/fs-frontend-installer-installer-manager-0.0.4-1.noarch.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-installer/releases/download/v0.0.5/fs-frontend-installer-installer-manager-0.0.5-1.noarch.rpm.asc</value>
       <value key="fs:maker">FreeSynergy</value>
     </custom>
   </component>
@@ -1386,12 +1386,12 @@
     <description xml:lang="de"><p>Einfaches Fenster des Installers: die Angebote nach Namen, daneben das gewählte.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-installer</url>
     <releases>
-      <release version="0.0.4" date="2026-12-19">
+      <release version="0.0.5" date="2026-12-22">
         <artifacts>
           <artifact type="binary">
-            <location>https://github.com/FreeSynergy-Net/fs-installer/releases/download/v0.0.4/fs-frontend-installer-installer-simple-0.0.4-1.noarch.rpm</location>
-            <checksum type="sha256">b570907309b8f9fabae6e6772671fc2d0f90f4028372466b799a3607e236907f</checksum>
-            <size type="download">12990</size>
+            <location>https://github.com/FreeSynergy-Net/fs-installer/releases/download/v0.0.5/fs-frontend-installer-installer-simple-0.0.5-1.noarch.rpm</location>
+            <checksum type="sha256">ff2b81482b2d36438e762b79241752898e1e3beb795abda3b2629480adb9c9f1</checksum>
+            <size type="download">13506</size>
           </artifact>
         </artifacts>
       </release>
@@ -1399,7 +1399,7 @@
     <custom>
       <value key="fs:kind">component</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-installer/releases/download/v0.0.4/fs-frontend-installer-installer-simple-0.0.4-1.noarch.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-installer/releases/download/v0.0.5/fs-frontend-installer-installer-simple-0.0.5-1.noarch.rpm.asc</value>
       <value key="fs:maker">FreeSynergy</value>
     </custom>
   </component>
