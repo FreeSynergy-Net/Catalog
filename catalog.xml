@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<components version="1.0" origin="freesynergy" fs-serial="1797959128" fs-expires="1800983128">
+<components version="1.0" origin="freesynergy" fs-serial="1797971814" fs-expires="1800995814">
   <component type="desktop-application">
     <id>fs-installer</id>
     <name>Installer</name>
@@ -1354,17 +1354,17 @@
     <description xml:lang="de"><p>Das Modul workflow: Arbeitsabläufe als Daten, mit ihren Schritten. Programme nutzen es über den Starter.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-workflow</url>
     <releases>
-      <release version="0.0.3" date="2026-12-20">
+      <release version="0.3.0" date="2026-12-22">
         <artifacts>
           <artifact type="binary" platform="x86_64-linux-gnu">
-            <location>https://github.com/FreeSynergy-Net/fs-module-workflow/releases/download/v0.0.3/fs-module-workflow-0.0.3-1.x86_64.rpm</location>
-            <checksum type="sha256">1600ee8590b771593150bb73318d4826aae7449f2afa06ab7d4f83c730fe675a</checksum>
-            <size type="download">3118237</size>
+            <location>https://github.com/FreeSynergy-Net/fs-module-workflow/releases/download/v0.3.0/fs-module-workflow-0.3.0-1.x86_64.rpm</location>
+            <checksum type="sha256">152c94d441bf59a5a049fc2ba04001b919cb11c16756f8ea9e1ded0103489a45</checksum>
+            <size type="download">3216075</size>
           </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-workflow/releases/download/v0.0.3/fs-module-workflow-0.0.3-1.aarch64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-module-workflow/releases/download/v0.0.3/fs-module-workflow-0.0.3-1.aarch64.rpm</location>
-            <checksum type="sha256">94c1be022a7bc8ab1aeff7ab398f7b5ef6325fa4e8251be1573936452d249c0d</checksum>
-            <size type="download">2621369</size>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-workflow/releases/download/v0.3.0/fs-module-workflow-0.3.0-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-module-workflow/releases/download/v0.3.0/fs-module-workflow-0.3.0-1.aarch64.rpm</location>
+            <checksum type="sha256">c6251d7f62f3a34f5690faa4508444c333ed2444bd52c86f37af781045c4a23c</checksum>
+            <size type="download">2702297</size>
           </artifact>
         </artifacts>
       </release>
@@ -1372,10 +1372,10 @@
     <custom>
       <value key="fs:kind">component</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-workflow/releases/download/v0.0.3/fs-module-workflow-0.0.3-1.x86_64.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-workflow/releases/download/v0.3.0/fs-module-workflow-0.3.0-1.x86_64.rpm.asc</value>
       <value key="fs:maker">FreeSynergy</value>
       <value key="fs:fields.Step">step:text,position:integer,kindWord:key,column:choice,actorType:key,gate:key,botSeat:key,description:multilineText,call:text</value>
-      <value key="fs:fields.Workflow">name:key,title:text,summary:multilineText,aliases:key,stepCount:integer,foreignCount:integer</value>
+      <value key="fs:fields.Workflow">name:key,title:text,summary:multilineText,aliases:key,family:key,status:choice,stepCount:integer,foreignCount:integer</value>
     </custom>
   </component>
   <component type="addon">
