@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<components version="1.0" origin="freesynergy" fs-serial="1797971814" fs-expires="1800995814">
+<components version="1.0" origin="freesynergy" fs-serial="1797978967" fs-expires="1801002967">
   <component type="desktop-application">
     <id>fs-installer</id>
     <name>Installer</name>
@@ -641,17 +641,17 @@
       <id>fs-module-person</id>
     </requires>
     <releases>
-      <release version="0.11.1" date="2026-12-21">
+      <release version="0.11.2" date="2026-12-22">
         <artifacts>
           <artifact type="binary" platform="x86_64-linux-gnu">
-            <location>https://github.com/FreeSynergy-Net/fs-module-setting/releases/download/v0.11.1/fs-module-settings-0.11.1-1.x86_64.rpm</location>
-            <checksum type="sha256">8bd8f8ea226dd39a9a61da60c1233c7c21b0f6180ea8a80e6c98a63f112e12e9</checksum>
-            <size type="download">9707817</size>
+            <location>https://github.com/FreeSynergy-Net/fs-module-setting/releases/download/v0.11.2/fs-module-settings-0.11.2-1.x86_64.rpm</location>
+            <checksum type="sha256">b1959e68a4d0dbb900570161c3681b6cfbe7e34a3ce09c78fef13083bb98c841</checksum>
+            <size type="download">9963653</size>
           </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-setting/releases/download/v0.11.1/fs-module-settings-0.11.1-1.aarch64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-module-setting/releases/download/v0.11.1/fs-module-settings-0.11.1-1.aarch64.rpm</location>
-            <checksum type="sha256">9c680e6ecb61bd89baf36b587960795d0b156be28c657394e9982c6ce511c7d9</checksum>
-            <size type="download">9112125</size>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-setting/releases/download/v0.11.2/fs-module-settings-0.11.2-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-module-setting/releases/download/v0.11.2/fs-module-settings-0.11.2-1.aarch64.rpm</location>
+            <checksum type="sha256">a460448c0a1c0c38d49f216c27a26afea09f758dde95c4104400033f43f85980</checksum>
+            <size type="download">9346864</size>
           </artifact>
         </artifacts>
       </release>
@@ -659,7 +659,7 @@
     <custom>
       <value key="fs:kind">component</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-setting/releases/download/v0.11.1/fs-module-settings-0.11.1-1.x86_64.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-setting/releases/download/v0.11.2/fs-module-settings-0.11.2-1.x86_64.rpm.asc</value>
       <value key="fs:maker">FreeSynergy</value>
     </custom>
   </component>
