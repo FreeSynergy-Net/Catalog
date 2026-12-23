@@ -77,3 +77,23 @@ Icons and pictures are fetched over https only (also after redirects, `--proto =
 `examples/packages.example.toml` shows every field; `examples/catalog.example.xml` is what the generator makes from it (offline, checked by the tests);
 `examples/make_images.py` makes the pictures (generated for this repo, CC0-1.0). Tests: `python3 -I -m unittest discover -s tests`.
 Refresh the golden file after a change on purpose: `python3 -I tests/support.py --write-golden`.
+
+## The format directory (`fs-schema="2"`, `<fs-directory>`)
+The families of file formats, their order and the media type assignments ride INSIDE the signed `catalog.xml` (one file, one signature). They are data of the Catalog repo: `data/format-directory.toml` (see `examples/format-directory.example.toml`) and the bounds in `data/catalog-policy.toml`. A format package never creates a family; a new family is a reviewed change of the Catalog.
+- **Carrier** (decided by the M2 row, `.scratch/c3/work/m2-carrier/RESULT.md`): ONE child element `<fs-directory>` as the last child of `<components>`, and the root attribute `fs-schema="2"` (hyphen style like `fs-serial` and `fs-expires`; never an `fs:` prefix, which needs `xmlns:fs` and makes released readers refuse the whole file; never a pseudo-component, which released readers list as an offer). Released readers (fs-catalog-appstream 0.3.1, 0.4.0, 0.5.0) read the same offers, list nothing extra and raise no error (run for the element; `fs-schema` is the hyphen style of the existing `fs-serial`, the exact variant was not run).
+- **Content**: `<family key parents>` with `<title xml:lang="en">` and `<title xml:lang="de">` (a text object, both languages required), `<order nodes="a b c"/>`, `<assign mediatype node/>`. A node key is the id of a format offer (`kind = "format"`).
+- **No directory, no change**: with no data file or no `[[family]]` the generator writes exactly the old bytes (schema 1, no element). `fs-schema="2"` is also what `schema = 2` of `packages.toml` writes; readers look for the element, not for the number alone.
+- **Format offers** (`kind = "format"`, a normal installable offer; needs `schema = 2` and `min_store` like `server`): `mediatypes`, `families` (family keys of the directory), `claims` (`read write detect convert`), `reads`, `writes`, `open`, `endings`, `shapes`, `standard`, `loses`; written as `fs:families`, `fs:claims`, `fs:reads`, `fs:writes`, `fs:open`, `fs:endings`, `fs:shapes`, `fs:standard`, `fs:loses`. A claim only orders the choice among installed formats; it never grants a right.
+
+### Gates (`gen_catalog.py --check`, each with a red test in `tests/test_format_directory.py`)
+1. an unknown family, an unknown parent, a cycle, a parent listed after its child: refused;
+2. a format offer naming a family that is not in the table (also when there is no table): refused;
+3. `*/*`, `*`, `image/*` in a media type, a claim or an assignment; more media types than the bound: refused;
+4. one media type assigned twice; an assignment naming a node that does not offer that media type (or no format offer at all); an order list that repeats a node or names a missing node: refused;
+5. `open = "closed"` with `writes = true`: refused;
+6. keys: lower-case words joined by `-` or `.`, at most `max_key_length` characters;
+7. the bounds (`max_families`, `max_parents`, `max_depth`, `max_media_types`, `max_order`, `max_key_length`) are a CEILING in `data/catalog-policy.toml` with a FLOOR in code (`scripts/format_policy.py`): the code takes the smaller of policy and hard ceiling; a bound that is absent, 0, negative or not a whole number, and a value above the hard ceiling, are refused. A policy edit cannot remove a bound.
+The reader repeats gates 1-4, 6 and 7 at read time (an empty graph with a named reason for the whole directory, never a partial one); that is the job of fs-catalog-appstream, not of this repo.
+
+### Serial rule (anti-rollback)
+A schema-2 catalog (root `fs-schema="2"` or an `<fs-directory>`) without a `fs-serial` that is a positive whole number is refused by `--check` (also for the published `catalog.xml`) and the generator refuses to write it. The reader never reads a missing serial as 0; the last accepted serial is kept by the trust objects, never by the reader.

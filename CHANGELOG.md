@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased (format directory, Catalog side)
+
+- Added: the format directory. `data/format-directory.toml` (families parents first with titles in `en` and `de`, order, media type assignments; empty today) and `data/catalog-policy.toml` (bounds as a ceiling with a floor in code). With at least one family the generator writes `fs-schema="2"` and ONE `<fs-directory>` element inside `<components>`, covered by the same signature; with none, `catalog.xml` is byte-identical to before (tested). New offer kind `format` (installable offer with `families`, `claims`, `reads`, `writes`, `open`, `endings`, `shapes`, `standard`, `loses`).
+- Added: `--check` gates 1-7 of the paper (families, a format never creates a family, no wildcard media type, assignments and order, closed with writes, key syntax, policy ceiling/floor) and the serial rule (a schema-2 catalog without a positive `fs-serial` is refused). New scripts `scripts/format_directory.py`, `scripts/format_policy.py`; workflows list them (test.yml py_compile, sign.yml paths). Docs: `docs/format.md`, `docs/format.de.md`. Tests: `tests/test_format_directory.py`. AI help: Written with AI help, Claude Sonnet 5.5.
+
 ## Unreleased (packages module 0.6.0)
 
 - `packages.toml`: the module `fs-module-packages` moves from tag v0.5.1 to v0.6.0 (0.9 contract family; the stopgap of 0.5.1 is gone because the rpm object no longer starts dnf per package; the Installed page reads in about 2 seconds). AI help: Written with AI help, Claude Sonnet 5.5.

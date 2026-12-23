@@ -7,3 +7,6 @@
 - [x] 22.12. The sign job checks the shape of the downloaded files before signing: the XML parses, only catalog.xml and catalog.drafts/ regular files, no symlinks (re-check with the Python schema checker, no Rust build)
 - [x] 22.12. The hash of the generate job covers the drafts too, and the workflow comment says "transport check" (the hash is written by the same job as the file, so it is not a trust boundary)
 - [x] 22.12. The release note says what the catalog signature means: made by our pipeline from packages.toml at commit X; it does not mean a person checked the content
+- [x] 24.12. Format directory, Catalog side: policy and data files, `<fs-directory>` carrier with `fs-schema="2"`, gates 1-7 with red tests, serial rule, docs en and de (unreviewed/format-directory)
+- [ ] 24.12. Format directory: the reader in fs-catalog-appstream (`SignedDirectory`, gates again at read time, rollback by serial in the trust objects) and the real families in `data/format-directory.toml` (a reviewed Catalog change; empty today so the signed bytes do not change)
+- [ ] 24.12. Format directory: a row that a fixture format offer passes `--check` AND is accepted by the offer-to-install route of fs-module-packages (paper section 9 d); the carrier `fs-schema` hyphen variant run against the released readers

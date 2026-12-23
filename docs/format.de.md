@@ -76,3 +76,23 @@ Icons und Bilder werden nur über https geladen (auch nach Weiterleitungen, `--p
 `examples/packages.example.toml` zeigt jedes Feld; `examples/catalog.example.xml` ist, was der Generator daraus macht (offline, von den Tests geprüft);
 `examples/make_images.py` erzeugt die Bilder (für dieses Repo erzeugt, CC0-1.0). Tests: `python3 -I -m unittest discover -s tests`.
 Goldene Datei nach gewollter Änderung erneuern: `python3 -I tests/support.py --write-golden`.
+
+## Das Formatverzeichnis (`fs-schema="2"`, `<fs-directory>`)
+Die Familien der Dateiformate, ihre Reihenfolge und die Zuordnung der Medientypen liegen IM signierten `catalog.xml` (eine Datei, eine Signatur). Sie sind Daten des Catalog-Repos: `data/format-directory.toml` (siehe `examples/format-directory.example.toml`) und die Grenzen in `data/catalog-policy.toml`. Ein Format-Paket legt nie eine Familie an; eine neue Familie ist eine geprüfte Änderung des Catalog.
+- **Träger** (entschieden durch die M2-Probe, `.scratch/c3/work/m2-carrier/RESULT.md`): EIN Kindelement `<fs-directory>` als letztes Kind von `<components>` und das Wurzelattribut `fs-schema="2"` (Bindestrich-Stil wie `fs-serial` und `fs-expires`; nie ein `fs:`-Präfix, das `xmlns:fs` braucht und frühere Leser die ganze Datei ablehnen lässt; nie eine Pseudo-Komponente, die frühere Leser als Angebot listen). Ausgelieferte Leser (fs-catalog-appstream 0.3.1, 0.4.0, 0.5.0) lesen dieselben Angebote, listen nichts Zusätzliches und melden keinen Fehler (geprüft für das Element; `fs-schema` ist der Bindestrich-Stil des vorhandenen `fs-serial`, genau diese Variante wurde nicht ausgeführt).
+- **Inhalt**: `<family key parents>` mit `<title xml:lang="en">` und `<title xml:lang="de">` (ein Textobjekt, beide Sprachen Pflicht), `<order nodes="a b c"/>`, `<assign mediatype node/>`. Ein Knotenschlüssel ist die id eines Format-Angebots (`kind = "format"`).
+- **Kein Verzeichnis, keine Änderung**: ohne Datei oder ohne `[[family]]` schreibt der Generator genau die alten Bytes (Schema 1, kein Element). `fs-schema="2"` schreibt auch `schema = 2` aus `packages.toml`; Leser suchen das Element, nicht allein die Zahl.
+- **Format-Angebote** (`kind = "format"`, ein normales installierbares Angebot; braucht `schema = 2` und `min_store` wie `server`): `mediatypes`, `families` (Familienschlüssel des Verzeichnisses), `claims` (`read write detect convert`), `reads`, `writes`, `open`, `endings`, `shapes`, `standard`, `loses`; geschrieben als `fs:families`, `fs:claims`, `fs:reads`, `fs:writes`, `fs:open`, `fs:endings`, `fs:shapes`, `fs:standard`, `fs:loses`. Ein Anspruch ordnet nur die Wahl unter installierten Formaten; er gibt nie ein Recht.
+
+### Tore (`gen_catalog.py --check`, je ein roter Test in `tests/test_format_directory.py`)
+1. unbekannte Familie, unbekannter Elternteil, Zyklus, Elternteil nach dem Kind gelistet: abgelehnt;
+2. ein Format-Angebot nennt eine Familie, die nicht in der Tabelle steht (auch ohne Tabelle): abgelehnt;
+3. `*/*`, `*`, `image/*` in einem Medientyp, Anspruch oder einer Zuordnung; mehr Medientypen als die Grenze: abgelehnt;
+4. ein Medientyp doppelt zugeordnet; eine Zuordnung nennt einen Knoten, der den Medientyp nicht anbietet (oder gar kein Format-Angebot ist); eine Reihenfolge wiederholt einen Knoten oder nennt einen fehlenden: abgelehnt;
+5. `open = "closed"` mit `writes = true`: abgelehnt;
+6. Schlüssel: kleingeschriebene Wörter, verbunden mit `-` oder `.`, höchstens `max_key_length` Zeichen;
+7. die Grenzen (`max_families`, `max_parents`, `max_depth`, `max_media_types`, `max_order`, `max_key_length`) sind eine OBERGRENZE in `data/catalog-policy.toml` mit einem BODEN im Code (`scripts/format_policy.py`): der Code nimmt den kleineren Wert aus Policy und harter Obergrenze; eine fehlende, 0, negative oder nicht ganzzahlige Grenze und ein Wert über der harten Obergrenze werden abgelehnt. Eine Änderung der Policy kann keine Grenze entfernen.
+Der Leser wiederholt die Tore 1-4, 6 und 7 beim Lesen (leerer Graph mit benanntem Grund für das ganze Verzeichnis, nie ein Teil-Graph); das ist Aufgabe von fs-catalog-appstream, nicht dieses Repos.
+
+### Seriennummer-Regel (Schutz vor Rückspielen)
+Ein Schema-2-Katalog (Wurzel `fs-schema="2"` oder ein `<fs-directory>`) ohne `fs-serial` als positive ganze Zahl wird von `--check` abgelehnt (auch für das veröffentlichte `catalog.xml`), und der Generator schreibt ihn nicht. Der Leser liest eine fehlende Seriennummer nie als 0; die zuletzt akzeptierte Nummer führen die Vertrauensobjekte, nie der Leser.
