@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (fs-starter 0.15.6)
+
+- `packages.toml`: the starter `fs-kernel-starter` moves from tag v0.15.5 to v0.15.6 (signed x86_64 and aarch64 rpm on the release).
+
 ## Unreleased (fs-module-task offer)
 
 - `packages.toml`: the offer `fs-module-task` (repo fs-module-task, tag v0.1.1, noarch rpm, kind component; needs the offers `fs-object-host` and `fs-module-person`).
