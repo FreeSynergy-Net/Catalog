@@ -91,14 +91,14 @@ name = "FreeSynergy.Tasks"
 summary = "Tasks, dependencies and boards"
 description = { en = "Plan and track tasks as JSCalendar tasks, with dependencies and boards.", de = "Aufgaben als JSCalendar-Aufgaben planen und verfolgen, mit Abhängigkeiten und Boards." }
 repo = "FreeSynergy-Net/fs-tasks"
-tag = "v0.0.22"
+tag = "v0.0.23"
 asset = "fs-tasks-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "program"
 maker = "FreeSynergy"
 icon = "https://raw.githubusercontent.com/FreeSynergy-Net/Catalog/main/icons/fs-tasks.png"
 icon_sha256 = "c49b372c7916ffbf5193e0ed6f2fc3117263ba377f63d17d45b6a85fb28c6327"
-requires_offers = ["fs-module-planning", "fs-frontend-tasks-board"]
+requires_offers = ["fs-module-planning", "fs-module-task", "fs-frontend-tasks-board"]
 
 [[package]]
 id = "fs-settings"
@@ -555,8 +555,20 @@ name = "FreeSynergy.Tasks: board window"
 summary = "Window of Tasks with the board"
 description = { en = "Window of Tasks with the board.", de = "Fenster von Tasks mit dem Board." }
 repo = "FreeSynergy-Net/fs-tasks"
-tag = "v0.0.22"
+tag = "v0.0.23"
 asset = "fs-frontend-tasks-board-{version}-1.noarch.rpm"
+format = "rpm"
+kind = "component"
+maker = "FreeSynergy"
+
+[[package]]
+id = "fs-frontend-tasks-tasks-list"
+name = "FreeSynergy.Tasks: list window"
+summary = "Window of Tasks with the task list"
+description = { en = "Window of Tasks with the task list.", de = "Fenster von Tasks mit der Aufgabenliste." }
+repo = "FreeSynergy-Net/fs-tasks"
+tag = "v0.0.23"
+asset = "fs-frontend-tasks-tasks-list-{version}-1.noarch.rpm"
 format = "rpm"
 kind = "component"
 maker = "FreeSynergy"
