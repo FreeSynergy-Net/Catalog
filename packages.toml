@@ -315,6 +315,19 @@ kind = "component"
 maker = "FreeSynergy"
 
 [[package]]
+id = "fs-module-task"
+name = "FreeSynergy.Task module"
+summary = "The Task as one object kind"
+description = { en = "The task module: the Task as one object kind (title, priority, start and due, duration, budget, labels), served by the object host. Programs use it through the starter.", de = "Das Modul task: die Aufgabe als eine Objektart (Titel, Priorität, Beginn und Frist, Dauer, Budget, Etiketten), bedient vom Objekt-Host. Programme nutzen es über den Starter." }
+repo = "FreeSynergy-Net/fs-module-task"
+tag = "v0.1.1"
+asset = "fs-module-task-{version}-1.noarch.rpm"
+format = "rpm"
+kind = "component"
+maker = "FreeSynergy"
+requires_offers = ["fs-object-host", "fs-module-person"]
+
+[[package]]
 id = "fs-module-planning"
 name = "FreeSynergy.Planning module"
 summary = "Tasks and their dependencies"

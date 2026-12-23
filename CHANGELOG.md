@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (fs-module-task offer)
+
+- `packages.toml`: the offer `fs-module-task` (repo fs-module-task, tag v0.1.1, noarch rpm, kind component; needs the offers `fs-object-host` and `fs-module-person`).
+
 ## Unreleased (fs-workflows offers)
 
 - `packages.toml`: the offers `fs-workflows` (program, working version) and `fs-frontend-workflows-workflows` (its window) at tag v0.0.2 of fs-workflows; `requires_offers` = the module `fs-module-workflow` (its rpm needs `fs-module-workflow >= 0.3.0`) and the window. No icon yet (card). AI-assisted by Claude Sonnet 5.5.
