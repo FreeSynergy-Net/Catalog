@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<components version="1.0" origin="freesynergy" fs-serial="1797983220" fs-expires="1801007220">
+<components version="1.0" origin="freesynergy" fs-serial="1797988646" fs-expires="1801012646">
   <component type="desktop-application">
     <id>fs-installer</id>
     <name>Installer</name>
@@ -664,6 +664,35 @@
       <value key="fs:maker">FreeSynergy</value>
       <value key="fs:fields.Person">name:name</value>
       <value key="fs:fields.Profile">uid:text,kind:choice,language:language,prodId:text,created:dateTime,updated:dateTime,members:reference,relatedTo:reference,name:name,nicknames:text,organizations:text,titles:text,grammaticalGender:choice,pronouns:text,emails:email,onlineServices:link,phones:phone,preferredLanguages:language,calendars:link,schedulingAddresses:link,addresses:address,cryptoKeys:link,directories:link,links:link,media:image,anniversaries:date,keywords:keywords,notes:multilineText,personalInfo:text,describes:reference</value>
+    </custom>
+  </component>
+  <component type="addon">
+    <id>fs-module-task</id>
+    <name>Task module</name>
+    <summary>The Task as one object kind</summary>
+    <description xml:lang="en"><p>The task module: the Task as one object kind (title, priority, start and due, duration, budget, labels), served by the object host. Programs use it through the starter.</p></description>
+    <description xml:lang="de"><p>Das Modul task: die Aufgabe als eine Objektart (Titel, Priorität, Beginn und Frist, Dauer, Budget, Etiketten), bedient vom Objekt-Host. Programme nutzen es über den Starter.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-task</url>
+    <requires>
+      <id>fs-object-host</id>
+      <id>fs-module-person</id>
+    </requires>
+    <releases>
+      <release version="0.1.1" date="2026-12-23">
+        <artifacts>
+          <artifact type="binary">
+            <location>https://github.com/FreeSynergy-Net/fs-module-task/releases/download/v0.1.1/fs-module-task-0.1.1-1.noarch.rpm</location>
+            <checksum type="sha256">1ef5f541b190aebe89d4d7a55b62681b964e1abc32b44b6700b37fd9fed095fd</checksum>
+            <size type="download">17605</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-task/releases/download/v0.1.1/fs-module-task-0.1.1-1.noarch.rpm.asc</value>
+      <value key="fs:maker">FreeSynergy</value>
     </custom>
   </component>
   <component type="addon">
