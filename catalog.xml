@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<components version="1.0" origin="freesynergy" fs-serial="1798053711" fs-expires="1801077711">
+<components version="1.0" origin="freesynergy" fs-serial="1798065004" fs-expires="1801089004">
   <component type="desktop-application">
     <id>fs-installer</id>
     <name>Installer</name>
@@ -611,17 +611,17 @@
     <description xml:lang="de"><p>Das Modul packages: Pakete installieren, aktualisieren und entfernen. Programme nutzen es über den Starter.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-packages</url>
     <releases>
-      <release version="0.5.1" date="2026-12-23">
+      <release version="0.6.0" date="2026-12-23">
         <artifacts>
           <artifact type="binary" platform="x86_64-linux-gnu">
-            <location>https://github.com/FreeSynergy-Net/fs-module-packages/releases/download/v0.5.1/fs-module-packages-0.5.1-1.x86_64.rpm</location>
-            <checksum type="sha256">6989fc267c87076114471a88fb49e4bbf6e58fd9c3251381d4018b2e799d541a</checksum>
-            <size type="download">12490905</size>
+            <location>https://github.com/FreeSynergy-Net/fs-module-packages/releases/download/v0.6.0/fs-module-packages-0.6.0-1.x86_64.rpm</location>
+            <checksum type="sha256">af9faabc7dc2dc78646f6e4501783f1a9d2c271e8c852c97b752a92770aab511</checksum>
+            <size type="download">12619640</size>
           </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-packages/releases/download/v0.5.1/fs-module-packages-0.5.1-1.aarch64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-module-packages/releases/download/v0.5.1/fs-module-packages-0.5.1-1.aarch64.rpm</location>
-            <checksum type="sha256">abbb3c0d1a027cd324792186e2e33115900c19fb44545f2cf348dda707d6331a</checksum>
-            <size type="download">11674402</size>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-packages/releases/download/v0.6.0/fs-module-packages-0.6.0-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-module-packages/releases/download/v0.6.0/fs-module-packages-0.6.0-1.aarch64.rpm</location>
+            <checksum type="sha256">5182c10dcb3f9fe1fa52562513fdef8f5d1be389c6a4d6e87480aae449e84a0e</checksum>
+            <size type="download">11792714</size>
           </artifact>
         </artifacts>
       </release>
@@ -629,7 +629,7 @@
     <custom>
       <value key="fs:kind">component</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-packages/releases/download/v0.5.1/fs-module-packages-0.5.1-1.x86_64.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-packages/releases/download/v0.6.0/fs-module-packages-0.6.0-1.x86_64.rpm.asc</value>
       <value key="fs:maker">FreeSynergy</value>
       <value key="fs:fields.Package">label:text,version:text,state:choice,system:text,with:text,reason:text</value>
       <value key="fs:fields.PackageJob">label:text,command:text,state:text,reason:text,why:text,with:text</value>
