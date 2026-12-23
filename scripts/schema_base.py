@@ -12,9 +12,10 @@ KINDS = {
     "theme": "addon",
     "server": "service",
     "icon-theme": "icon-theme",
+    "format": "addon",  # a file format (docs/format.md, format directory); it is a normal installable offer
 }
 # Kinds that stores before the one with the fixed reader drop (they skip the entry with "unknown fs:kind").
-NEW_KINDS = ("server", "icon-theme")
+NEW_KINDS = ("server", "icon-theme", "format")
 
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
 UUID7 = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")

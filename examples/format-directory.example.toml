@@ -1,0 +1,22 @@
+# Example of data/format-directory.toml (used by the tests). Families come parents first; a root family has `parents = []`.
+# Order (a top-level key: it comes BEFORE the first table) among the formats (node keys = ids of the format offers).
+order = ["fs-format-png", "fs-format-jpeg"]
+
+[[family]]
+key = "picture"
+parents = []
+title = { en = "Picture", de = "Bild" }
+
+[[family]]
+key = "raster"
+parents = ["picture"]
+title = { en = "Raster picture", de = "Rasterbild" }
+
+# One media type is assigned to one node, and the node must offer that media type.
+[[assign]]
+mediatype = "image/png"
+node = "fs-format-png"
+
+[[assign]]
+mediatype = "image/jpeg"
+node = "fs-format-jpeg"

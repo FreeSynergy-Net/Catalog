@@ -1,0 +1,12 @@
+# Bounds of the catalog (data, not code). Read by scripts/format_policy.py.
+# Every number is a CEILING for what this catalog may carry; the code has a hard ceiling of its own and takes the smaller of the two,
+# so an edit here can lower a bound but never remove it. A bound that is absent, zero, negative or not a whole number is refused.
+# Changing this file is a reviewed change of the Catalog (docs/format.md, gate 7).
+
+[format-directory]
+max_families = 64          # families in data/format-directory.toml
+max_parents = 4            # parents of one family, and families named by one format
+max_depth = 6              # longest chain family -> parent -> ... (a root family has depth 1)
+max_media_types = 32       # media types of one format offer
+max_order = 1024           # nodes in the order list
+max_key_length = 64        # characters of a family key and of a node key

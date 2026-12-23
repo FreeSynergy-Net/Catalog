@@ -63,6 +63,8 @@ def custom_values(p, kind, format_, signature_url):
             vals.append(("fs:description-wiki-lang", w["lang"]))
     if p.get("min_store"):
         vals.append(("fs:min-store", p["min_store"]))
+    if kind == "format":
+        vals += format_values(p)
     # what the package declares (derived by the generator from the package's own catalog/types.bin through `fs-blueprint types-fields`, never typed by hand):
     # `fs:fields.<kind>` = `name:basic,name:basic`; `uses` (a table of the packages file) = `fs:uses.<module>` = `kind,kind`
     for kind_name, fields in sorted(p.get("declared_fields", {}).items()):
@@ -70,6 +72,21 @@ def custom_values(p, kind, format_, signature_url):
     for module, kinds in sorted(p.get("uses", {}).items()):
         vals.append((f"fs:uses.{module}", ",".join(kinds)))
     return "".join(f"\n      <value key={quoteattr(k)}>{escape(str(v))}</value>" for k, v in vals)
+
+
+def format_values(p):
+    """The `fs:` values of a format offer (kind = format), copied from packages.toml: nobody types them twice. Lists are space-separated words."""
+    vals = []
+    for field, key in (("families", "fs:families"), ("claims", "fs:claims"), ("endings", "fs:endings"), ("shapes", "fs:shapes"), ("loses", "fs:loses")):
+        if p.get(field):
+            vals.append((key, " ".join(p[field])))
+    for field in ("reads", "writes"):
+        if field in p:
+            vals.append((f"fs:{field}", "true" if p[field] else "false"))
+    for field in ("standard", "open"):
+        if p.get(field):
+            vals.append((f"fs:{field}", " ".join(str(p[field]).split())))
+    return vals
 
 
 def replaces_xml(p):

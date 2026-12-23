@@ -30,6 +30,7 @@ def _load(*names):
 
 
 schema, net, checks = _load("catalog_schema", "catalog_net", "catalog_check")
+policy, directory = _load("format_policy", "format_directory")
 CTX, check, CapabilityListError, capabilities = checks.CTX, checks.check, checks.CapabilityListError, checks.capabilities
 Skip, Draft, Transient, fetch = net.Skip, net.Draft, net.Transient, net.fetch
 
@@ -321,6 +322,34 @@ def previous(component_id):
     return None
 
 
+def catalog_text(body, serial, expires, schema_level, directory_block=""):
+    """The text of catalog.xml. With no directory block and schema 1 it is byte for byte what the generator always wrote. A directory block
+    (ONE `<fs-directory>` element, the last child of `<components>`) makes the catalog schema 2: `fs-schema="2"` on the root."""
+    marker = ' fs-schema="2"' if schema_level >= 2 or directory_block else ""
+    tail = f"\n{directory_block}" if directory_block else ""
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<components version="1.0" origin="freesynergy"{marker} fs-serial="{serial}" fs-expires="{expires}">\n{body}{tail}\n</components>\n'
+
+
+def format_directory(packages, root=HERE):
+    """`data/format-directory.toml` (None when there is no file or no family) after the gates 1-7: exits with all findings at once.
+    The bounds come from `data/catalog-policy.toml` (a ceiling with a floor in code, format_policy.py)."""
+    data = None
+    try:
+        with open(f"{root}/data/format-directory.toml", "rb") as handle:
+            data = tomllib.load(handle)
+    except FileNotFoundError:
+        pass
+    raw = policy.load(f"{root}/data/catalog-policy.toml")
+    needed = bool((data or {}).get("family")) or any(isinstance(p, dict) and p.get("kind") == "format" for p in packages)
+    bounds, problems = policy.effective_bounds(raw) if (raw is not None or needed) else (dict(policy.HARD_CEILING), [])
+    issues = [schema.Issue(True, "catalog-policy", "bounds", why) for why in problems]
+    issues += directory.check(data, packages, bounds)
+    errors = [str(i) for i in issues if i.error]
+    if errors:
+        sys.exit("the format directory is not valid:\n  " + "\n  ".join(errors))
+    return data if (data or {}).get("family") else None
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if "--capabilities" in sys.argv:  # --capabilities FILE: the capability list from a local file (offline)
@@ -339,7 +368,13 @@ def main():
     checks.read_settings(data)
     check(packages)  # all findings at once, before any network use
     CTX["checked"] = True
+    wanted_directory = format_directory(packages)
     if "--check" in sys.argv:
+        if os.path.exists(f"{HERE}/catalog.xml"):  # the published file: a schema-2 catalog without a serial is refused (anti-rollback needs it)
+            with open(f"{HERE}/catalog.xml", encoding="utf-8") as f:
+                found = [str(i) for i in directory.root_issues(f.read()) if i.error]
+            if found:
+                sys.exit("catalog.xml is not valid:\n  " + "\n  ".join(found))
         print(f"{len(packages)} packages checked, schema {CTX['schema']}: no errors")
         return
     blocks, skipped, drafts = [], 0, []
@@ -378,8 +413,12 @@ def main():
     # CI regenerates and signs twice a week, so a mirror that keeps serving an old copy is refused after five weeks.
     serial = int(time.time())
     expires = serial + VALID_DAYS * 24 * 3600
+    text = catalog_text(body, serial, expires, CTX["schema"], directory.directory_xml(wanted_directory))
+    found = [str(i) for i in directory.root_issues(text) if i.error]
+    if found:
+        sys.exit("the generated catalog.xml is not valid, nothing written:\n  " + "\n  ".join(found))
     with open(f"{HERE}/catalog.xml", "w") as f:
-        f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<components version="1.0" origin="freesynergy"{' fs-schema="2"' if CTX['schema'] >= 2 else ''} fs-serial="{serial}" fs-expires="{expires}">\n{body}\n</components>\n')
+        f.write(text)
 
 
 if __name__ == "__main__":
