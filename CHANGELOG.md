@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (packages module 0.5.0)
+
+- `packages.toml`: the module `fs-module-packages` moves from tag v0.4.3 to v0.5.0 (a package that is installed outside the installer and signed with the FreeSynergy release key can be updated here and is then managed by the installer; the module is on the 0.8 contract family).
+
 ## Unreleased (catalog module 0.11.2)
 
 - `packages.toml`: the module `fs-module-catalog` moves from tag v0.11.1 to v0.11.2 (the offer pages answer with their type, so the packages module can list programs installed outside the installer).
