@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (packages module 0.4.3)
+
+- `packages.toml`: the module `fs-module-packages` moves from tag v0.4.2 to v0.4.3 (the Installed page lists the programs installed outside the installer).
+
 ## Unreleased (fs-tasks 0.0.23)
 
 - `packages.toml`: the program `fs-tasks` moves from v0.0.22 to v0.0.23 and now needs the module `fs-module-task` (its rpm requires `fs-module-task >= 0.1.1`); its board window moves to v0.0.23; the new offer `fs-frontend-tasks-tasks-list` (the list window, same release). The same package name upgrades, so 0.0.22 is replaced by 0.0.23 (no conflict).
