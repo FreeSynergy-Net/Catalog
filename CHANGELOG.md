@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (packages module 0.6.0)
+
+- `packages.toml`: the module `fs-module-packages` moves from tag v0.5.1 to v0.6.0 (0.9 contract family; the stopgap of 0.5.1 is gone because the rpm object no longer starts dnf per package; the Installed page reads in about 2 seconds). AI help: Written with AI help, Claude Sonnet 5.5.
+
 ## Unreleased (packages module 0.5.1)
 
 - `packages.toml`: the module `fs-module-packages` moves from tag v0.5.0 to v0.5.1 (the Installed page no longer times out on a machine with many programs: the system questions of the listing run in parallel; state words and a question before uninstall). AI help: Written with AI help, Claude Sonnet 5.5.
