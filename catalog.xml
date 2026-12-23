@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<components version="1.0" origin="freesynergy" fs-serial="1797990322" fs-expires="1801014322">
+<components version="1.0" origin="freesynergy" fs-serial="1797995112" fs-expires="1801019112">
   <component type="desktop-application">
     <id>fs-installer</id>
     <name>Installer</name>
@@ -157,21 +157,22 @@
     <name>Tasks</name>
     <summary>Working version: Tasks, dependencies and boards</summary>
     <summary xml:lang="de">Arbeitsversion: Aufgaben, Abhängigkeiten und Boards</summary>
-    <description xml:lang="en"><p>Working version: Plan and track tasks as JSCalendar tasks, with dependencies and boards.</p></description>
-    <description xml:lang="de"><p>Arbeitsversion: Aufgaben als JSCalendar-Aufgaben planen und verfolgen, mit Abhängigkeiten und Boards.</p></description>
+    <description xml:lang="en"><p>Working version: Plan and follow tasks on a board whose columns come from each task's progress. Tasks are stored as standard calendar tasks, and the planning module can tell which task depends on which. The old command line and the iCalendar import and export of the earlier program are not available in this version.</p></description>
+    <description xml:lang="de"><p>Arbeitsversion: Plane und verfolge Aufgaben auf einem Board, dessen Spalten sich aus dem Fortschritt der einzelnen Aufgaben ergeben. Die Aufgaben werden als Standard-Kalenderaufgaben gespeichert, und das Planungsmodul kann ermitteln, welche Aufgabe von welcher abhängt. Die Kommandozeile und der iCalendar-Import und -Export des früheren Programms gibt es in dieser Version nicht.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-tasks</url>
     <icon type="remote" fs-sha256="c49b372c7916ffbf5193e0ed6f2fc3117263ba377f63d17d45b6a85fb28c6327">https://raw.githubusercontent.com/FreeSynergy-Net/Catalog/main/icons/fs-tasks.png</icon>
     <requires>
       <id>fs-module-planning</id>
+      <id>fs-module-task</id>
       <id>fs-frontend-tasks-board</id>
     </requires>
     <releases>
-      <release version="0.0.22" date="2026-12-16">
+      <release version="0.0.23" date="2026-12-23">
         <artifacts>
           <artifact type="binary">
-            <location>https://github.com/FreeSynergy-Net/fs-tasks/releases/download/v0.0.22/fs-tasks-0.0.22-1.noarch.rpm</location>
-            <checksum type="sha256">ddd607ebc6da93d46594505358e065f568962b16706758d5ef6389c3a65f4531</checksum>
-            <size type="download">22161</size>
+            <location>https://github.com/FreeSynergy-Net/fs-tasks/releases/download/v0.0.23/fs-tasks-0.0.23-1.noarch.rpm</location>
+            <checksum type="sha256">b56c9c4de7a1b13ff35c7522325abaf829ed92f4bfff1dc4ad45c32a689c7710</checksum>
+            <size type="download">24801</size>
           </artifact>
         </artifacts>
       </release>
@@ -179,7 +180,7 @@
     <custom>
       <value key="fs:kind">program</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-tasks/releases/download/v0.0.22/fs-tasks-0.0.22-1.noarch.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-tasks/releases/download/v0.0.23/fs-tasks-0.0.23-1.noarch.rpm.asc</value>
       <value key="fs:maker">FreeSynergy</value>
     </custom>
   </component>
@@ -1218,12 +1219,12 @@
     <description xml:lang="de"><p>Fenster von Tasks mit dem Board.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-tasks</url>
     <releases>
-      <release version="0.0.22" date="2026-12-16">
+      <release version="0.0.23" date="2026-12-23">
         <artifacts>
           <artifact type="binary">
-            <location>https://github.com/FreeSynergy-Net/fs-tasks/releases/download/v0.0.22/fs-frontend-tasks-board-0.0.22-1.noarch.rpm</location>
-            <checksum type="sha256">3fd0e22c03950b21ad588dc64295fa5b6f51aa6f0e55ff0194243e9266d58e96</checksum>
-            <size type="download">15702</size>
+            <location>https://github.com/FreeSynergy-Net/fs-tasks/releases/download/v0.0.23/fs-frontend-tasks-board-0.0.23-1.noarch.rpm</location>
+            <checksum type="sha256">c6b8c0176a80a418cf1de0d5503fd6651d3830dddb8a729eb8c9cf8b0262ebd5</checksum>
+            <size type="download">15703</size>
           </artifact>
         </artifacts>
       </release>
@@ -1231,7 +1232,32 @@
     <custom>
       <value key="fs:kind">component</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-tasks/releases/download/v0.0.22/fs-frontend-tasks-board-0.0.22-1.noarch.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-tasks/releases/download/v0.0.23/fs-frontend-tasks-board-0.0.23-1.noarch.rpm.asc</value>
+      <value key="fs:maker">FreeSynergy</value>
+    </custom>
+  </component>
+  <component type="addon">
+    <id>fs-frontend-tasks-tasks-list</id>
+    <name>Tasks: list window</name>
+    <summary>Window of Tasks with the task list</summary>
+    <description xml:lang="en"><p>Window of Tasks with the task list.</p></description>
+    <description xml:lang="de"><p>Fenster von Tasks mit der Aufgabenliste.</p></description>
+    <url type="homepage">https://github.com/FreeSynergy-Net/fs-tasks</url>
+    <releases>
+      <release version="0.0.23" date="2026-12-23">
+        <artifacts>
+          <artifact type="binary">
+            <location>https://github.com/FreeSynergy-Net/fs-tasks/releases/download/v0.0.23/fs-frontend-tasks-tasks-list-0.0.23-1.noarch.rpm</location>
+            <checksum type="sha256">19915d24893c08612181e5b49d4afbe3d35a6d69c13037b825daa48042e5415d</checksum>
+            <size type="download">13349</size>
+          </artifact>
+        </artifacts>
+      </release>
+    </releases>
+    <custom>
+      <value key="fs:kind">component</value>
+      <value key="fs:format">rpm</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-tasks/releases/download/v0.0.23/fs-frontend-tasks-tasks-list-0.0.23-1.noarch.rpm.asc</value>
       <value key="fs:maker">FreeSynergy</value>
     </custom>
   </component>
