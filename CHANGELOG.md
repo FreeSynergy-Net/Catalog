@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (catalog module 0.11.2)
+
+- `packages.toml`: the module `fs-module-catalog` moves from tag v0.11.1 to v0.11.2 (the offer pages answer with their type, so the packages module can list programs installed outside the installer).
+
 ## Unreleased (packages module 0.4.3)
 
 - `packages.toml`: the module `fs-module-packages` moves from tag v0.4.2 to v0.4.3 (the Installed page lists the programs installed outside the installer).

@@ -257,7 +257,7 @@ name = "FreeSynergy.Catalog module"
 summary = "What catalog sources offer"
 description = { en = "The catalog module: What catalog sources offer. Programs use it through the starter.", de = "Das Modul catalog: Was Katalogquellen anbieten. Programme nutzen es über den Starter." }
 repo = "FreeSynergy-Net/fs-module-catalog"
-tag = "v0.11.1"
+tag = "v0.11.2"
 asset = "fs-module-catalog-{version}-1.x86_64.rpm"
 format = "rpm"
 kind = "component"
