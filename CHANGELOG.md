@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (packages module 0.5.1)
+
+- `packages.toml`: the module `fs-module-packages` moves from tag v0.5.0 to v0.5.1 (the Installed page no longer times out on a machine with many programs: the system questions of the listing run in parallel; state words and a question before uninstall). AI help: Written with AI help, Claude Sonnet 5.5.
+
 ## Unreleased (workflow module 0.4.2)
 
 - `packages.toml`: the module `fs-module-workflow` moves from tag v0.3.0 to v0.4.2 (the package ships the flow files below /usr/share/freesynergy/workflows/<module>, 16 files; the Windows package has a place for them).
