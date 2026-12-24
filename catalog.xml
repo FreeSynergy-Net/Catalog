@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<components version="1.0" origin="freesynergy" fs-serial="1798112494" fs-expires="1801136494">
+<components version="1.0" origin="freesynergy" fs-serial="1798115819" fs-expires="1801139819">
   <component type="desktop-application">
     <id>fs-installer</id>
     <name>Installer</name>
@@ -503,17 +503,17 @@
     <description xml:lang="de"><p>Das Modul catalog: Was Katalogquellen anbieten. Programme nutzen es über den Starter.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-catalog</url>
     <releases>
-      <release version="0.12.0" date="2026-12-24">
+      <release version="0.12.1" date="2026-12-24">
         <artifacts>
           <artifact type="binary" platform="x86_64-linux-gnu">
-            <location>https://github.com/FreeSynergy-Net/fs-module-catalog/releases/download/v0.12.0/fs-module-catalog-0.12.0-1.x86_64.rpm</location>
-            <checksum type="sha256">f27a3fa1bee1a696281cb6696cb597791f949ad2e218439e23edb1df5ea8ef3e</checksum>
-            <size type="download">14610006</size>
+            <location>https://github.com/FreeSynergy-Net/fs-module-catalog/releases/download/v0.12.1/fs-module-catalog-0.12.1-1.x86_64.rpm</location>
+            <checksum type="sha256">07033096a29d0c32f97aa102d5e6c89a64596796a35aa470f02a9cf3f2be5ea1</checksum>
+            <size type="download">14763927</size>
           </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-catalog/releases/download/v0.12.0/fs-module-catalog-0.12.0-1.aarch64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-module-catalog/releases/download/v0.12.0/fs-module-catalog-0.12.0-1.aarch64.rpm</location>
-            <checksum type="sha256">67acfa5feca7664fee16f91313ce0bc5d372f69518dfca74040fdfb0529a9fc4</checksum>
-            <size type="download">13819135</size>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-catalog/releases/download/v0.12.1/fs-module-catalog-0.12.1-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-module-catalog/releases/download/v0.12.1/fs-module-catalog-0.12.1-1.aarch64.rpm</location>
+            <checksum type="sha256">355900fd923f8681a818a41d1ccb69a252c1e7d21766385aa9623f09de72dfe6</checksum>
+            <size type="download">13947948</size>
           </artifact>
         </artifacts>
       </release>
@@ -521,7 +521,7 @@
     <custom>
       <value key="fs:kind">component</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-catalog/releases/download/v0.12.0/fs-module-catalog-0.12.0-1.x86_64.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-catalog/releases/download/v0.12.1/fs-module-catalog-0.12.1-1.x86_64.rpm.asc</value>
       <value key="fs:maker">FreeSynergy</value>
       <value key="fs:fields.CatalogEntry">label:text,summary:text,description:multilineText,version:text,source:text,package:reference</value>
       <value key="fs:fields.CatalogSchedule">state:choice,frequency:choice,interval:integer,next:dateTime</value>
