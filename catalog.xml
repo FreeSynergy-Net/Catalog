@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<components version="1.0" origin="freesynergy" fs-serial="1798065004" fs-expires="1801089004">
+<components version="1.0" origin="freesynergy" fs-serial="1798072452" fs-expires="1801096452">
   <component type="desktop-application">
     <id>fs-installer</id>
     <name>Installer</name>
@@ -423,27 +423,27 @@
     <description xml:lang="de"><p>Der Starter: Er startet FreeSynergy-Programme und die Moduldienste, die sie nutzen. Jedes Programm der neuen Art braucht ihn.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-kernel-starter</url>
     <releases>
-      <release version="0.15.6" date="2026-12-23">
+      <release version="0.15.7" date="2026-12-24">
         <artifacts>
           <artifact type="binary" platform="x86_64-linux-gnu">
-            <location>https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.15.6/fs-starter-0.15.6-1.x86_64.rpm</location>
-            <checksum type="sha256">d7e0a80cba91b22514ef5031859c8370d53329acb4d505eda7553be515166e16</checksum>
-            <size type="download">17610593</size>
+            <location>https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.15.7/fs-starter-0.15.7-1.x86_64.rpm</location>
+            <checksum type="sha256">ea1a49b8858aba0bec0657934eaeb2307dfe90f4c089ad05d466d2cd79b45e00</checksum>
+            <size type="download">17770595</size>
           </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.15.6/fs-starter-0.15.6-1.aarch64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.15.6/fs-starter-0.15.6-1.aarch64.rpm</location>
-            <checksum type="sha256">67fe3963aeb0de0af9ce07300eb9257e4eca1ab5505bf1a102585c0632b729a4</checksum>
-            <size type="download">16258114</size>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.15.7/fs-starter-0.15.7-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.15.7/fs-starter-0.15.7-1.aarch64.rpm</location>
+            <checksum type="sha256">8b6666d12316180f72398f8cd704861676ae36232de629d7db7586f78c0abfb8</checksum>
+            <size type="download">16376216</size>
           </artifact>
-          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.15.6/fs-starter_0.15.6-1_amd64.deb.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.15.6/fs-starter_0.15.6-1_amd64.deb</location>
-            <checksum type="sha256">cc29c72ddeb9e9f509bf42a3bef96e9a23e4406c2bf1510a520a270790129e9b</checksum>
-            <size type="download">16211056</size>
+          <artifact type="binary" platform="x86_64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.15.7/fs-starter_0.15.7-1_amd64.deb.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.15.7/fs-starter_0.15.7-1_amd64.deb</location>
+            <checksum type="sha256">36fb4914e00b6800f160f186e77cabdc79703df55e503a498f829da6c634edfc</checksum>
+            <size type="download">16315360</size>
           </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.15.6/fs-starter_0.15.6-1_arm64.deb.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.15.6/fs-starter_0.15.6-1_arm64.deb</location>
-            <checksum type="sha256">35496c74fc674d3572027db9c006265c31fc485f8f322ea26561aa0567a1eaec</checksum>
-            <size type="download">14127016</size>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="deb" fs-signature="https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.15.7/fs-starter_0.15.7-1_arm64.deb.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.15.7/fs-starter_0.15.7-1_arm64.deb</location>
+            <checksum type="sha256">48aa9d71ebf16f3be13278db9f792629d14d3d53361292b781a8502757f504b7</checksum>
+            <size type="download">14233308</size>
           </artifact>
         </artifacts>
       </release>
@@ -451,7 +451,7 @@
     <custom>
       <value key="fs:kind">component</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.15.6/fs-starter-0.15.6-1.x86_64.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-kernel-starter/releases/download/v0.15.7/fs-starter-0.15.7-1.x86_64.rpm.asc</value>
       <value key="fs:maker">FreeSynergy</value>
     </custom>
   </component>
@@ -741,17 +741,17 @@
       <id>fs-module-person</id>
     </requires>
     <releases>
-      <release version="0.11.2" date="2026-12-22">
+      <release version="0.12.0" date="2026-12-23">
         <artifacts>
           <artifact type="binary" platform="x86_64-linux-gnu">
-            <location>https://github.com/FreeSynergy-Net/fs-module-setting/releases/download/v0.11.2/fs-module-settings-0.11.2-1.x86_64.rpm</location>
-            <checksum type="sha256">b1959e68a4d0dbb900570161c3681b6cfbe7e34a3ce09c78fef13083bb98c841</checksum>
-            <size type="download">9963653</size>
+            <location>https://github.com/FreeSynergy-Net/fs-module-setting/releases/download/v0.12.0/fs-module-settings-0.12.0-1.x86_64.rpm</location>
+            <checksum type="sha256">512731905e728388a556d52e415b8e061ba4f2e3f189120c1cbfb3b2112f470b</checksum>
+            <size type="download">9963013</size>
           </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-setting/releases/download/v0.11.2/fs-module-settings-0.11.2-1.aarch64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-module-setting/releases/download/v0.11.2/fs-module-settings-0.11.2-1.aarch64.rpm</location>
-            <checksum type="sha256">a460448c0a1c0c38d49f216c27a26afea09f758dde95c4104400033f43f85980</checksum>
-            <size type="download">9346864</size>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-setting/releases/download/v0.12.0/fs-module-settings-0.12.0-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-module-setting/releases/download/v0.12.0/fs-module-settings-0.12.0-1.aarch64.rpm</location>
+            <checksum type="sha256">e851c61e2bb6bb5196d968843e0d44cabb4535c20cf67178e799c0f791f20b47</checksum>
+            <size type="download">9347510</size>
           </artifact>
         </artifacts>
       </release>
@@ -759,7 +759,7 @@
     <custom>
       <value key="fs:kind">component</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-setting/releases/download/v0.11.2/fs-module-settings-0.11.2-1.x86_64.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-setting/releases/download/v0.12.0/fs-module-settings-0.12.0-1.x86_64.rpm.asc</value>
       <value key="fs:maker">FreeSynergy</value>
     </custom>
   </component>
