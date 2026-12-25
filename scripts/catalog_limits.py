@@ -2,7 +2,7 @@
 
 Pattern: Specification - the policy file says how large an icon or a screenshot may be and for how many days a signed catalog is valid;
 the code keeps a hard ceiling for each and takes the smaller value, so an edit of the file can lower a limit but never remove it or
-raise it above the ceiling (a longer validity would widen the freeze window of an old catalog). Pure: no network."""
+raise it above the ceiling (a longer validity would widen the freeze window of an old catalog); the validity also has a floor (a catalog that lapses between two renewals freezes every store). Pure: no network."""
 import os
 import tomllib
 
@@ -12,6 +12,9 @@ HARD_CEILING = {
     "screenshot_bytes": 5 * 1024 * 1024,
     "valid_days": 35,                    # the catalog goes stale after this many days (freeze)
 }
+# The floors of the code: a smaller validity is NOT the safe side. The signed catalog is renewed on Monday and Thursday, so a validity under
+# two renewal gaps (8 days) lets the signature lapse between two renewals and every store freezes.
+HARD_FLOOR = {"valid_days": 8}
 TABLE = "limits"
 POLICY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "catalog-policy.toml")
 
@@ -29,6 +32,9 @@ def effective_limits(policy):
         if isinstance(value, bool) or not isinstance(value, int) or value < 1:
             problems.append(f"catalog-policy.toml: {name} must be a whole number of at least 1 (got {value!r}): a limit cannot be removed")
             limits[name] = ceiling
+        elif value < HARD_FLOOR.get(name, 1):
+            problems.append(f"catalog-policy.toml: {name} = {value} is below the hard floor {HARD_FLOOR[name]} of the code: raised to it")
+            limits[name] = HARD_FLOOR[name]
         elif value > ceiling:
             problems.append(f"catalog-policy.toml: {name} = {value} is above the hard ceiling {ceiling} of the code: cut to {ceiling}")
             limits[name] = ceiling
