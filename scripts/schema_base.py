@@ -19,18 +19,18 @@ def _limits():
 
 LIMITS = _limits()
 
-# fs:kind value -> AppStream component type. `server` and `icon-theme` are new in format 2.
-KINDS = {
-    "program": "desktop-application",
-    "frontend": "desktop-application",
-    "component": "addon",
-    "theme": "addon",
-    "server": "service",
-    "icon-theme": "icon-theme",
-    "format": "addon",  # a file format (docs/format.md, format directory); it is a normal installable offer
-}
-# Kinds that stores before the one with the fixed reader drop (they skip the entry with "unknown fs:kind").
-NEW_KINDS = ("server", "icon-theme", "format")
+def _kinds():
+    # by path, like the other modules of the generator (`python3 -I` has no scripts/ on the module path)
+    if "catalog_kinds" not in sys.modules:
+        spec = importlib.util.spec_from_file_location("catalog_kinds", os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalog_kinds.py"))
+        sys.modules["catalog_kinds"] = module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+    return sys.modules["catalog_kinds"].load()
+
+
+# fs:kind value -> AppStream component type, and the kinds that stores before the one with the fixed reader drop (they skip the entry with
+# "unknown fs:kind"): data in data/kinds.toml (scripts/catalog_kinds.py checks it), no list of kinds in code.
+KINDS, NEW_KINDS = _kinds()
 
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
 UUID7 = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")

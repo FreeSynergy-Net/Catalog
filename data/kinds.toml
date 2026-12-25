@@ -1,0 +1,36 @@
+# The kinds a package may have (`fs:kind`), as data: the name, the AppStream component type it is written as, and whether stores before
+# the one with the fixed reader drop it ("new": such a store skips the entry with "unknown fs:kind", so a new kind needs `min_store`).
+# Read by scripts/catalog_kinds.py; the same table is the one source for the packages module (card: kinds as one data source).
+# The ORDER is the order the error text lists them in. Adding a kind is a reviewed change of this file; the per-kind rules of
+# scripts/schema_rules.py (which fields a kind must have) are still code and need their own line.
+
+[[kind]]
+name = "program"
+component = "desktop-application"
+
+[[kind]]
+name = "frontend"
+component = "desktop-application"
+
+[[kind]]
+name = "component"
+component = "addon"
+
+[[kind]]
+name = "theme"
+component = "addon"
+
+[[kind]]
+name = "server"
+component = "service"
+new = true
+
+[[kind]]
+name = "icon-theme"
+component = "icon-theme"
+new = true
+
+[[kind]]
+name = "format"
+component = "addon"   # a file format (docs/format.md, format directory); it is a normal installable offer
+new = true
