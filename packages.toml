@@ -233,7 +233,7 @@ name = "FreeSynergy.Starter"
 summary = "Starts FreeSynergy programs and their modules"
 description = { en = "The starter: it starts FreeSynergy programs and the module services they use. Every new-style program needs it.", de = "Der Starter: Er startet FreeSynergy-Programme und die Moduldienste, die sie nutzen. Jedes Programm der neuen Art braucht ihn." }
 repo = "FreeSynergy-Net/fs-kernel-starter"
-tag = "v0.15.10"
+tag = "v0.15.11"
 asset = "fs-starter-{version}-1.x86_64.rpm"
 format = "rpm"
 kind = "component"
