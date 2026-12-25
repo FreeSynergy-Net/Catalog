@@ -346,7 +346,7 @@ name = "FreeSynergy.Settings module"
 summary = "Settings and their rules"
 description = { en = "The settings module: Settings and their rules. Programs use it through the starter.", de = "Das Modul settings: Einstellungen und ihre Regeln. Programme nutzen es über den Starter." }
 repo = "FreeSynergy-Net/fs-module-setting"
-tag = "v0.12.1"
+tag = "v0.13.0"
 asset = "fs-module-settings-{version}-1.x86_64.rpm"
 format = "rpm"
 kind = "component"
