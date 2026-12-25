@@ -8,7 +8,7 @@ name: sign
 on:
   push:
     branches: [main]
-    paths: [packages.toml, scripts/gen_catalog.py, scripts/catalog_schema.py, scripts/schema_base.py, scripts/schema_rules.py, scripts/schema_rules_content.py, scripts/schema_xml.py, scripts/catalog_net.py, scripts/catalog_check.py, scripts/check_generated_shape.py, scripts/format_directory.py, scripts/format_policy.py, data/format-directory.toml, data/catalog-policy.toml]
+    paths: [packages.toml, scripts/gen_catalog.py, scripts/catalog_schema.py, scripts/schema_base.py, scripts/schema_rules.py, scripts/schema_rules_content.py, scripts/schema_xml.py, scripts/catalog_net.py, scripts/catalog_check.py, scripts/check_generated_shape.py, scripts/format_directory.py, scripts/format_policy.py, scripts/catalog_limits.py, data/format-directory.toml, data/catalog-policy.toml]
   schedule:
     - cron: "17 4 * * 1,4"
   workflow_dispatch:

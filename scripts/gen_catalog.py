@@ -31,11 +31,12 @@ def _load(*names):
 
 schema, net, checks = _load("catalog_schema", "catalog_net", "catalog_check")
 policy, directory = _load("format_policy", "format_directory")
+LIMITS = sys.modules["catalog_limits"].LIMITS  # loaded by catalog_schema
 CTX, check, CapabilityListError, capabilities = checks.CTX, checks.check, checks.CapabilityListError, checks.capabilities
 Skip, Draft, Transient, fetch = net.Skip, net.Draft, net.Transient, net.fetch
 
 # The catalog is valid for this long; CI renews it twice a week (sign.yml), so several runs may fail before it lapses.
-VALID_DAYS = 35
+VALID_DAYS = LIMITS["valid_days"]  # data: data/catalog-policy.toml [limits]
 
 
 def gh(path):

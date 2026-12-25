@@ -1,8 +1,23 @@
 """Format 2, part 1: constants, small value checks and text helpers (pure; used by schema_rules*.py and schema_xml.py).
 
 Every helper here accepts ANY value (packages.toml is typed by people): a wrong type is "not valid", never an exception."""
+import importlib.util
+import os
 import re
+import sys
 from xml.sax.saxutils import escape, quoteattr  # noqa: F401  (re-exported for schema_xml)
+
+
+def _limits():
+    # by path, like the other modules of the generator (`python3 -I` has no scripts/ on the module path)
+    if "catalog_limits" not in sys.modules:
+        spec = importlib.util.spec_from_file_location("catalog_limits", os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalog_limits.py"))
+        sys.modules["catalog_limits"] = module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+    return sys.modules["catalog_limits"].LIMITS
+
+
+LIMITS = _limits()
 
 # fs:kind value -> AppStream component type. `server` and `icon-theme` are new in format 2.
 KINDS = {
@@ -38,8 +53,9 @@ FINGERPRINT = re.compile(r"^[0-9A-Fa-f ]{40,}$")
 CONTROL = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ud800-\udfff￾￿]")
 
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
-ICON_LIMIT = 1024 * 1024          # icons: PNG only, at most 1 MiB (as fs-packages-engine/src/icons.rs)
-SCREENSHOT_LIMIT = 5 * 1024 * 1024
+# the limits are data (data/catalog-policy.toml, table [limits]) under a hard ceiling in code
+ICON_LIMIT = LIMITS["icon_bytes"]
+SCREENSHOT_LIMIT = LIMITS["screenshot_bytes"]
 # The same rule as the store's reader (fs-packages-catalog details.rs `clear_license`).
 NOT_A_LICENSE = ("unknown", "none", "proprietary", "all rights reserved")
 

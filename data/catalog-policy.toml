@@ -10,3 +10,10 @@ max_depth = 6              # longest chain family -> parent -> ... (a root famil
 max_media_types = 32       # media types of one format offer
 max_order = 1024           # nodes in the order list
 max_key_length = 64        # characters of a family key and of a node key
+
+[limits]
+# Sizes of the pictures a package may bring and the validity of a signed catalog. Read by scripts/catalog_limits.py; each is a CEILING
+# of the code (an edit can lower a limit, never raise it above the ceiling or remove it).
+icon_bytes = 1048576        # an icon: PNG only, at most 1 MiB
+screenshot_bytes = 5242880  # a screenshot: PNG, JPEG or WebP, at most 5 MiB
+valid_days = 35             # the signed catalog expires this many days after its serial
