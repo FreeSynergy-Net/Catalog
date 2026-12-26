@@ -127,12 +127,12 @@ provisional = true
 
 # The one fallback chain the components cut gives as an example: a 3D book, then a 2D page reader, then plain text in the terminal.
 # The ids `book-3d`, `page-reader` and `plain-text` are PROPOSALS (no such packages exist yet); the renderer lists follow the example
-# (3D on Blinc and Bevy, the page reader on Blinc and Blitz, plain text on the terminal) and are placeholders too.
+# (3D on Bevy, the page reader on Blinc and Blitz, plain text on the terminal) and are placeholders too.
 
 [[components]]
 id = "book-3d"
 contract_version = "0.1.0"
-renderers = ["blinc", "bevy"]
+renderers = ["bevy"]
 fallback = "page-reader"
 provisional = true
 
