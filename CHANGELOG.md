@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (catalog data 3: component registry)
+
+- Added: `data/components.toml`, the component registry as data only: the closed list of four renderers (`blinc`, `bevy`, `html`, `terminal`), `[bounds] max_fallback_chain = 3`, and 30 components (the core and standard ids of `data/component-tiers.toml`, the role default providers `kanban`, `tree`, `table-grid`, and the one fallback chain of the components cut: `book-3d`, `page-reader`, `plain-text`). All entries are `provisional = true` (placeholder renderer lists). Read and checked with the real reader of the format crate: 0 findings. Nothing reads the file yet.
+
 ## Unreleased (catalog data 2: role registry)
 
 - Changed: `data/role-registry.toml`: kanban is marked `pending_shape = true` (`shape:grouping` stays a need, `grouping` stays out of `[shapes]`); `reparent` is a module-native word in `[words]`; `resolve` and `items_apply` are host words, unused until a component declares them; the type `name` and the role `role:name` both exist (roles are keyed `"role:<name>"`), `order` is a role only; the closed `target` list of `reference` is removed (the target is a kind name or absent); the role `tables` lists each of the sheet's field types as its own optional `field:` item; `lists` is `core = true`; `records` is marked unconfirmed. Data only. AI help: Written with AI help, Claude Sonnet 5.5.

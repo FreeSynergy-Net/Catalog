@@ -1,0 +1,213 @@
+# The COMPONENT REGISTRY, as data only (no code). Read later by the Rust catalog tool through the typed reader
+# `ComponentRegistry::from_toml` of the format crate fs-format-package-catalog (CHECKLIST card); nothing reads this file yet. The text
+# is fed to that reader only from the signed catalog, never from a local file.
+# Shape (closed keys, an unknown key refuses the file):
+#   renderers = [...]                 the closed list of renderer names; a component may name only these words.
+#   [bounds] max_fallback_chain       the longest fallback chain, in fallback steps (A, B, C is two). The reader refuses a value above
+#                                     the ceiling in code; the data may only lower it.
+#   [[components]] id, contract_version (full semantic version), renderers (names), fallback (optional component id),
+#                  provisional (optional, true = a placeholder).
+# A component runs on a renderer when its list names it; otherwise the first component of its fallback chain that does is drawn; a
+# chain MAY end in "not available on this renderer" (the 3D book has no meaning in a terminal), and that is no error.
+# Renderer fit here is by renderer NAME; whether a backend fits a platform is the platform profile's question, a separate check.
+# Component ids are the ids of data/component-tiers.toml and data/role-registry.toml (`kanban`, `lists`, `tree` and `table-grid`, the
+# default provider of the role `tables`). Adding or moving a component is a reviewed change of this file.
+# The four renderers are those of the components cut: our adapters over Blinc, Bevy and Blitz (named `html`), and the terminal.
+
+renderers = ["blinc", "bevy", "html", "terminal"]
+
+[bounds]
+max_fallback_chain = 3   # placeholder; no chain in this file is longer than two steps
+
+# Core (data/component-tiers.toml [core]). Every renderer list below is a PLACEHOLDER (all four renderers): the packages do not name
+# their renderers yet; `provisional = true` says so. `notification` and `settings` have provisional ids there too.
+
+[[components]]
+id = "core"
+contract_version = "0.1.0"
+renderers = ["blinc", "bevy", "html", "terminal"]
+provisional = true
+
+[[components]]
+id = "render"
+contract_version = "0.1.0"
+renderers = ["blinc", "bevy", "html", "terminal"]
+provisional = true
+
+[[components]]
+id = "primitives"
+contract_version = "0.1.0"
+renderers = ["blinc", "bevy", "html", "terminal"]
+provisional = true
+
+[[components]]
+id = "fields"
+contract_version = "0.1.0"
+renderers = ["blinc", "bevy", "html", "terminal"]
+provisional = true
+
+[[components]]
+id = "form"
+contract_version = "0.1.0"
+renderers = ["blinc", "bevy", "html", "terminal"]
+provisional = true
+
+[[components]]
+id = "lists"
+contract_version = "0.1.0"
+renderers = ["blinc", "bevy", "html", "terminal"]
+provisional = true
+
+[[components]]
+id = "overlays"
+contract_version = "0.1.0"
+renderers = ["blinc", "bevy", "html", "terminal"]
+provisional = true
+
+[[components]]
+id = "actions"
+contract_version = "0.1.0"
+renderers = ["blinc", "bevy", "html", "terminal"]
+provisional = true
+
+[[components]]
+id = "commands"
+contract_version = "0.1.0"
+renderers = ["blinc", "bevy", "html", "terminal"]
+provisional = true
+
+[[components]]
+id = "styles"
+contract_version = "0.1.0"
+renderers = ["blinc", "bevy", "html", "terminal"]
+provisional = true
+
+[[components]]
+id = "themes"
+contract_version = "0.1.0"
+renderers = ["blinc", "bevy", "html", "terminal"]
+provisional = true
+
+[[components]]
+id = "filepicker"
+contract_version = "0.1.0"
+renderers = ["blinc", "bevy", "html", "terminal"]
+provisional = true
+
+[[components]]
+id = "catalog"
+contract_version = "0.1.0"
+renderers = ["blinc", "bevy", "html", "terminal"]
+provisional = true
+
+[[components]]
+id = "notification"
+contract_version = "0.1.0"
+renderers = ["blinc", "bevy", "html", "terminal"]
+provisional = true
+
+[[components]]
+id = "settings"
+contract_version = "0.1.0"
+renderers = ["blinc", "bevy", "html", "terminal"]
+provisional = true
+
+# Standard (data/component-tiers.toml [[standard]]), same placeholder rule.
+
+[[components]]
+id = "pictures"
+contract_version = "0.1.0"
+renderers = ["blinc", "bevy", "html", "terminal"]
+provisional = true
+
+[[components]]
+id = "datetime-pickers"
+contract_version = "0.1.0"
+renderers = ["blinc", "bevy", "html", "terminal"]
+provisional = true
+
+[[components]]
+id = "calendar-grid"
+contract_version = "0.1.0"
+renderers = ["blinc", "bevy", "html", "terminal"]
+provisional = true
+
+[[components]]
+id = "people-cards"
+contract_version = "0.1.0"
+renderers = ["blinc", "bevy", "html", "terminal"]
+provisional = true
+
+[[components]]
+id = "rich"
+contract_version = "0.1.0"
+renderers = ["blinc", "bevy", "html", "terminal"]
+provisional = true
+
+[[components]]
+id = "canvas"
+contract_version = "0.1.0"
+renderers = ["blinc", "bevy", "html", "terminal"]
+provisional = true
+
+[[components]]
+id = "location-field"
+contract_version = "0.1.0"
+renderers = ["blinc", "bevy", "html", "terminal"]
+provisional = true
+
+[[components]]
+id = "checklist-display"
+contract_version = "0.1.0"
+renderers = ["blinc", "bevy", "html", "terminal"]
+provisional = true
+
+[[components]]
+id = "sound"
+contract_version = "0.1.0"
+renderers = ["blinc", "bevy", "html", "terminal"]
+provisional = true
+
+# Default providers of the roles in data/role-registry.toml, same placeholder rule.
+
+[[components]]
+id = "kanban"
+contract_version = "0.1.0"
+renderers = ["blinc", "bevy", "html", "terminal"]
+provisional = true
+
+[[components]]
+id = "tree"
+contract_version = "0.1.0"
+renderers = ["blinc", "bevy", "html", "terminal"]
+provisional = true
+
+[[components]]
+id = "table-grid"
+contract_version = "0.1.0"
+renderers = ["blinc", "bevy", "html", "terminal"]
+provisional = true
+
+# The one fallback chain the components cut gives as an example: a 3D book, then a 2D page reader, then plain text in the terminal.
+# The ids `book-3d`, `page-reader` and `plain-text` are PROPOSALS (no such packages or tier entries exist yet); the renderer lists follow
+# the example (3D on Blinc and Bevy, the page reader on Blinc and html, plain text on the terminal) and are placeholders too.
+
+[[components]]
+id = "book-3d"
+contract_version = "0.1.0"
+renderers = ["blinc", "bevy"]
+fallback = "page-reader"
+provisional = true
+
+[[components]]
+id = "page-reader"
+contract_version = "0.1.0"
+renderers = ["blinc", "html"]
+fallback = "plain-text"
+provisional = true
+
+[[components]]
+id = "plain-text"
+contract_version = "0.1.0"
+renderers = ["terminal"]
+provisional = true
