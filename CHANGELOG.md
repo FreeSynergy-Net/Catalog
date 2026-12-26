@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (component tiers)
+
+- Added: `data/component-tiers.toml`, the three install tiers of the components (`core`, `standard`, `optional` groups) as data only, the criterion `standard_min_program_kinds = 3` (counted by program kind, not by repo), and the owner's three `tier_override` entries (sound standard, calendar grid standard, kanban optional). Two standard entries (basic drawing canvas, location field) are marked `provisional`. No reader code yet (CHECKLIST card). AI help: Written with AI help, Claude Sonnet 5.5.
+
 ## Unreleased (fs-issued)
 
 - Added: a schema-2 catalog root carries `fs-issued` (Unix seconds, the generation time; serial, issue and expiry come from one clock, `gen_catalog.now()`) next to `fs-expires`, as the new format crate `fs-format-package-catalog` requires. `--check` (`format_directory.root_issues`) refuses a schema-2 catalog without `fs-issued` or `fs-expires`, non-digit values, and an expiry not strictly after the issue; schema-1 output stays byte-identical (tested). `examples/catalog.example.xml` now has `fs-serial="1" fs-issued="1" fs-expires="2"`. `catalog.xml` is not regenerated here (the next signed run writes the new root). Docs: `docs/format.md` (the German copy `docs/format.de.md` still lacks this paragraph). AI help: Written with AI help, Claude Sonnet 5.5.

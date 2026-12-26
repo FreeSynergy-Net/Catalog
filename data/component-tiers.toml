@@ -1,0 +1,127 @@
+# The install tiers of the components, as data only (no code). Read later by the Rust catalog tool through the typed reader of the
+# format crate (CHECKLIST card); nothing reads this file yet. The tier of a component is data, never code.
+# Component ids are the ids of the component packages: the crate names under fs-components/crates/ without the prefix `fs-components-`
+# (`pictures` = fs-components-pictures). Ids marked `provisional_id = true` have no such package yet (the crate does not exist, or
+# the component is not split out); the id is a proposal and changes when the package is written.
+# iOS profile: a standard component that is not ios-ready is not preselected on iOS (rule: platform profile data, not yet written).
+# Order: core, standard, optional groups, criterion, overrides. Adding or moving a component is a reviewed change of this file.
+
+[criterion]
+# A component that this many program KINDS use is standard. Counted by program kind, not by repo (draw, whiteboard and paint may be
+# one kind). The catalog check recounts the use from the program descriptions at every catalog build and reports drift in both
+# directions as a row; it never moves a component by itself. An entry with a `tier_override` is reported as "override vs count".
+standard_min_program_kinds = 3
+
+# Core: always installed, never replaceable; the host cannot run without them.
+[core]
+components = [
+  "core", "render", "primitives", "fields", "form", "lists", "overlays", "actions", "commands", "styles", "themes", "filepicker",
+  "catalog",       # the installer needs it
+  "notification",  # provisional_id: the crate is fs-notification, not under fs-components
+  "settings",      # provisional_id: the crate is fs-settings, not under fs-components
+]
+
+# Standard: preselected at install; each is its own package and the person may deselect any of them.
+# Also the default recommends list of a program whose manifest declares none.
+[[standard]]
+component = "pictures"          # pictures and picture fields
+
+[[standard]]
+component = "datetime-pickers"  # date/time fields, pickers and wheels
+provisional_id = true
+
+[[standard]]
+component = "calendar-grid"     # the calendar grid as its own package; standard by owner override (see [[tier_override]])
+
+[[standard]]
+component = "people-cards"      # people cards and avatars
+provisional_id = true
+
+[[standard]]
+component = "rich"              # rich text editor
+
+[[standard]]
+component = "canvas"            # basic drawing canvas without the whiteboard tools
+provisional = true
+reason = "counted by word over 35 program repos, not by program kind (draw, whiteboard and paint may be one kind): recount by program kind"
+
+[[standard]]
+component = "location-field"    # coordinates and place name, no map tiles; never asks for the device location at install (first use, with consent)
+provisional = true
+provisional_id = true
+reason = "16 word hits in a coarse count, to be confirmed by the catalog check"
+
+[[standard]]
+component = "checklist-display" # a display of the grouped list, no kanban needed
+provisional_id = true
+
+[[standard]]
+component = "sound"             # standard by owner override (see [[tier_override]])
+
+# Optional: installable on demand, as named groups (a set is a package group; one component may be in several groups).
+[[optional]]
+group = "project-management"
+components = ["kanban", "timeline", "lists", "calendar-grid"]   # calendar view = calendar-grid
+
+[[optional]]
+group = "time-and-calendar"
+components = ["calendar-grid", "when", "datetime-pickers"]
+
+[[optional]]
+group = "charts-and-measures"
+components = ["charts", "measures"]
+
+[[optional]]
+group = "maps-and-places"
+components = ["map", "location-field"]  # map view with tiles; tiles need peers
+
+[[optional]]
+group = "writing-and-editing"
+components = ["editor", "rich"]
+
+[[optional]]
+group = "pictures-drawing-and-3d"
+components = ["pictures", "canvas", "whiteboard-tools", "figures-3d"]
+provisional_ids = ["whiteboard-tools", "figures-3d"]
+
+[[optional]]
+group = "sound-and-video"
+components = ["sound", "replay", "streaming", "capture"]
+provisional_ids = ["streaming", "capture"]
+
+[[optional]]
+group = "data-tables"
+components = ["workbenches", "table-grid"]
+provisional_ids = ["table-grid"]
+
+[[optional]]
+group = "social-and-messaging"
+components = ["people-cards", "social-feed"]
+provisional_ids = ["social-feed"]
+
+[[optional]]
+group = "building-and-workflows"
+components = ["code-editor", "workflow-editor", "maker"]
+provisional_ids = ["code-editor", "workflow-editor", "maker"]
+
+# The owner's exceptions win over the criterion. The catalog check reports "override vs count", never drift.
+[[tier_override]]
+component = "sound"
+tier = "standard"
+reason = "the owner named sound as standard; the cut paper records no quote for it"
+decided = "2026-12-28"
+source = "CUT-installable-modules-ios-backends-2026-12-27 (section 8.3, item 3)"
+
+[[tier_override]]
+component = "calendar-grid"
+tier = "standard"
+reason = "Calendar maybe is standard too"
+decided = "2026-12-28"
+source = "CUT-installable-modules-ios-backends-2026-12-27 (section 8.3, item 1 and 3)"
+
+[[tier_override]]
+component = "kanban"
+tier = "optional"
+reason = "then I need a kanban, so I install it"
+decided = "2026-12-28"
+source = "CUT-installable-modules-ios-backends-2026-12-27 (section 8.3, item 2 and 3)"
