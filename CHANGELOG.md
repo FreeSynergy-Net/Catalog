@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (role registry)
+
+- Added: `data/role-registry.toml`, the role registry as data only: the closed lists `[words]`, `[fields]` (types and the two roles `name` and `order`) and `[shapes]` (`container`, `tree`; `grouping` waits for the host owners), and the first `[roles]` for kanban, lists, tables and tree with `needs`, `optional`, default provider, contract and an empty digest (filled by the catalog build). No reader code yet (CHECKLIST card). AI help: Written with AI help, Claude Sonnet 5.5.
+
 ## Unreleased (component tiers)
 
 - Added: `data/component-tiers.toml`, the three install tiers of the components (`core`, `standard`, `optional` groups) as data only, the criterion `standard_min_program_kinds = 3` (counted by program kind, not by repo), and the owner's three `tier_override` entries (sound standard, calendar grid standard, kanban optional). Two standard entries (basic drawing canvas, location field) are marked `provisional`. No reader code yet (CHECKLIST card). AI help: Written with AI help, Claude Sonnet 5.5.
