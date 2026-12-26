@@ -104,24 +104,25 @@ group = "building-and-workflows"
 components = ["code-editor", "workflow-editor", "maker"]
 provisional_ids = ["code-editor", "workflow-editor", "maker"]
 
+# Other words of the owner on 2026-12-27 that shaped the lists above (not overrides): "Editor is standard, code editor is special" (the rich text editor is standard; the code editor is its own optional group), "Pictures, drawings, something like that is maybe standard" (pictures and the basic drawing canvas are standard, the canvas provisional).
 # The owner's exceptions win over the criterion. The catalog check reports "override vs count", never drift.
 [[tier_override]]
 component = "sound"
 tier = "standard"
-reason = "the owner named sound as standard; the cut paper records no quote for it"
-decided = "2026-12-28"
+reason = "Sound - standard"
+decided = "2026-12-27"
 source = "CUT-installable-modules-ios-backends-2026-12-27 (section 8.3, item 3)"
 
 [[tier_override]]
 component = "calendar-grid"
 tier = "standard"
 reason = "Calendar maybe is standard too"
-decided = "2026-12-28"
+decided = "2026-12-27"
 source = "CUT-installable-modules-ios-backends-2026-12-27 (section 8.3, item 1 and 3)"
 
 [[tier_override]]
 component = "kanban"
 tier = "optional"
 reason = "then I need a kanban, so I install it"
-decided = "2026-12-28"
+decided = "2026-12-27"
 source = "CUT-installable-modules-ios-backends-2026-12-27 (section 8.3, item 2 and 3)"
