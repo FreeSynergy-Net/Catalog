@@ -208,7 +208,7 @@ def directory_xml(data):
 
 def root_issues(text, label="catalog.xml"):
     """A3-5 (anti-rollback needs data): a catalog that says schema 2 or carries a directory has a `fs-serial` that is a positive whole
-    number (never read as 0), and carries at most one `<fs-directory>`. A catalog that does not parse is refused."""
+    number (never read as 0), has `fs-issued` and `fs-expires` (digits only, expires strictly after issued; schema 1 may omit them), and carries at most one `<fs-directory>`. A catalog that does not parse is refused."""
     try:
         root = ET.fromstring(text)
     except ET.ParseError as why:
@@ -217,6 +217,16 @@ def root_issues(text, label="catalog.xml"):
     marked = root.get("fs-schema") == "2" or root.find("fs-directory") is not None
     if marked and not re.fullmatch(r"[1-9][0-9]*", root.get("fs-serial") or ""):
         out.append(_issue(label, "fs-serial", "a schema-2 catalog needs a serial (`fs-serial`, a positive whole number): the reader cannot refuse an older catalog without it"))
+    issued, expires = root.get("fs-issued"), root.get("fs-expires")
+    for name, value in (("fs-issued", issued), ("fs-expires", expires)):
+        if value is not None and not re.fullmatch(r"[0-9]+", value):
+            out.append(_issue(label, name, f"`{name}` is Unix seconds, digits only"))
+    if marked:
+        for name, value in (("fs-issued", issued), ("fs-expires", expires)):
+            if value is None:
+                out.append(_issue(label, name, f"a schema-2 catalog needs `{name}` (Unix seconds, digits only)"))
+        if issued and expires and issued.isascii() and expires.isascii() and issued.isdigit() and expires.isdigit() and int(expires) <= int(issued):
+            out.append(_issue(label, "fs-expires", "`fs-expires` must be strictly after `fs-issued`"))
     if len(root.findall("fs-directory")) > 1:
         out.append(_issue(label, "fs-directory", "more than one directory element"))
     if root.find("fs-directory") is not None and root.get("fs-schema") != "2":

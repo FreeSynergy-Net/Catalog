@@ -96,4 +96,6 @@ The families of file formats, their order and the media type assignments ride IN
 The reader repeats gates 1-4, 6 and 7 at read time (an empty graph with a named reason for the whole directory, never a partial one); that is the job of fs-catalog-appstream, not of this repo.
 
 ### Serial rule (anti-rollback)
+A schema-2 root also carries `fs-issued` (Unix seconds, the generation time, written by the generator from the same clock as the serial and the expiry) and `fs-expires` (digits only), the expiry strictly after the issue; `--check` refuses a schema-2 catalog without them. Schema 1 stays byte-identical and has no `fs-issued`.
+
 A schema-2 catalog (root `fs-schema="2"` or an `<fs-directory>`) without a `fs-serial` that is a positive whole number is refused by `--check` (also for the published `catalog.xml`) and the generator refuses to write it. The reader never reads a missing serial as 0; the last accepted serial is kept by the trust objects, never by the reader.

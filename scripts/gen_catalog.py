@@ -323,12 +323,22 @@ def previous(component_id):
     return None
 
 
-def catalog_text(body, serial, expires, schema_level, directory_block=""):
+def now():
+    """The generation time in Unix seconds: the one clock of serial, issue and expiry (tests replace this function)."""
+    return int(time.time())
+
+
+def catalog_text(body, serial, expires, schema_level, directory_block="", issued=None):
     """The text of catalog.xml. With no directory block and schema 1 it is byte for byte what the generator always wrote. A directory block
-    (ONE `<fs-directory>` element, the last child of `<components>`) makes the catalog schema 2: `fs-schema="2"` on the root."""
-    marker = ' fs-schema="2"' if schema_level >= 2 or directory_block else ""
+    (ONE `<fs-directory>` element, the last child of `<components>`) makes the catalog schema 2: `fs-schema="2"` on the root.
+    A schema 2 root also carries `fs-issued` (Unix seconds, the generation time) before `fs-expires`; schema 1 never does."""
+    schema2 = schema_level >= 2 or bool(directory_block)
+    marker = ' fs-schema="2"' if schema2 else ""
+    if schema2 and issued is None:
+        raise ValueError("a schema 2 catalog needs `issued` (fs-issued)")
+    stamp = f' fs-issued="{issued}"' if schema2 else ""
     tail = f"\n{directory_block}" if directory_block else ""
-    return f'<?xml version="1.0" encoding="UTF-8"?>\n<components version="1.0" origin="freesynergy"{marker} fs-serial="{serial}" fs-expires="{expires}">\n{body}{tail}\n</components>\n'
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<components version="1.0" origin="freesynergy"{marker} fs-serial="{serial}"{stamp} fs-expires="{expires}">\n{body}{tail}\n</components>\n'
 
 
 def format_directory(packages, root=HERE):
@@ -412,9 +422,9 @@ def main():
         f.write("".join(d + "\n" for d in drafts))
     # Freshness for the store: the serial only goes up (rollback), the catalog goes stale after VALID_DAYS (freeze).
     # CI regenerates and signs twice a week, so a mirror that keeps serving an old copy is refused after five weeks.
-    serial = int(time.time())
-    expires = serial + VALID_DAYS * 24 * 3600
-    text = catalog_text(body, serial, expires, CTX["schema"], directory.directory_xml(wanted_directory))
+    serial = issued = now()
+    expires = issued + VALID_DAYS * 24 * 3600
+    text = catalog_text(body, serial, expires, CTX["schema"], directory.directory_xml(wanted_directory), issued)
     found = [str(i) for i in directory.root_issues(text) if i.error]
     if found:
         sys.exit("the generated catalog.xml is not valid, nothing written:\n  " + "\n  ".join(found))

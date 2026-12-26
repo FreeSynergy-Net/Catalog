@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (fs-issued)
+
+- Added: a schema-2 catalog root carries `fs-issued` (Unix seconds, the generation time; serial, issue and expiry come from one clock, `gen_catalog.now()`) next to `fs-expires`, as the new format crate `fs-format-package-catalog` requires. `--check` (`format_directory.root_issues`) refuses a schema-2 catalog without `fs-issued` or `fs-expires`, non-digit values, and an expiry not strictly after the issue; schema-1 output stays byte-identical (tested). `examples/catalog.example.xml` now has `fs-serial="1" fs-issued="1" fs-expires="2"`. `catalog.xml` is not regenerated here (the next signed run writes the new root). Docs: `docs/format.md` (the German copy `docs/format.de.md` still lacks this paragraph). AI help: Written with AI help, Claude Sonnet 5.5.
+
 ## Unreleased (format directory, Catalog side)
 
 - Added: the format directory. `data/format-directory.toml` (families parents first with titles in `en` and `de`, order, media type assignments; empty today) and `data/catalog-policy.toml` (bounds as a ceiling with a floor in code). With at least one family the generator writes `fs-schema="2"` and ONE `<fs-directory>` element inside `<components>`, covered by the same signature; with none, `catalog.xml` is byte-identical to before (tested). New offer kind `format` (installable offer with `families`, `claims`, `reads`, `writes`, `open`, `endings`, `shapes`, `standard`, `loses`).

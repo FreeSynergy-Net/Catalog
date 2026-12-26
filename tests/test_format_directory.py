@@ -50,7 +50,7 @@ class Emission(unittest.TestCase):
 
     def test_example_is_valid_and_emitted_as_one_element(self):
         self.assertEqual(refusals(EXAMPLE), "")
-        text = gen.catalog_text("  <component><id>x</id></component>", "5", "9", 1, directory.directory_xml(EXAMPLE))
+        text = gen.catalog_text("  <component><id>x</id></component>", "5", "9", 1, directory.directory_xml(EXAMPLE), "4")
         root = ET.fromstring(text)
         self.assertEqual((root.get("fs-schema"), root.get("fs-serial")), ("2", "5"))
         found = root.findall("fs-directory")
@@ -163,15 +163,33 @@ class SerialRule(unittest.TestCase):
         self.assertIn("needs a serial", " ".join(map(str, directory.root_issues(with_directory))))
         for bad in ("0", "", "abc", "-5", "01"):
             self.assertTrue(directory.root_issues(f'<components fs-schema="2" fs-serial="{bad}"></components>'), bad)
-        self.assertEqual(directory.root_issues('<components fs-schema="2" fs-serial="1798065004"></components>'), [])
+        self.assertEqual(directory.root_issues('<components fs-schema="2" fs-serial="1798065004" fs-issued="1798065004" fs-expires="1800657004"></components>'), [])
         self.assertEqual(directory.root_issues('<components origin="freesynergy"></components>'), [])  # schema 1: not needed
+
+    def test_schema_2_needs_issued_and_expires_after_it(self):
+        ok = '<components fs-schema="2" fs-serial="5" fs-issued="{}" fs-expires="{}"></components>'
+        self.assertEqual(directory.root_issues(ok.format("10", "11")), [])
+        for issued, expires in (("10", "10"), ("10", "9"), ("", "11"), ("1e1", "11"), ("-1", "11"), ("10", "x"), ("10", "")):
+            self.assertTrue(directory.root_issues(ok.format(issued, expires)), (issued, expires))
+        self.assertIn("needs `fs-issued`", " ".join(map(str, directory.root_issues('<components fs-schema="2" fs-serial="5" fs-expires="11"></components>'))))
+        self.assertIn("needs `fs-issued`", " ".join(map(str, directory.root_issues('<components fs-schema="2" fs-serial="0" fs-expires="0"></components>'))))  # the old example shape
+        self.assertEqual(directory.root_issues('<components fs-serial="5" fs-expires="0"></components>'), [])  # schema 1: both optional
+        self.assertTrue(directory.root_issues('<components fs-serial="5" fs-issued="x"></components>'))  # but digits when present
+
+    def test_generator_writes_issued_for_schema_2_only(self):
+        text = gen.catalog_text("", "7", "99", 2, "", 7)
+        self.assertIn(' fs-serial="7" fs-issued="7" fs-expires="99">', text)
+        self.assertEqual(directory.root_issues(text), [])
+        self.assertNotIn("fs-issued", gen.catalog_text("", "7", "99", 1, "", 7))
+        with self.assertRaises(ValueError):
+            gen.catalog_text("", "7", "99", 2)
 
     def test_directory_without_schema_marker_or_twice_is_refused(self):
         self.assertTrue(directory.root_issues('<components fs-serial="5"><fs-directory/></components>'))
         self.assertTrue(directory.root_issues('<components fs-schema="2" fs-serial="5"><fs-directory/><fs-directory/></components>'))
 
     def test_generator_refuses_to_write_a_schema_2_catalog_without_serial(self):
-        text = gen.catalog_text("", "", "9", 2)
+        text = gen.catalog_text("", "", "9", 2, "", 8)
         self.assertTrue(directory.root_issues(text))
 
 
