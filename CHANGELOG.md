@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (catalog data 2: component tiers)
+
+- Changed: `data/component-tiers.toml`: one key shape for provisional ids in every tier (`provisional_id = true` in a one-component table, `provisional_ids = [...]` in a table that holds a list; [core] now lists `notification` and `settings`), stated once in the header. `pictures` and `rich` are marked `provisional` (every word count is provisional until the catalog check recounts by program kind). A comment at `rich` names the editor contract dependency (open for the installer head); a comment at the group `project-management` says `lists` (core) sits there by design. Data only. AI help: Written with AI help, Claude Sonnet 5.5.
+
 ## Unreleased (role registry)
 
 - Added: `data/role-registry.toml`, the role registry as data only: the closed lists `[words]`, `[fields]` (types and the two roles `name` and `order`) and `[shapes]` (`container`, `tree`; `grouping` waits for the host owners), and the first `[roles]` for kanban, lists, tables and tree with `needs`, `optional`, default provider, contract and an empty digest (filled by the catalog build). No reader code yet (CHECKLIST card). AI help: Written with AI help, Claude Sonnet 5.5.

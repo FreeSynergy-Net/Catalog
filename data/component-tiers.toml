@@ -1,8 +1,11 @@
 # The install tiers of the components, as data only (no code). Read later by the Rust catalog tool through the typed reader of the
 # format crate (CHECKLIST card); nothing reads this file yet. The tier of a component is data, never code.
 # Component ids are the ids of the component packages: the crate names under fs-components/crates/ without the prefix `fs-components-`
-# (`pictures` = fs-components-pictures). Ids marked `provisional_id = true` have no such package yet (the crate does not exist, or
-# the component is not split out); the id is a proposal and changes when the package is written.
+# (`pictures` = fs-components-pictures). A provisional id has no such package yet (the crate does not exist, or the component is not
+# split out, or the crate name differs from the id); the id is a proposal and changes when the package is written. ONE key shape in
+# every tier: a table that holds one component (`[[standard]]`) says `provisional_id = true`; a table that holds a list of
+# components ([core], `[[optional]]` groups) says `provisional_ids = [...]`, a list of ids from its own `components`.
+# `provisional = true` with a `reason` is a different thing: the TIER of that component is a provisional count, not its id.
 # iOS profile: a standard component that is not ios-ready is not preselected on iOS (rule: platform profile data, not yet written).
 # Order: core, standard, optional groups, criterion, overrides. Adding or moving a component is a reviewed change of this file.
 
@@ -17,14 +20,17 @@ standard_min_program_kinds = 3
 components = [
   "core", "render", "primitives", "fields", "form", "lists", "overlays", "actions", "commands", "styles", "themes", "filepicker",
   "catalog",       # the installer needs it
-  "notification",  # provisional_id: the crate is fs-notification, not under fs-components
-  "settings",      # provisional_id: the crate is fs-settings, not under fs-components
+  "notification",  # provisional id: the crate is fs-notification, not under fs-components
+  "settings",      # provisional id: the crate is fs-settings, not under fs-components
 ]
+provisional_ids = ["notification", "settings"]
 
 # Standard: preselected at install; each is its own package and the person may deselect any of them.
 # Also the default recommends list of a program whose manifest declares none.
 [[standard]]
 component = "pictures"          # pictures and picture fields
+provisional = true
+reason = "every word count is provisional until the catalog check recounts by program kind"
 
 [[standard]]
 component = "datetime-pickers"  # date/time fields, pickers and wheels
@@ -39,6 +45,11 @@ provisional_id = true
 
 [[standard]]
 component = "rich"              # rich text editor
+# The rich text editor builds on the editor contract (fs-components-editor; the `editor` id sits in the optional group
+# `writing-and-editing`, the code editor in the optional group `building-and-workflows`). Open for the installer head: either the one
+# resolver pulls the editor contract in as a dependency of `rich`, or the editor contract is listed standard (CHECKLIST card).
+provisional = true
+reason = "every word count is provisional until the catalog check recounts by program kind"
 
 [[standard]]
 component = "canvas"            # basic drawing canvas without the whiteboard tools
@@ -62,6 +73,8 @@ component = "sound"             # standard by owner override (see [[tier_overrid
 [[optional]]
 group = "project-management"
 components = ["kanban", "timeline", "lists", "calendar-grid"]   # calendar view = calendar-grid
+# `lists` is core and also sits in this group by design: groups stay complete. The installer shows it as already installed; the
+# catalog check reports the overlap as information, never as an error (CHECKLIST card). `calendar-grid` is the same case (standard).
 
 [[optional]]
 group = "time-and-calendar"
