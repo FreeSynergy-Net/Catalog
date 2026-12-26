@@ -1,3 +1,4 @@
+# NOTE: some ids below are not K1 component module names (renamed, plumbing or outside the move); see the CHECKLIST card "Component tiers: align ids with the K1 module names".
 # The install tiers of the components, as data only (no code). Read later by the Rust catalog tool through the typed reader of the
 # format crate (CHECKLIST card); nothing reads this file yet. The tier of a component is data, never code.
 # Component ids are the ids of the component packages: the crate names under fs-components/crates/ without the prefix `fs-components-`
