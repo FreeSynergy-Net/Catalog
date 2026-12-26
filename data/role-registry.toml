@@ -6,13 +6,19 @@
 # 2. The names equal the host's sheet words and types. A catalog check compares them with the sheet registry of the host and reports
 #    drift as a row (the check is not written yet; it never changes this file by itself).
 # 3. A need or optional item is written `<kind>:<name>`: `word:x`, `field:x`, `shape:x`, or `role:x` for the two roles of [fields].
-#    A field of type reference names its target kind in brackets: `field:reference(Person)`.
+#    A field of type reference names its target kind in brackets: `field:reference(Person)`. The target is not a fixed list: it is a
+#    kind name, or absent (= any kind). Person, Picture and Place are only examples.
+# 4. In [fields] a TYPE is keyed by its bare name (item `field:name`) and a ROLE by `"role:<name>"` (item `role:name`), so the type
+#    `name` and the role `role:name` both exist without clashing.
+# 5. A role marked `core = true` is a core component's role: it accepts no added providers (rule 10 of the component-sets cut).
+# 6. A role marked `pending_shape = true` needs a shape that is not in [shapes] yet; a check does not call that need unknown.
 # Component ids are the ids of data/component-tiers.toml. A default provider marked `provisional_id = true` has no id there yet; the id
 # is a proposal and changes when its package is written.
 
 [words]
 # The generic words the host offers for an object kind (the host's table; the sheet names word SETS, the host the single words).
-# The spellings are the host's; the catalog check compares them and reports drift. Exactly this list, no more.
+# The spellings are the host's; the catalog check compares them and reports drift. Exactly this list, no more (plus the one
+# module-native word below, which the host's table does not hold).
 page        = {}   # the list of the records (a page of them)
 get         = {}
 count       = {}
@@ -25,10 +31,16 @@ purge       = {}
 item-put    = {}   # ordered parts and table rows
 item-move   = {}   # change place or order; the old `move`
 item-remove = {}
+resolve     = {}   # host word for reference pickers; unused until a component declares it
+items_apply = {}   # host word for batch edits; unused until a component declares it
+# `provider` names who offers a word; absent = the host (the host's table).
+# `reparent` is not a host word: a module declares its own. The resolver matches module-declared words, not the host's table.
+reparent    = { provider = "module-native" }   # drag into another parent
 
 [fields]
 # The closed set of field TYPES of the host's sheet (`kind = "type"`), and the two ROLES the sheet already has (`kind = "role"`).
-# Field names never appear here, only types and roles.
+# Field names never appear here, only types and roles. The type `name` and the role `role:name` are two entries (rule 4 above);
+# `order` is a role only.
 text      = { kind = "type" }
 long-text = { kind = "type" }
 number    = { kind = "type" }
@@ -36,18 +48,21 @@ flag      = { kind = "type" }
 instant   = { kind = "type" }
 date      = { kind = "type" }
 local-time = { kind = "type" }          # the time of day
-reference = { kind = "type", target = ["Person", "Picture", "Place"] }   # `field:reference(<Target>)`; one type, not three
+reference = { kind = "type" }           # `field:reference(<Target>)`; one type. The target is a kind name or absent (= any), never a list here.
+# Open: should there be a closed list of shared kinds a target may name? (CHECKLIST card); until answered the target stays open.
 choice    = { kind = "type" }           # one-of set
 iri       = { kind = "type" }
-name      = { kind = "role" }           # the member name role (`names` / `name-role` in the sheet): item `role:name`
-order     = { kind = "role" }           # the order role (`order-role`; for table kinds `ordered_in`, the host adds `parent` + `rank`): item `role:order`
+name      = { kind = "type" }           # the type `name`: item `field:name`
+"role:name"  = { kind = "role" }        # the member name role (`names` / `name-role` in the sheet): item `role:name`
+"role:order" = { kind = "role" }        # the order role (`order-role`; for table kinds `ordered_in`, the host adds `parent` + `rank`): item `role:order`
 
 [shapes]
 # Structure a kind has. Only these two for now.
 container = {}   # members under a parent (`member-of` + `parent` of the sheet)
 tree      = {}   # a member kind that names itself as `member-of`
 # `grouping` (a choice or reference field a view can group by) is NOT here: it waits for the answer of the host owners, whether the host
-# derives it or the sheet must say it with a view-hint key (open question). Until then a role that needs it names it in a comment.
+# derives it or the sheet must say it with a view-hint key (open question). Until then a role that needs it keeps the need
+# `shape:grouping` and is marked `pending_shape = true`.
 
 # Every role: the value kind it serves, the default provider (a component id; only the default provider satisfies a require), the
 # contract version (major.minor) and the contract digest. The digest is filled by the catalog build from the contract version; it is
@@ -55,11 +70,12 @@ tree      = {}   # a member kind that names itself as `member-of`
 # `optional_together` lists items that enable one thing only as a group (for example drag needs the move word AND the order role).
 
 [roles.kanban]
-value_kind = "records"
+value_kind = "records"             # `records` is unconfirmed: to be confirmed by the sheet owner
 default_provider = "kanban"
+pending_shape = true               # `shape:grouping` is not in [shapes] yet (host owners' answer open); not an unknown need
 contract = "0.1"
 digest = ""
-needs = ["word:page", "role:name", "shape:grouping"]   # shape:grouping: see [shapes], open
+needs = ["word:page", "role:name", "shape:grouping"]   # shape:grouping stays a need; see [shapes] and `pending_shape`
 optional = [
   "word:update",                    # to-column, drop on another column
   "word:create",                    # quick entry
@@ -74,6 +90,7 @@ optional_together = [["word:item-move", "role:order"]]   # up, down, top, bottom
 [roles.lists]
 value_kind = "records"
 default_provider = "lists"       # a core component (data/component-tiers.toml [core])
+core = true                      # core role: accepts no added providers
 contract = "0.1"
 digest = ""
 needs = ["word:page", "role:name"]
@@ -94,9 +111,12 @@ contract = "0.1"
 digest = ""
 needs = ["word:page", "role:name"]
 optional = [
-  "word:update",                    # editing a cell; the per-column field types are not an item of their own (see report)
+  "word:update",                    # editing a cell
   "word:create",
   "word:delete",
+  # the closed set of field types of the sheet, each its own item (the column types a table may show)
+  "field:text", "field:long-text", "field:number", "field:name", "field:flag", "field:instant", "field:date",
+  "field:local-time", "field:reference", "field:choice", "field:iri",
 ]
 optional_together = [["word:item-move", "role:order"]]
 
@@ -108,7 +128,7 @@ contract = "0.1"
 digest = ""
 needs = ["word:page", "shape:container", "shape:tree", "role:name"]
 optional = [
-  "word:reparent",                  # drag into another parent; NOT in [words]: the module's own native word, not a generic one
+  "word:reparent",                  # drag into another parent; a module-native word, see [words]
   "word:create",
   "word:delete",
 ]

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (catalog data 2: role registry)
+
+- Changed: `data/role-registry.toml`: kanban is marked `pending_shape = true` (`shape:grouping` stays a need, `grouping` stays out of `[shapes]`); `reparent` is a module-native word in `[words]`; `resolve` and `items_apply` are host words, unused until a component declares them; the type `name` and the role `role:name` both exist (roles are keyed `"role:<name>"`), `order` is a role only; the closed `target` list of `reference` is removed (the target is a kind name or absent); the role `tables` lists each of the sheet's field types as its own optional `field:` item; `lists` is `core = true`; `records` is marked unconfirmed. Data only. AI help: Written with AI help, Claude Sonnet 5.5.
+
 ## Unreleased (catalog data 2: component tiers)
 
 - Changed: `data/component-tiers.toml`: one key shape for provisional ids in every tier (`provisional_id = true` in a one-component table, `provisional_ids = [...]` in a table that holds a list; [core] now lists `notification` and `settings`), stated once in the header. `pictures` and `rich` are marked `provisional` (every word count is provisional until the catalog check recounts by program kind). A comment at `rich` names the editor contract dependency (open for the installer head); a comment at the group `project-management` says `lists` (core) sits there by design. Data only. AI help: Written with AI help, Claude Sonnet 5.5.
