@@ -226,6 +226,37 @@ date = "2026-11-16"
 changes = { en = "Upstream 26.11_3: Hetzner DNS-01 moved to the new Cloud API (fix 42be3102); see the release notes.", de = "Upstream 26.11_3: Hetzner DNS-01 auf die neue Cloud-API umgestellt (Fix 42be3102), siehe Release-Notes." }
 
 
+# A mirrored identity server (ADR 0068, same shape as zentinel above): the signed build of upstream Kanidm 1.12.1 (tag = upstream version), main file the
+# linux-x86_64 tarball. The provided tags are the ones of `fs-service-kanidm/capabilities.toml` with support = yes; `identity.scim` (unstable,
+# import only, ADR 0047) stays out. The unit, the sysusers file and the rendered config
+# (secrets only as `${vault:...}` placeholders of `config/server.toml`) come from the OS family part, never from this entry.
+[[package]]
+id = "kanidm"
+name = "Kanidm"
+summary = "Identity server: login, groups, passkeys and OpenID Connect"
+repo = "FreeSynergy-Net/fs-service-kanidm"
+tag = "v1.12.1"
+asset = "kanidm-{version}-linux-x86_64.tar.gz"
+kind = "server"
+schema = 2
+min_store = "0.0.13"
+provides = ["identity.oidc", "identity.oauth2", "identity.ldap", "identity.radius", "identity.pam", "identity.ssh-keys", "identity.passkeys", "identity.accounts"]
+upstream = "https://github.com/kanidm/kanidm"
+source_code = "https://github.com/FreeSynergy-Net/fs-service-kanidm/releases/download/v1.12.1/kanidm-1.12.1-source.tar.gz"
+maker = "Kanidm project"
+icon = "https://raw.githubusercontent.com/FreeSynergy-Net/Catalog/main/icons/server.png"
+icon_sha256 = "091ec5ec61ff26d35b1e2fa1ad720126583e3464bc660e98b846f4eab1344aac"
+
+[package.description]
+en = "The Kanidm identity server (MPL-2.0), built from the pinned upstream source and signed by FreeSynergy: accounts, groups, passkeys, OpenID Connect, OAuth 2.0 and LDAP. It installs as a system service that is not switched on by itself; secrets come from the vault when its configuration is rendered."
+de = "Der Identitätsserver Kanidm (MPL-2.0), aus dem festgelegten Upstream-Quelltext gebaut und von FreeSynergy signiert: Konten, Gruppen, Passkeys, OpenID Connect, OAuth 2.0 und LDAP. Er wird als Systemdienst installiert, der nicht von selbst eingeschaltet wird; Geheimnisse kommen aus dem Tresor, wenn seine Konfiguration erzeugt wird."
+
+[[package.history]]
+version = "1.12.1"
+date = "2026-11-13"
+changes = { en = "Upstream 1.12.1, built from source and signed.", de = "Upstream 1.12.1, aus dem Quelltext gebaut und signiert." }
+
+
 # L-5 (CUT-installer-round2): the components every new-style program is made of, each its OWN offer (one offer = one rpm name = what `rpm -qp` says).
 [[package]]
 id = "fs-starter"
