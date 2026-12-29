@@ -212,8 +212,8 @@ icon = "https://raw.githubusercontent.com/FreeSynergy-Net/Catalog/main/icons/ser
 icon_sha256 = "091ec5ec61ff26d35b1e2fa1ad720126583e3464bc660e98b846f4eab1344aac"
 
 [package.description]
-en = "The Zentinel reverse proxy (Apache-2.0), mirrored and signed by FreeSynergy: TLS termination, routing by host and path, load balancing, health checks, rate limiting and reload while running. It installs as a system service that is not switched on by itself."
-de = "Der Reverse-Proxy Zentinel (Apache-2.0), gespiegelt und signiert von FreeSynergy: TLS-Abschluss, Routing nach Host und Pfad, Lastverteilung, Gesundheitsprüfung, Ratenbegrenzung und Neuladen im Betrieb. Er wird als Systemdienst installiert, der nicht von selbst eingeschaltet wird."
+en = "The Zentinel reverse proxy (Apache-2.0), mirrored and signed by FreeSynergy: TLS termination, routing by host and path, load balancing, health checks, rate limiting and reload while running. Installs the program files; the system service comes with a later version and is never switched on by itself."
+de = "Der Reverse-Proxy Zentinel (Apache-2.0), gespiegelt und signiert von FreeSynergy: TLS-Abschluss, Routing nach Host und Pfad, Lastverteilung, Gesundheitsprüfung, Ratenbegrenzung und Neuladen im Betrieb. Installiert die Programmdateien; der Systemdienst kommt mit einer späteren Version und wird nie von selbst eingeschaltet."
 
 [[package.history]]
 version = "26.11_2"
@@ -248,8 +248,8 @@ icon = "https://raw.githubusercontent.com/FreeSynergy-Net/Catalog/main/icons/ser
 icon_sha256 = "091ec5ec61ff26d35b1e2fa1ad720126583e3464bc660e98b846f4eab1344aac"
 
 [package.description]
-en = "The Kanidm identity server (MPL-2.0), built from the pinned upstream source and signed by FreeSynergy: accounts, groups, passkeys, OpenID Connect, OAuth 2.0 and LDAP. It installs as a system service that is not switched on by itself; secrets come from the vault when its configuration is rendered."
-de = "Der Identitätsserver Kanidm (MPL-2.0), aus dem festgelegten Upstream-Quelltext gebaut und von FreeSynergy signiert: Konten, Gruppen, Passkeys, OpenID Connect, OAuth 2.0 und LDAP. Er wird als Systemdienst installiert, der nicht von selbst eingeschaltet wird; Geheimnisse kommen aus dem Tresor, wenn seine Konfiguration erzeugt wird."
+en = "The Kanidm identity server (MPL-2.0), built from the pinned upstream source and signed by FreeSynergy: accounts, groups, passkeys, OpenID Connect, OAuth 2.0 and LDAP. Installs the program files; the system service and its configuration come with a later version and are never switched on by themselves."
+de = "Der Identitätsserver Kanidm (MPL-2.0), aus dem festgelegten Upstream-Quelltext gebaut und von FreeSynergy signiert: Konten, Gruppen, Passkeys, OpenID Connect, OAuth 2.0 und LDAP. Installiert die Programmdateien; der Systemdienst und seine Konfiguration kommen mit einer späteren Version und werden nie von selbst eingeschaltet."
 
 [[package.history]]
 version = "1.12.1"
