@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<components version="1.0" origin="freesynergy" fs-serial="1798464119" fs-expires="1801488119">
+<components version="1.0" origin="freesynergy" fs-serial="1798512673" fs-expires="1801536673">
   <component type="desktop-application">
     <id>fs-installer</id>
     <name>Installer</name>
@@ -371,8 +371,8 @@
     <id>zentinel</id>
     <name>Zentinel</name>
     <summary>Reverse proxy with TLS, routing and rate limits</summary>
-    <description xml:lang="en"><p>The Zentinel reverse proxy (Apache-2.0), mirrored and signed by FreeSynergy: TLS termination, routing by host and path, load balancing, health checks, rate limiting and reload while running. It installs as a system service that is not switched on by itself.</p></description>
-    <description xml:lang="de"><p>Der Reverse-Proxy Zentinel (Apache-2.0), gespiegelt und signiert von FreeSynergy: TLS-Abschluss, Routing nach Host und Pfad, Lastverteilung, Gesundheitsprüfung, Ratenbegrenzung und Neuladen im Betrieb. Er wird als Systemdienst installiert, der nicht von selbst eingeschaltet wird.</p></description>
+    <description xml:lang="en"><p>The Zentinel reverse proxy (Apache-2.0), mirrored and signed by FreeSynergy: TLS termination, routing by host and path, load balancing, health checks, rate limiting and reload while running. Installs the program files; the system service comes with a later version and is never switched on by itself.</p></description>
+    <description xml:lang="de"><p>Der Reverse-Proxy Zentinel (Apache-2.0), gespiegelt und signiert von FreeSynergy: TLS-Abschluss, Routing nach Host und Pfad, Lastverteilung, Gesundheitsprüfung, Ratenbegrenzung und Neuladen im Betrieb. Installiert die Programmdateien; der Systemdienst kommt mit einer späteren Version und wird nie von selbst eingeschaltet.</p></description>
     <url type="homepage">https://github.com/FreeSynergy-Net/fs-service-zentinel</url>
     <icon type="remote" fs-sha256="091ec5ec61ff26d35b1e2fa1ad720126583e3464bc660e98b846f4eab1344aac">https://raw.githubusercontent.com/FreeSynergy-Net/Catalog/main/icons/server.png</icon>
     <releases>
@@ -578,12 +578,12 @@
       <release version="0.4.1" date="2026-12-16">
         <artifacts>
           <artifact type="binary" platform="x86_64-linux-gnu">
-            <location>https://github.com/FreeSynergy-Net/fs-module-group/releases/download/v0.4.1/fs-module-group-0.4.1-1.x86_64.rpm</location>
+            <location>https://github.com/FreeSynergy-Net/fs-module-groups/releases/download/v0.4.1/fs-module-group-0.4.1-1.x86_64.rpm</location>
             <checksum type="sha256">affc6495054e8ce29df07fb667b703b3fdcfa0fa20db4e6cef20807411b5efd4</checksum>
             <size type="download">9743067</size>
           </artifact>
-          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-group/releases/download/v0.4.1/fs-module-group-0.4.1-1.aarch64.rpm.asc">
-            <location>https://github.com/FreeSynergy-Net/fs-module-group/releases/download/v0.4.1/fs-module-group-0.4.1-1.aarch64.rpm</location>
+          <artifact type="binary" platform="aarch64-linux-gnu" fs-format="rpm" fs-signature="https://github.com/FreeSynergy-Net/fs-module-groups/releases/download/v0.4.1/fs-module-group-0.4.1-1.aarch64.rpm.asc">
+            <location>https://github.com/FreeSynergy-Net/fs-module-groups/releases/download/v0.4.1/fs-module-group-0.4.1-1.aarch64.rpm</location>
             <checksum type="sha256">bb651a19e26f7a4c06369dbd879ca73820a0cfd849b4671fcf87347896b6ff92</checksum>
             <size type="download">9128497</size>
           </artifact>
@@ -593,7 +593,7 @@
     <custom>
       <value key="fs:kind">component</value>
       <value key="fs:format">rpm</value>
-      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-group/releases/download/v0.4.1/fs-module-group-0.4.1-1.x86_64.rpm.asc</value>
+      <value key="fs:signature">https://github.com/FreeSynergy-Net/fs-module-groups/releases/download/v0.4.1/fs-module-group-0.4.1-1.x86_64.rpm.asc</value>
       <value key="fs:maker">FreeSynergy</value>
       <value key="fs:fields.EffectiveMember">person:text,who:reference,origin:choice,direct:reference,from:reference,inherited:integer</value>
       <value key="fs:fields.Group">name:text,kind:text,description:multilineText,created:dateTime,members:integer,state:choice</value>
