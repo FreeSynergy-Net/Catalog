@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<components version="1.0" origin="freesynergy" fs-serial="1798512673" fs-expires="1801536673">
+<components version="1.0" origin="freesynergy" fs-serial="1798531128" fs-expires="1801555128">
   <component type="desktop-application">
     <id>fs-installer</id>
     <name>Installer</name>
