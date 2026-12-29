@@ -37,6 +37,9 @@ jobs:
         with:
           persist-credentials: false
       - run: scripts/verify-catalog.sh
+        env:
+          # on a branch the head's own packages.toml is checked against the published catalog.xml (on main: main's list)
+          PACKAGES_TOML: ${{ github.ref_name != 'main' && format('{0}/packages.toml', github.workspace) || '' }}
       - name: Make a failed run visible
         if: failure()
         env:

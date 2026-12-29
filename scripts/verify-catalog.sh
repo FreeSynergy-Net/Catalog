@@ -4,6 +4,7 @@
 # component in catalog.xml (scripts/verify_tags.py; only tags listed in catalog.drafts, i.e. explicit draft releases, are tolerated).
 # Any failure = non-zero exit = red run. Needs no token: the repo is public (clone over https).
 # Usage: scripts/verify-catalog.sh [repo-url]   (default: this repo on GITHUB_SERVER_URL)
+# PACKAGES_TOML (an absolute path) names the packages.toml to check against the PUBLISHED catalog.xml: a branch run sets it to its own checkout, so the run proves the head's list against what main published (without it, main's own list).
 set -euo pipefail
 PINNED=16A4A3EE563AEF51FCF0C55DED7B57C4A1904342
 url="${1:-${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY:-FreeSynergy-Net/Catalog}}"
@@ -24,5 +25,5 @@ primary="$(printf '%s\n' "$status" | awk '$2 == "VALIDSIG" { print $12 }')"
 if [ "$primary" != "$PINNED" ]; then
   echo "::error::signature is not from the pinned project key (primary: ${primary:-none})"; exit 1
 fi
-python3 -I scripts/verify_tags.py catalog.xml packages.toml catalog.drafts
+python3 -I scripts/verify_tags.py catalog.xml "${PACKAGES_TOML:-packages.toml}" catalog.drafts
 echo "catalog verified: signature valid for $PINNED, tags present"
